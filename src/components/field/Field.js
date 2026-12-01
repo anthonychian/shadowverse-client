@@ -16,6 +16,7 @@ import {
   playCardToSharedZone,
   movePlayedToField,
   setPlayed,
+  consumeUncapTreasureOnField,
   removeTokenOnField,
   evolveCardOnField,
   advancedToField,
@@ -108,7 +109,12 @@ import {
   setEnemyEquipField,
 } from "../../redux/CardSlice";
 import { artImage } from "../../decks/getCards";
-import { getDetails, primaryType } from "../../decks/cardDetails";
+import {
+  getDetails,
+  primaryType,
+  isUncapTreasure,
+  GOLD_BRICK_TOKEN,
+} from "../../decks/cardDetails";
 import { doubleEvoOtherSide } from "../../decks/doubleEvo";
 import { motion, MotionConfig } from "framer-motion";
 import CardMUI from "@mui/material/Card";
@@ -230,6 +236,20 @@ const KEYWORDS = [
   "Assail",
   "Intimidate",
 ];
+
+// Granblue followers get two mutually-exclusive statuses ("Uncap" / "Full
+// Uncap"). They're stored alongside the keyword statuses so they render as the
+// same status boxes and sync to the opponent; selecting one clears the other.
+const GRANBLUE_STATUSES = ["Uncap", "Full Uncap"];
+
+const isGranblueFollower = (cardName) => {
+  if (!cardName) return false;
+  if (primaryType(cardName) !== "Follower") return false;
+  const trait = (getDetails(cardName) || {}).trait || "";
+  return trait
+    .split("/")
+    .some((t) => t.trim().toLowerCase() === "granblue");
+};
 
 // White Psalm's [lastwords] summons a Black Psalm, so its context menu gets a
 // dedicated one-click swap (see handleSummonBlackPsalm).
@@ -976,6 +996,12 @@ export default function Field({
   // Does this slot have an equipment token attached? Equipment lives in its
   // own equipField array, so it coexists with evolves.
   const hasEquipAt = (i) => reduxEquipField[i] !== 0 && !!reduxEquipField[i];
+  // Show the Uncap / Full Uncap toggles for Granblue followers and for any card
+  // that already carries one of those statuses (e.g. uncapped via a Quartz), so
+  // the status can always be toggled back off from the context menu.
+  const showsUncapOptions =
+    isGranblueFollower(name) ||
+    GRANBLUE_STATUSES.some((s) => (reduxKeywordField[index] || []).includes(s));
 
   const handleClick = (name, indexClicked) => {
     // The card placed onto an empty slot this click (any source), so the
@@ -1311,49 +1337,6 @@ export default function Field({
   const handleEvoClose = () => {
     setContextEvoMenu(null);
   };
-  const handleCardToHandFromField = () => {
-    handleClose();
-    dispatch(
-      addToHandFromField({
-        card: name,
-        index: index,
-      }),
-    );
-    dispatch(clearEquipmentAtIndex(index));
-    dispatch(clearValuesAtIndex(index));
-    dispatch(clearEngagedAtIndex(index));
-    dispatch(clearCountersAtIndex(index));
-    dispatch(clearStatusAtIndex(index));
-    triggerHandReveal(name, reduxCurrentRoom);
-  };
-  const handleCardToTopDeck = () => {
-    handleClose();
-    dispatch(
-      placeToTopOfDeckFromField({
-        card: name,
-        index: index,
-      }),
-    );
-    dispatch(clearEquipmentAtIndex(index));
-    dispatch(clearValuesAtIndex(index));
-    dispatch(clearEngagedAtIndex(index));
-    dispatch(clearCountersAtIndex(index));
-    dispatch(clearStatusAtIndex(index));
-  };
-  const handleCardToBotDeck = () => {
-    handleClose();
-    dispatch(
-      placeToBotOfDeckFromField({
-        card: name,
-        index: index,
-      }),
-    );
-    dispatch(clearEquipmentAtIndex(index));
-    dispatch(clearValuesAtIndex(index));
-    dispatch(clearEngagedAtIndex(index));
-    dispatch(clearCountersAtIndex(index));
-    dispatch(clearStatusAtIndex(index));
-  };
   const handleRemoveTokenFromField = () => {
     handleClose();
     dispatch(
@@ -1396,20 +1379,6 @@ export default function Field({
     setReadyToDuplicateOnField(true);
   };
 
-  const handleCardToCemetery = () => {
-    handleClose();
-    dispatch(
-      placeToCemeteryFromField({
-        card: name,
-        index: index,
-      }),
-    );
-    dispatch(clearEquipmentAtIndex(index));
-    dispatch(clearValuesAtIndex(index));
-    dispatch(clearEngagedAtIndex(index));
-    dispatch(clearCountersAtIndex(index));
-    dispatch(clearStatusAtIndex(index));
-  };
   const handleCardToPlayedZone = () => {
     handleClose();
     if (reduxEvoField[index] !== 0)
@@ -1495,6 +1464,36 @@ export default function Field({
   const handleToggleKeyword = (keyword) => {
     dispatch(showStatus(index));
     dispatch(toggleKeyword({ index, keyword }));
+  };
+
+  // Uncap / Full Uncap toggle for Granblue followers. Only one may be active at
+  // a time, so turning one on clears the other first. Clicking the active one
+  // turns it off. Uses keyword statuses so the label shows on the card and syncs.
+  const handleToggleGranblueStatus = (status) => {
+    const current = reduxKeywordField[index] || [];
+    const other = status === "Uncap" ? "Full Uncap" : "Uncap";
+    if (current.includes(other)) {
+      dispatch(toggleKeyword({ index, keyword: other }));
+    }
+    dispatch(toggleKeyword({ index, keyword: status }));
+  };
+
+  // Dragging a Quartz / Gold Brick treasure onto a follower consumes it and
+  // applies the matching uncap status. The first Quartz leaves the follower
+  // "Uncap"; a second one upgrades it to "Full Uncap". A Gold Brick goes
+  // straight to "Full Uncap". Returns false when nothing changed (already fully
+  // uncapped) so the caller can leave the treasure in the EX area.
+  const applyUncapTreasure = (token, toIndex) => {
+    const current = reduxKeywordField[toIndex] || [];
+    if (current.includes("Full Uncap")) return false;
+    if (token === GOLD_BRICK_TOKEN || current.includes("Uncap")) {
+      if (current.includes("Uncap"))
+        dispatch(toggleKeyword({ index: toIndex, keyword: "Uncap" }));
+      dispatch(toggleKeyword({ index: toIndex, keyword: "Full Uncap" }));
+      return true;
+    }
+    dispatch(toggleKeyword({ index: toIndex, keyword: "Uncap" }));
+    return true;
   };
 
   const handleAddCounter = () => {
@@ -1656,6 +1655,27 @@ export default function Field({
     const toIndex = dest.index;
     if (toIndex < 0 || toIndex === fromIndex) return;
     if (reduxField[toIndex] !== 0) {
+      // A Quartz / Gold Brick treasure from the EX area placed on a top-row
+      // follower uncaps it and is consumed (no equipment icon). This is checked
+      // before equipment so treasures are never mistaken for equipment tokens.
+      const uncapping =
+        fromIndex >= 5 &&
+        toIndex < 5 &&
+        typeof baseCard === "string" &&
+        isUncapTreasure(baseCard) &&
+        primaryType(reduxField[toIndex]) === "Follower";
+      if (uncapping) {
+        if (!applyUncapTreasure(baseCard, toIndex)) return;
+        dispatch(
+          consumeUncapTreasureOnField({
+            card: baseCard,
+            prevIndex: fromIndex,
+            targetIndex: toIndex,
+          }),
+        );
+        clearFieldSlot(fromIndex);
+        return;
+      }
       // Occupied slot: normally a no-op, but an Equipment token dropped onto a
       // top-row follower attaches to it. Evolved followers are fine targets
       // (equipment has its own slot); already-equipped ones are not.
@@ -1687,17 +1707,6 @@ export default function Field({
     // Promoting from the EX area (5-9) up to the field (0-4) plays the reveal.
     if (fromIndex >= 5 && toIndex < 5)
       triggerCardReveal(cardName, reduxCurrentRoom, toIndex, fieldSlotCenter(toIndex));
-  };
-
-  const handleMoveOnField = () => {
-    handleClose();
-    setReady(true);
-    setReadyToMoveOnField(true);
-  };
-  const handleMoveEvoOnField = () => {
-    handleEvoClose();
-    setReady(true);
-    setReadyToMoveEvoOnField(true);
   };
 
   const handleReturnToEvolveDeck = () => {
@@ -2037,11 +2046,30 @@ export default function Field({
         {isToken(name) && (
           <MenuItem onClick={handleDuplicateToken}>Duplicate</MenuItem>
         )}
-        {!isToken(name) && !isAdvanced(name) && (
-          <MenuItem onClick={handleCardToCemetery}>Cemetery</MenuItem>
-        )}
         {hasEquipAt(index) && (
           <MenuItem onClick={handleRemoveEquipment}>Remove Equipment</MenuItem>
+        )}
+        {showsUncapOptions &&
+          GRANBLUE_STATUSES.map((status) => {
+            const active = (reduxKeywordField[index] || []).includes(status);
+            return (
+              <MenuItem
+                key={status}
+                onClick={() => handleToggleGranblueStatus(status)}
+              >
+                {active ? "✓ " : ""}
+                {status}
+              </MenuItem>
+            );
+          })}
+        {!reduxCustomStatus[index] && (
+          <MenuItem onClick={handleShowStatus}>Add Status</MenuItem>
+        )}
+        {reduxCustomStatus[index] && (
+          <MenuItem onClick={handleHideStatus}>Hide Status</MenuItem>
+        )}
+         {reduxCounterField[index] < 1 && (
+          <MenuItem onClick={handleAddCounter}>Add Counter</MenuItem>
         )}
         {!reduxCustomValues[index].showAtk && (
           <MenuItem onClick={handleShowAtkDef}>Modify Atk/Def</MenuItem>
@@ -2049,29 +2077,11 @@ export default function Field({
         {reduxCustomValues[index].showAtk && (
           <MenuItem onClick={handleHideAtkDef}>Hide Atk/Def</MenuItem>
         )}
-        {reduxCounterField[index] < 1 && (
-          <MenuItem onClick={handleAddCounter}>Add Counter</MenuItem>
-        )}
-        {!isToken(name) && !isAdvanced(name) && (
-          <MenuItem onClick={handleCardToHandFromField}>Hand</MenuItem>
-        )}
-        <MenuItem onClick={handleMoveOnField}>Move</MenuItem>
-        {!isToken(name) && !isAdvanced(name) && (
-          <MenuItem onClick={handleCardToTopDeck}>Top of Deck</MenuItem>
-        )}
-        {!isToken(name) && !isAdvanced(name) && (
-          <MenuItem onClick={handleCardToBotDeck}>Bot of Deck</MenuItem>
-        )}
+
         {!isToken(name) && !isAdvanced(name) && (
           <MenuItem onClick={handleCardToBanish}>Banish</MenuItem>
         )}
 
-        {!reduxCustomStatus[index] && (
-          <MenuItem onClick={handleShowStatus}>Add Status</MenuItem>
-        )}
-        {reduxCustomStatus[index] && (
-          <MenuItem onClick={handleHideStatus}>Hide Status</MenuItem>
-        )}
         {reduxCustomStatus[index] &&
           KEYWORDS.map((kw) => (
             <MenuItem key={kw} onClick={() => handleToggleKeyword(kw)}>
@@ -2097,13 +2107,25 @@ export default function Field({
         {hasEquipAt(index) && (
           <MenuItem onClick={handleRemoveEquipment}>Remove Equipment</MenuItem>
         )}
-        <MenuItem onClick={handleMoveEvoOnField}>Move</MenuItem>
         {!reduxCustomValues[index].showAtk && (
           <MenuItem onClick={handleShowAtkDef}>Modify Atk/Def</MenuItem>
         )}
         {reduxCustomValues[index].showAtk && (
           <MenuItem onClick={handleHideAtkDef}>Hide Atk/Def</MenuItem>
         )}
+        {showsUncapOptions &&
+          GRANBLUE_STATUSES.map((status) => {
+            const active = (reduxKeywordField[index] || []).includes(status);
+            return (
+              <MenuItem
+                key={status}
+                onClick={() => handleToggleGranblueStatus(status)}
+              >
+                {active ? "✓ " : ""}
+                {status}
+              </MenuItem>
+            );
+          })}
         {!reduxCustomStatus[index] && (
           <MenuItem onClick={handleShowStatus}>Add Status</MenuItem>
         )}

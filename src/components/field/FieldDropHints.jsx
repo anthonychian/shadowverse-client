@@ -25,6 +25,7 @@ export default function FieldDropHints() {
   const field = useSelector((s) => s.card.field);
   const evoField = useSelector((s) => s.card.evoField);
   const equipField = useSelector((s) => s.card.equipField);
+  const keywordField = useSelector((s) => s.card.keywordField);
   useEffect(() => onDragHover(setDrag), []);
 
   if (!drag.active) return null;
@@ -149,8 +150,9 @@ export default function FieldDropHints() {
         // For an evolve drag the valid target is the opposite of a play: a
         // follower that's on the field and not already evolved. An equipment
         // drag wants a top-row follower with no equipment yet (evolved is
-        // fine — equipment has its own slot). Otherwise (hand play / field
-        // move) an empty zone is the valid target.
+        // fine — equipment has its own slot). A Quartz / Gold Brick drag wants
+        // any top-row follower that isn't already fully uncapped. Otherwise
+        // (hand play / field move) an empty zone is the valid target.
         const valid = drag.equip
           ? idx < 5 &&
             occupied &&
@@ -158,9 +160,15 @@ export default function FieldDropHints() {
             primaryType(field[idx]) === "Follower" &&
             equipField &&
             equipField[idx] === 0
-          : drag.evolve
-            ? occupied && evoField && evoField[idx] === 0
-            : !occupied;
+          : drag.uncap
+            ? idx < 5 &&
+              occupied &&
+              typeof field[idx] === "string" &&
+              primaryType(field[idx]) === "Follower" &&
+              !(keywordField[idx] || []).includes("Full Uncap")
+            : drag.evolve
+              ? occupied && evoField && evoField[idx] === 0
+              : !occupied;
         return (
           <div
             key={idx}

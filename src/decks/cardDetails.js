@@ -141,6 +141,22 @@ export const traitTokens = (name) => {
 export const traitsInCards = (cards = []) =>
   [...new Set((cards || []).flatMap(traitTokens))].sort();
 
+// Treasure tokens that uncap a follower when dragged from the EX area onto one.
+// Quartz uncaps on the first placement and fully uncaps on the second; a Gold
+// Brick fully uncaps in one go. The token is placed underneath the follower, so
+// it's consumed without rendering an equipment icon.
+export const QUARTZ_TOKENS = new Set([
+  "Fire Quartz TOKEN",
+  "Water Quartz TOKEN",
+  "Earth Quartz TOKEN",
+  "Wind Quartz TOKEN",
+  "Light Quartz TOKEN",
+  "Dark Quartz TOKEN",
+]);
+export const GOLD_BRICK_TOKEN = "Gold Brick TOKEN";
+export const isUncapTreasure = (name) =>
+  name === GOLD_BRICK_TOKEN || QUARTZ_TOKENS.has(name);
+
 // ---- Distinct filter option lists (computed once) ----
 
 export const CARD_TYPES = ["Follower", "Spell", "Amulet"];

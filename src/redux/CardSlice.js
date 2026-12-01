@@ -1588,6 +1588,43 @@ export const CardSlice = createSlice({
         room: state.room,
       });
     },
+    // A Quartz / Gold Brick treasure used to uncap a follower: it leaves the EX
+    // area and sits underneath the follower (tracked via the "Uncap" status), so
+    // only the field slot is cleared here — no equipment/icon is attached.
+    consumeUncapTreasureOnField: (state, action) => {
+      const card = action.payload.card;
+      const prevIndex = action.payload.prevIndex;
+      const targetIndex = action.payload.targetIndex;
+      const targetCard = state.field[targetIndex];
+      state.field = [
+        ...state.field.slice(0, prevIndex),
+        0,
+        ...state.field.slice(prevIndex + 1),
+      ];
+      const date = new Date().toLocaleTimeString("it-IT", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+
+      state.gameLog = [
+        ...state.gameLog,
+        {
+          text: `[${date}] (Me): Used ${card} on ${targetCard}`,
+          card,
+        },
+      ];
+      socket.emit("send msg", {
+        type: "consumeUncapTreasureOnField",
+        updates: [
+          {
+            type: "log",
+            data: { text: `Used ${card} on ${targetCard}`, card },
+          },
+          { type: "field", data: state.field },
+        ],
+        room: state.room,
+      });
+    },
     removeTokenOnField: (state, action) => {
       const card = action.payload.card;
       const prevIndex = action.payload.index;
@@ -4169,6 +4206,7 @@ export const {
   addToCemeteryFromTopOfDeck,
   addToBanishFromDeck,
   addToBanishFromTopOfDeck,
+  consumeUncapTreasureOnField,
   removeTokenOnField,
   moveCardOnField,
   moveEvoAndBaseOnField,

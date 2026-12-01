@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { artImage, artThumb } from "../../decks/getCards";
-import { primaryType } from "../../decks/cardDetails";
+import { primaryType, isUncapTreasure } from "../../decks/cardDetails";
 import { motion, useDragControls } from "framer-motion";
 import {
   modifyAtk,
@@ -249,6 +249,14 @@ export default function Card({
     !opponentField &&
     typeof name === "string" &&
     primaryType(name) === "Equipment";
+  // Quartz / Gold Brick uncap a follower instead of attaching as equipment, so
+  // flag the drag the same way to highlight top-row followers as valid targets.
+  const isUncapTreasureDrag =
+    onField &&
+    !opponentField &&
+    idx >= 5 &&
+    typeof name === "string" &&
+    isUncapTreasure(name);
   const handleFieldDragStart = () => {
     setDragHover({
       active: true,
@@ -259,6 +267,7 @@ export default function Card({
       deck: null,
       evoDeck: false,
       equip: isEquipmentDrag,
+      uncap: isUncapTreasureDrag,
       hideFrontRow: isSpellCard,
       showCemetery: fieldCemeteryTarget,
       showHand: fieldExtraTargets,
@@ -293,6 +302,7 @@ export default function Card({
       deck: fieldExtraTargets ? deckHalfAt(x, y) : null,
       evoDeck: fieldEvoDeckTarget && isOverEvoDeck(x, y),
       equip: isEquipmentDrag,
+      uncap: isUncapTreasureDrag,
       hideFrontRow: isSpellCard,
       showCemetery: fieldCemeteryTarget,
       showHand: fieldExtraTargets,
