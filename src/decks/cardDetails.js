@@ -157,6 +157,13 @@ export const GOLD_BRICK_TOKEN = "Gold Brick TOKEN";
 export const isUncapTreasure = (name) =>
   name === GOLD_BRICK_TOKEN || QUARTZ_TOKENS.has(name);
 
+// Only Granblue followers can be uncapped by a Quartz / Gold Brick treasure, so
+// drag-and-drop checks the target follower's trait before applying one.
+export const isGranblueFollower = (name) => {
+  if (!name || primaryType(name) !== "Follower") return false;
+  return traitTokens(name).some((t) => t.toLowerCase() === "granblue");
+};
+
 // ---- Distinct filter option lists (computed once) ----
 
 export const CARD_TYPES = ["Follower", "Spell", "Amulet"];

@@ -12,7 +12,7 @@ import {
   getEvoDeckRect,
   getSpellPlayedStripRect,
 } from "./handDrag";
-import { primaryType } from "../../decks/cardDetails";
+import { primaryType, isGranblueFollower } from "../../decks/cardDetails";
 
 // Drop-target hints shown while a hand card is being dragged: outlines the 10
 // field zones and highlights the one under the cursor (green when free, red when
@@ -164,7 +164,7 @@ export default function FieldDropHints() {
             ? idx < 5 &&
               occupied &&
               typeof field[idx] === "string" &&
-              primaryType(field[idx]) === "Follower" &&
+              isGranblueFollower(field[idx]) &&
               !(keywordField[idx] || []).includes("Full Uncap")
             : drag.evolve
               ? occupied && evoField && evoField[idx] === 0

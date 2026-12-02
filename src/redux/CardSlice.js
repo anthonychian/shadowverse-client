@@ -188,7 +188,11 @@ export const CardSlice = createSlice({
     enemyBanish: [],
     // Shared "played" pile shown above each player's cemetery. Both players can
     // drop cards here and move them back out; the array itself is synced.
+    // `playedOwner` records who played the card currently in the shared slot
+    // ("self" | "enemy" | null) so an evicted card goes to its owner's cemetery,
+    // not whoever happened to play the next card.
     played: [],
+    playedOwner: null,
     enemyEvoDeck: [
       { card: "", status: false },
       { card: "", status: false },
@@ -2737,9 +2741,25 @@ export const CardSlice = createSlice({
       });
     },
     setPlayed: (state, action) => {
-      state.played = Array.isArray(action.payload)
-        ? action.payload.slice(0, 1)
-        : [];
+      // Accept either a plain array (a live "played" update from the opponent,
+      // so the card is theirs) or `{ cards, owner }` for full-state syncs where
+      // the sender's own `playedOwner` has to be inverted for our perspective.
+      const payload = action.payload;
+      const cards = Array.isArray(payload) ? payload : payload?.cards;
+      state.played = Array.isArray(cards) ? cards.slice(0, 1) : [];
+      state.playedOwner = state.played.length
+        ? Array.isArray(payload)
+          ? "enemy"
+          : payload?.owner || "enemy"
+        : null;
+    },
+    // The opponent evicted one of OUR played cards when they played over it.
+    // The update can't be a normal "cemetery" one (that lands in enemyCemetery),
+    // so it arrives as "ownCemeteryAdd" and is applied to our own cemetery.
+    addToOwnCemetery: (state, action) => {
+      const card = action.payload;
+      if (!card) return;
+      state.cemetery = [card, ...state.cemetery];
     },
     playCardToSharedZone: (state, action) => {
       const { card, index, from } = action.payload;
@@ -2764,14 +2784,19 @@ export const CardSlice = createSlice({
         state.deck = state.deck.filter((_, i) => i !== index);
       }
 
-      // Single-slot zone: if a card is already there, it goes to the cemetery
-      // so the new card can take its place. Tokens cease to exist instead.
+      // Single-slot zone: if a card is already there, it goes to its OWNER's
+      // cemetery so the new card can take its place. Tokens cease to exist.
       const previous = state.played[0];
+      const previousOwner = state.playedOwner;
       const previousIsToken =
         typeof previous === "string" && previous.slice(-5) === "TOKEN";
-      if (previous && !previousIsToken)
-        state.cemetery = [previous, ...state.cemetery];
+      if (previous && !previousIsToken) {
+        if (previousOwner === "enemy")
+          state.enemyCemetery = [previous, ...state.enemyCemetery];
+        else state.cemetery = [previous, ...state.cemetery];
+      }
       state.played = [card];
+      state.playedOwner = "self";
 
       if (previous) {
         state.gameLog = [
@@ -2803,13 +2828,19 @@ export const CardSlice = createSlice({
             card: previous,
           },
         });
-        if (!previousIsToken)
-          updates.push({ type: "cemetery", data: state.cemetery });
+        if (!previousIsToken) {
+          // If the evicted card was the opponent's, they must put it in their
+          // own cemetery (mirrored here as enemyCemetery). Otherwise it's ours,
+          // which the opponent mirrors as their enemyCemetery.
+          if (previousOwner === "enemy")
+            updates.push({ type: "ownCemeteryAdd", data: previous });
+          else updates.push({ type: "cemetery", data: state.cemetery });
+        }
       }
       if (from === "hand") updates.push({ type: "hand", data: state.hand });
       else if (from === "field")
         updates.push({ type: "field", data: state.field });
-      else if (from === "cemetery" && !previous)
+      else if (from === "cemetery")
         updates.push({ type: "cemetery", data: state.cemetery });
       else if (from === "banish")
         updates.push({ type: "banish", data: state.banish });
@@ -2830,6 +2861,7 @@ export const CardSlice = createSlice({
         minute: "2-digit",
       });
       state.played = state.played.filter((_, i) => i !== action.payload.index);
+      state.playedOwner = null;
       state.hand = [...state.hand, card];
 
       state.gameLog = [
@@ -2864,6 +2896,7 @@ export const CardSlice = createSlice({
       state.played = state.played.filter(
         (_, i) => i !== action.payload.indexInPlayed,
       );
+      state.playedOwner = null;
       state.field = [
         ...state.field.slice(0, newIndex),
         card,
@@ -2906,6 +2939,7 @@ export const CardSlice = createSlice({
         minute: "2-digit",
       });
       state.played = state.played.filter((_, i) => i !== action.payload.index);
+      state.playedOwner = null;
       state.deck = [card, ...state.deck];
 
       state.gameLog = [
@@ -2940,6 +2974,7 @@ export const CardSlice = createSlice({
         minute: "2-digit",
       });
       state.played = state.played.filter((_, i) => i !== action.payload.index);
+      state.playedOwner = null;
       state.deck = [...state.deck, card];
 
       state.gameLog = [
@@ -2969,13 +3004,19 @@ export const CardSlice = createSlice({
     movePlayedToCemetery: (state, action) => {
       const card = state.played[action.payload.index];
       if (!card) return;
+      const owner = state.playedOwner;
       const date = new Date().toLocaleTimeString("it-IT", {
         hour: "2-digit",
         minute: "2-digit",
       });
       state.played = state.played.filter((_, i) => i !== action.payload.index);
+      state.playedOwner = null;
       const isToken = card.slice(-5) === "TOKEN";
-      if (!isToken) state.cemetery = [card, ...state.cemetery];
+      if (!isToken) {
+        if (owner === "enemy")
+          state.enemyCemetery = [card, ...state.enemyCemetery];
+        else state.cemetery = [card, ...state.cemetery];
+      }
 
       state.gameLog = [
         ...state.gameLog,
@@ -2999,7 +3040,11 @@ export const CardSlice = createSlice({
         },
         { type: "played", data: state.played },
       ];
-      if (!isToken) updates.push({ type: "cemetery", data: state.cemetery });
+      if (!isToken) {
+        if (owner === "enemy")
+          updates.push({ type: "ownCemeteryAdd", data: card });
+        else updates.push({ type: "cemetery", data: state.cemetery });
+      }
 
       socket.emit("send msg", {
         type: "movePlayedToCemetery",
@@ -3015,6 +3060,7 @@ export const CardSlice = createSlice({
         minute: "2-digit",
       });
       state.played = state.played.filter((_, i) => i !== action.payload.index);
+      state.playedOwner = null;
       state.banish = [card, ...state.banish];
 
       state.gameLog = [
@@ -3615,8 +3661,12 @@ export const CardSlice = createSlice({
       }
       if (s.cemetery !== undefined) state.cemetery = s.cemetery;
       if (s.cemeteryInstanceIds !== undefined) state.cemeteryInstanceIds = s.cemeteryInstanceIds;
-      if (s.played !== undefined)
+      if (s.played !== undefined) {
         state.played = Array.isArray(s.played) ? s.played.slice(0, 1) : [];
+        state.playedOwner = state.played.length
+          ? s.playedOwner || "self"
+          : null;
+      }
       if (s.evoDeck !== undefined) state.evoDeck = s.evoDeck;
       if (s.deck !== undefined) state.deck = s.deck;
       if (s.playPoints !== undefined) state.playPoints = s.playPoints;
@@ -3685,8 +3735,12 @@ export const CardSlice = createSlice({
       if (s.cardback !== undefined) state.cardback = s.cardback;
       if (s.cemetery !== undefined) state.cemetery = s.cemetery;
       if (s.banish !== undefined) state.banish = s.banish;
-      if (s.played !== undefined)
+      if (s.played !== undefined) {
         state.played = Array.isArray(s.played) ? s.played.slice(0, 1) : [];
+        state.playedOwner = state.played.length
+          ? s.playedOwner || "self"
+          : null;
+      }
       if (s.evoDeck !== undefined) {
         state.evoDeck = s.evoDeck;
         if (Array.isArray(s.initialEvoDeck)) {
@@ -3841,6 +3895,7 @@ export const CardSlice = createSlice({
       state.cemetery = [];
       state.enemyCemetery = [];
       state.played = [];
+      state.playedOwner = null;
       state.enemyArrow = { idx: -1, show: false };
       state.enemyEvoDeck = [
         { card: "", status: false },
@@ -3962,6 +4017,7 @@ export const CardSlice = createSlice({
       state.cemetery = [];
       state.enemyCemetery = [];
       state.played = [];
+      state.playedOwner = null;
       state.enemyArrow = { idx: -1, show: false };
       state.enemyEvoDeck = [
         { card: "", status: false },
@@ -4111,6 +4167,7 @@ export const CardSlice = createSlice({
       state.cemeteryInstanceIds = [];
       state.banish = [];
       state.played = [];
+      state.playedOwner = null;
       state.currentCard = "";
       state.currentEvo = "";
       state.currentCardIndex = -1;
@@ -4193,6 +4250,7 @@ export const {
   placeTokenOnField,
   placeToBanishFromField,
   setPlayed,
+  addToOwnCemetery,
   playCardToSharedZone,
   movePlayedToHand,
   movePlayedToField,

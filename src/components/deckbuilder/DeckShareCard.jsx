@@ -170,10 +170,10 @@ export default function DeckShareCard({ deck, ownerName, url }) {
     .map((t) => `${types[t]} ${t}${types[t] === 1 ? "" : "s"}`)
     .join("  •  ");
 
-  // The deck's own hero art: the chosen cover card when set (main or evolve),
-  // otherwise the most expensive card overall — a decent stand-in for "what this
-  // deck is about".
-  const allNames = [...(deck?.deck || []), ...(deck?.evoDeck || [])];
+  // The deck's own hero art: the chosen cover card when set (main, evolve, or
+  // favorite tokens), otherwise the most expensive card overall — a decent
+  // stand-in for "what this deck is about".
+  const allNames = [...(deck?.deck || []), ...(deck?.evoDeck || []), ...(deck?.favoriteTokens || [])];
   const hero =
     deck?.cover && allNames.includes(deck.cover) ? deck.cover : keyCard(allNames);
   const heroSrc = hero ? artImage(hero, art) : null;

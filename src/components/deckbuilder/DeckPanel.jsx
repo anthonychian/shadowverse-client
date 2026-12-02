@@ -165,7 +165,8 @@ const CardThumb = ({ name, artNo, height = 22 }) => (
 
 // Cover Card dropdown: which card's art is the deck's tile. "Auto" (empty)
 // falls back to the middle main-deck card. Options are the deck's own cards,
-// unique names across main + evolve decks, ordered cheapest first.
+// unique names across main and evolve decks, ordered cheapest first, followed
+// by the favorite tokens (also cheapest first).
 const CoverSelect = ({ cover, onCoverChange, options, artNoOf, inputSx }) => {
   const value = cover && options.includes(cover) ? cover : "";
   return (
@@ -328,11 +329,14 @@ export default function DeckPanel({
     "& .MuiSvgIcon-root": { color: COLORS.textDim },
   };
   // Cards eligible to be the cover: every unique card in the deck, main and
-  // evolve together, ordered cheapest first like the rest of the panel.
+  // evolve together, ordered cheapest first like the rest of the panel, with
+  // favorite tokens listed after them (also cheapest first).
   const coverNames = (() => {
     const merged = new Map(deckMap);
     for (const [n, c] of evoDeckMap) merged.set(n, (merged.get(n) || 0) + c);
-    return sortedEntries(merged).map(([n]) => n);
+    const cards = sortedEntries(merged).map(([n]) => n);
+    const tokens = sortedEntries(favoriteTokenMap || new Map()).map(([n]) => n);
+    return [...cards, ...tokens.filter((n) => !merged.has(n))];
   })();
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", gap: 10 }}>

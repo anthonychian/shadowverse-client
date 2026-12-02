@@ -16,6 +16,7 @@ import {
   playCardToSharedZone,
   movePlayedToField,
   setPlayed,
+  addToOwnCemetery,
   consumeUncapTreasureOnField,
   removeTokenOnField,
   evolveCardOnField,
@@ -113,6 +114,7 @@ import {
   getDetails,
   primaryType,
   isUncapTreasure,
+  isGranblueFollower,
   GOLD_BRICK_TOKEN,
 } from "../../decks/cardDetails";
 import { doubleEvoOtherSide } from "../../decks/doubleEvo";
@@ -241,15 +243,6 @@ const KEYWORDS = [
 // Uncap"). They're stored alongside the keyword statuses so they render as the
 // same status boxes and sync to the opponent; selecting one clears the other.
 const GRANBLUE_STATUSES = ["Uncap", "Full Uncap"];
-
-const isGranblueFollower = (cardName) => {
-  if (!cardName) return false;
-  if (primaryType(cardName) !== "Follower") return false;
-  const trait = (getDetails(cardName) || {}).trait || "";
-  return trait
-    .split("/")
-    .some((t) => t.trim().toLowerCase() === "granblue");
-};
 
 // White Psalm's [lastwords] summons a Black Psalm, so its context menu gets a
 // dedicated one-click swap (see handleSummonBlackPsalm).
@@ -529,6 +522,11 @@ export default function Field({
         case "played":
           dispatch(setPlayed(update.data));
           break;
+        case "ownCemeteryAdd":
+          // The opponent played over one of OUR cards in the shared played
+          // zone; it belongs in our cemetery, not theirs.
+          dispatch(addToOwnCemetery(update.data));
+          break;
         case "evoDeck":
           dispatch(setEnemyEvoDeck(update.data));
           break;
@@ -775,7 +773,13 @@ export default function Field({
               if (fullState.enemyCemetery !== undefined)
                 dispatch(setEnemyCemetery(fullState.enemyCemetery));
               if (fullState.played !== undefined)
-                dispatch(setPlayed(fullState.played));
+                dispatch(
+                  setPlayed({
+                    cards: fullState.played,
+                    owner:
+                      fullState.playedOwner === "enemy" ? "self" : "enemy",
+                  }),
+                );
               if (fullState.enemyCardBack !== undefined)
                 dispatch(setEnemyCardBack(fullState.enemyCardBack));
               if (fullState.enemyCounter !== undefined)
@@ -1663,7 +1667,7 @@ export default function Field({
         toIndex < 5 &&
         typeof baseCard === "string" &&
         isUncapTreasure(baseCard) &&
-        primaryType(reduxField[toIndex]) === "Follower";
+        isGranblueFollower(reduxField[toIndex]);
       if (uncapping) {
         if (!applyUncapTreasure(baseCard, toIndex)) return;
         dispatch(

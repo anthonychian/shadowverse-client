@@ -815,9 +815,9 @@ export default function CreateDeck() {
     // ignores it and continues to read `deck`/`evoDeck` as name lists.
     const art = {};
     for (const [n, no] of artByName) if (deckMap.has(n) || evoDeckMap.has(n) || favoriteTokenMap.has(n)) art[n] = no;
-    // Keep the cover pointing at a card actually in the deck (main or evolve);
+    // Keep the cover pointing at a card actually in the deck (main, evolve, or favorite tokens);
     // otherwise it resets to auto so Home doesn't render a dead image.
-    const coverInDeck = deck.includes(cover) || evoDeck.includes(cover);
+    const coverInDeck = deck.includes(cover) || evoDeck.includes(cover) || favoriteTokens.includes(cover);
     const saved = { name, class: deckClass, deck, evoDeck, favoriteTokens, art, cover: coverInDeck ? cover : "" };
 
     // Every deck gets its URL at save time, so Preview always has one page to
