@@ -67,14 +67,12 @@ export default function EnemyCemetery({ setHovering, ready }) {
       !ready
     ) {
       setOpen(true);
-      setTraits([]);
       setTraitMenuAnchor(null);
       dispatch(setViewingCemeteryOpponent(true));
     }
   };
   const handleModalClose = () => {
     setOpen(false);
-    setTraits([]);
     setTraitMenuAnchor(null);
     dispatch(setViewingCemeteryOpponent(false));
   };
