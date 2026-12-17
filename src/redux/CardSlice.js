@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { socket, saveState } from "../sockets";
+import { socket, saveState, playerId } from "../sockets";
 import { getDetails, primaryType } from "../decks/cardDetails";
 import { doubleEvoOtherSide } from "../decks/doubleEvo";
 import { shuffle } from "../lib/shuffle";
@@ -117,8 +117,9 @@ export const CardSlice = createSlice({
     matchStartEpoch: 0,
     leader: "",
     // The selected deck's class, stashed on game entry so the game can auto-pick
-    // a matching leader. Not synced to the opponent (purely local).
+    // a matching leader. Synced to the opponent for the pregame roll.
     deckClass: "",
+    enemyDeckClass: "",
     evoPoints: 0,
     enemyEvoPoints: 0,
     // Manual turn counter (purely local — each player tracks their own, just
@@ -128,6 +129,25 @@ export const CardSlice = createSlice({
     enemyTurn: 0,
     firstNextTurnTaken: false,
     enemyEndTurnTaken: false,
+    // Pre-game dice roll + first-player selection (manual mode). Both clients
+    // roll automatically; ties advance the round and re-roll. Each roll is
+    // tagged with the round so late/duplicate messages from an earlier round
+    // can be ignored. `firstPlayer` is relative to this client ("self" = I go
+    // first); synced messages always carry the sender's perspective and are
+    // inverted on receipt.
+    pregameRound: 0,
+    pregameMyRoll: null,
+    pregameEnemyRoll: null,
+    firstPlayer: null,
+    firstPlayerAck: false,
+    // Automated opening hand + mulligan (manual mode). Both clients deal 4
+    // cards once the first player is chosen; the first player chooses keep or
+    // mulligan first, then the second player. The second player is granted 3
+    // evo points automatically when they finish their mulligan.
+    openingHandDealt: false,
+    mulliganDone: false,
+    enemyMulliganDone: false,
+    mulliganAck: false,
     playPoints: { available: 0, max: 0 },
     enemyPlayPoints: { available: 0, max: 0 },
     playerHealth: 20,
@@ -308,7 +328,17 @@ export const CardSlice = createSlice({
       state.leader = action.payload;
     },
     setDeckClass: (state, action) => {
-      state.deckClass = action.payload;
+      state.deckClass = action.payload || "";
+      if (state.room && state.deckClass) {
+        socket.emit("send msg", {
+          type: "deckClass",
+          data: state.deckClass,
+          room: state.room,
+        });
+      }
+    },
+    setEnemyDeckClass: (state, action) => {
+      state.enemyDeckClass = action.payload || "";
     },
     setHealth: (state, action) => {
       state.playerHealth = action.payload;
@@ -436,6 +466,258 @@ export const CardSlice = createSlice({
           },
         ];
       }
+    },
+    rollPregameDice: (state, action) => {
+      const { round, value } = action.payload || {};
+      if (typeof round !== "number" || typeof value !== "number") return;
+      // Idempotent per round (guards StrictMode double-invocation).
+      if (state.pregameMyRoll && state.pregameMyRoll.round === round) return;
+      state.pregameMyRoll = { round, value, owner: playerId };
+      socket.emit("send msg", {
+        type: "pregameDice",
+        data: state.pregameMyRoll,
+        room: state.room,
+      });
+    },
+    advancePregameRound: (state) => {
+      const my = state.pregameMyRoll;
+      const enemy = state.pregameEnemyRoll;
+      if (!my || !enemy) return;
+      if (
+        my.round !== state.pregameRound ||
+        enemy.round !== state.pregameRound
+      ) {
+        return;
+      }
+      if (my.value !== enemy.value) return;
+      state.pregameRound += 1;
+      state.pregameMyRoll = null;
+      state.pregameEnemyRoll = null;
+    },
+    receivePregameDice: (state, action) => {
+      const { round, value, owner } = action.payload || {};
+      if (typeof round !== "number" || typeof value !== "number") return;
+      // Roll records are tagged with their roller; never adopt our own roll
+      // (or a mis-attributed copy) as the opponent's.
+      if (owner && owner === playerId) return;
+      const incoming = owner ? { round, value, owner } : { round, value };
+      // Once the first player is decided, just help the peer catch up.
+      if (state.firstPlayer) {
+        socket.emit("send msg", {
+          type: "firstPlayer",
+          data: state.firstPlayer,
+          room: state.room,
+        });
+        return;
+      }
+      if (round < state.pregameRound) {
+        // Stale roll from a previous round; re-send ours so the peer can catch up.
+        if (
+          state.pregameMyRoll &&
+          state.pregameMyRoll.round === state.pregameRound
+        ) {
+          socket.emit("send msg", {
+            type: "pregameDice",
+            data: state.pregameMyRoll,
+            room: state.room,
+          });
+        }
+        return;
+      }
+      if (round > state.pregameRound) {
+        // The opponent already resolved one or more ties and rolled the next
+        // round; catch up to their round and roll ours for it.
+        state.pregameRound = round;
+        state.pregameMyRoll = null;
+        state.pregameEnemyRoll = incoming;
+        return;
+      }
+      const hadEnemyRollForRound =
+        state.pregameEnemyRoll && state.pregameEnemyRoll.round === round;
+      state.pregameEnemyRoll = incoming;
+      if (
+        !hadEnemyRollForRound &&
+        state.pregameMyRoll &&
+        state.pregameMyRoll.round === round
+      ) {
+        socket.emit("send msg", {
+          type: "pregameDice",
+          data: state.pregameMyRoll,
+          room: state.room,
+        });
+      }
+    },
+    chooseFirstPlayer: (state, action) => {
+      const choice = action.payload;
+      if (choice !== "self" && choice !== "enemy") return;
+      if (state.firstPlayer) return;
+      state.firstPlayer = choice;
+      state.firstPlayerAck = false;
+      socket.emit("send msg", {
+        type: "firstPlayer",
+        data: choice,
+        room: state.room,
+      });
+    },
+    receiveFirstPlayer: (state, action) => {
+      const choice = action.payload;
+      if (choice !== "self" && choice !== "enemy") return;
+      state.firstPlayer = choice === "self" ? "enemy" : "self";
+      socket.emit("send msg", {
+        type: "firstPlayerAck",
+        data: true,
+        room: state.room,
+      });
+    },
+    receiveFirstPlayerAck: (state) => {
+      state.firstPlayerAck = true;
+    },
+    setPregameEnemyRoll: (state, action) => {
+      if (state.firstPlayer) return;
+      const next = action.payload;
+      if (
+        !next ||
+        typeof next.round !== "number" ||
+        typeof next.value !== "number"
+      ) {
+        return;
+      }
+      if (next.round !== state.pregameRound) return;
+      // Roll records carry their roller's id. A record owned by us belongs in
+      // our own slot even if it arrived through a mirrored/full-state payload;
+      // this keeps "You" and "Opponent" from ever swapping.
+      if (next.owner === playerId) {
+        if (!state.pregameMyRoll || state.pregameMyRoll.round !== next.round) {
+          state.pregameMyRoll = next;
+        }
+        return;
+      }
+      if (state.pregameEnemyRoll && state.pregameEnemyRoll.round === next.round) {
+        return;
+      }
+      state.pregameEnemyRoll = next;
+    },
+    syncFirstPlayerFromEnemy: (state, action) => {
+      const choice = action.payload;
+      if (choice === "self") state.firstPlayer = "enemy";
+      else if (choice === "enemy") state.firstPlayer = "self";
+    },
+    dealOpeningHand: (state) => {
+      if (state.openingHandDealt || state.mulliganDone) return;
+      if (!state.firstPlayer) return;
+      state.openingHandDealt = true;
+      // A restored game may already carry a hand; don't draw a second one.
+      if (state.hand.length > 0) return;
+      const drawn = [];
+      for (let i = 0; i < 4; i++) {
+        if (state.deck.length === 0) break;
+        const card = state.deck[0];
+        state.deck = state.deck.slice(1);
+        state.hand = [...state.hand, card];
+        drawn.push(card);
+      }
+      if (drawn.length === 0) return;
+      const date = new Date().toLocaleTimeString("it-IT", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      state.gameLog = [
+        ...state.gameLog,
+        {
+          text: `[${date}] (Me): (Opening Hand) Drew ${drawn.length} cards`,
+        },
+      ];
+      socket.emit("send msg", {
+        type: "dealOpeningHand",
+        updates: [
+          { type: "log", data: { text: "Drew opening hand" } },
+          { type: "hand", data: state.hand },
+          { type: "deckSize", data: state.deck.length },
+        ],
+        room: state.room,
+      });
+    },
+    reorderMulliganHand: (state, action) => {
+      const order = action.payload;
+      if (state.mulliganDone || !state.openingHandDealt) return;
+      if (
+        !Array.isArray(order) ||
+        order.length !== state.hand.length ||
+        order.some((i) => !Number.isInteger(i) || i < 0 || i >= state.hand.length)
+      ) {
+        return;
+      }
+      if (new Set(order).size !== order.length) return;
+      state.hand = order.map((i) => state.hand[i]);
+    },
+    confirmMulligan: (state, action) => {
+      if (state.mulliganDone) return;
+      const redraw = !!action.payload;
+      const date = new Date().toLocaleTimeString("it-IT", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      let returned = [];
+      if (redraw) {
+        returned = state.hand.slice();
+        state.hand = [];
+        state.deck = shuffle([...state.deck, ...returned]);
+        for (let i = 0; i < 4; i++) {
+          if (state.deck.length === 0) break;
+          const card = state.deck[0];
+          state.deck = state.deck.slice(1);
+          state.hand = [...state.hand, card];
+        }
+        // Keep the old "Mulligan Four" log detailing each returned card.
+        for (const card of returned) {
+          state.gameLog = [
+            ...state.gameLog,
+            {
+              text: `[${date}] (Me): (Mulligan) ${card} to Deck`,
+              card,
+            },
+          ];
+        }
+      }
+      state.mulliganDone = true;
+      state.mulliganAck = false;
+      const goesSecond = state.firstPlayer === "enemy";
+      if (goesSecond) state.evoPoints = 3;
+      if (!redraw) {
+        state.gameLog = [
+          ...state.gameLog,
+          { text: `[${date}] (Me): Kept opening hand` },
+        ];
+      }
+      const updates = [
+        {
+          type: "log",
+          data: redraw
+            ? { text: `Mulligan ${returned.length} cards` }
+            : { text: "Kept opening hand" },
+        },
+        { type: "hand", data: state.hand },
+        { type: "deckSize", data: state.deck.length },
+        { type: "mulliganDone", data: true },
+      ];
+      if (goesSecond) updates.push({ type: "evoPoints", data: state.evoPoints });
+      socket.emit("send msg", {
+        type: "mulliganDone",
+        updates,
+        room: state.room,
+      });
+    },
+    receiveMulliganDone: (state, action) => {
+      if (!action.payload) return;
+      state.enemyMulliganDone = true;
+      socket.emit("send msg", {
+        type: "mulliganAck",
+        data: true,
+        room: state.room,
+      });
+    },
+    receiveMulliganAck: (state) => {
+      state.mulliganAck = true;
     },
     setCardSelectedInHand: (state, action) => {
       state.cardSelectedInHand = action.payload;
@@ -987,6 +1269,16 @@ export const CardSlice = createSlice({
         ...state.engagedField.slice(index + 1),
       ];
       state.engagedField = newEngaged;
+      socket.emit("send msg", {
+        type: "engaged",
+        data: state.engagedField,
+        room: state.room,
+      });
+    },
+    // Auto-untap: clear all of this player's engaged cards at the start of
+    // their turn and broadcast the refreshed field to the opponent.
+    refreshField: (state) => {
+      state.engagedField = state.engagedField.map(() => false);
       socket.emit("send msg", {
         type: "engaged",
         data: state.engagedField,
@@ -3728,7 +4020,40 @@ export const CardSlice = createSlice({
       if (s.enemyEndTurnTaken !== undefined) {
         state.enemyEndTurnTaken = s.enemyEndTurnTaken;
       }
+      if (s.pregameRound !== undefined) state.pregameRound = s.pregameRound;
+      if (
+        s.pregameMyRoll !== undefined ||
+        s.pregameEnemyRoll !== undefined
+      ) {
+        const rolls = [s.pregameMyRoll, s.pregameEnemyRoll].filter(Boolean);
+        const tagged = rolls.filter((r) => typeof r.owner === "string");
+        if (tagged.length > 0) {
+          // Classify by roll owner so a mirrored snapshot can't swap the dice.
+          state.pregameMyRoll =
+            tagged.find((r) => r.owner === playerId) || null;
+          state.pregameEnemyRoll =
+            tagged.find((r) => r.owner !== playerId) || null;
+        } else {
+          if (s.pregameMyRoll !== undefined) state.pregameMyRoll = s.pregameMyRoll;
+          if (s.pregameEnemyRoll !== undefined) {
+            state.pregameEnemyRoll = s.pregameEnemyRoll;
+          }
+        }
+      }
+      if (s.firstPlayer !== undefined) state.firstPlayer = s.firstPlayer;
+      if (s.firstPlayerAck !== undefined) {
+        state.firstPlayerAck = s.firstPlayerAck;
+      }
+      if (s.openingHandDealt !== undefined) {
+        state.openingHandDealt = s.openingHandDealt;
+      }
+      if (s.mulliganDone !== undefined) state.mulliganDone = s.mulliganDone;
+      if (s.enemyMulliganDone !== undefined) {
+        state.enemyMulliganDone = s.enemyMulliganDone;
+      }
+      if (s.mulliganAck !== undefined) state.mulliganAck = s.mulliganAck;
       if (s.leader !== undefined) state.leader = s.leader;
+      if (s.deckClass !== undefined) state.deckClass = s.deckClass;
       if (s.leaderActive !== undefined) state.leaderActive = s.leaderActive;
       if (s.superEvoActive !== undefined)
         state.superEvoActive = s.superEvoActive;
@@ -3861,6 +4186,7 @@ export const CardSlice = createSlice({
       state.viewingOpponentTopCards = false;
       state.enemyDeckSize = 0;
       state.enemyLeader = "";
+      state.enemyDeckClass = "";
       state.leaderActive = false;
       state.enemyLeaderActive = false;
       state.superEvoActive = true;
@@ -3874,6 +4200,15 @@ export const CardSlice = createSlice({
       state.enemyTurn = 0;
       state.firstNextTurnTaken = false;
       state.enemyEndTurnTaken = false;
+      state.pregameRound = 0;
+      state.pregameMyRoll = null;
+      state.pregameEnemyRoll = null;
+      state.firstPlayer = null;
+      state.firstPlayerAck = false;
+      state.openingHandDealt = false;
+      state.mulliganDone = false;
+      state.enemyMulliganDone = false;
+      state.mulliganAck = false;
       state.playPoints = { available: 0, max: 0 };
       state.enemyPlayPoints = { available: 0, max: 0 };
       state.playerHealth = 20;
@@ -3996,6 +4331,15 @@ export const CardSlice = createSlice({
       state.enemyTurn = 0;
       state.firstNextTurnTaken = false;
       state.enemyEndTurnTaken = false;
+      state.pregameRound = 0;
+      state.pregameMyRoll = null;
+      state.pregameEnemyRoll = null;
+      state.firstPlayer = null;
+      state.firstPlayerAck = false;
+      state.openingHandDealt = false;
+      state.mulliganDone = false;
+      state.enemyMulliganDone = false;
+      state.mulliganAck = false;
       state.playPoints = { available: 0, max: 0 };
       state.enemyPlayPoints = { available: 0, max: 0 };
       state.playerHealth = 20;
@@ -4208,6 +4552,7 @@ export const CardSlice = createSlice({
           { type: "banish", data: state.banish },
           { type: "evoDeck", data: state.evoDeck },
           { type: "art", data: state.myArt },
+          { type: "deckClass", data: state.deckClass },
           { type: "health", data: state.playerHealth },
           { type: "evoPoints", data: state.evoPoints },
           { type: "playPoints", data: state.playPoints },
@@ -4362,12 +4707,27 @@ export const {
   setEnemyTurn,
   setFirstNextTurnTaken,
   setEnemyEndTurnTaken,
+  rollPregameDice,
+  advancePregameRound,
+  receivePregameDice,
+  chooseFirstPlayer,
+  receiveFirstPlayer,
+  receiveFirstPlayerAck,
+  setPregameEnemyRoll,
+  syncFirstPlayerFromEnemy,
+  dealOpeningHand,
+  reorderMulliganHand,
+  confirmMulligan,
+  receiveMulliganDone,
+  receiveMulliganAck,
+  refreshField,
   logHealthDiff,
   setPlayPoints,
   setHealth,
   setLeader,
   setLeaderSilent,
   setDeckClass,
+  setEnemyDeckClass,
   setCardBack,
   setEnemyCardBack,
   setEnemyLeader,

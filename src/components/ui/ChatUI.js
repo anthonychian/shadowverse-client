@@ -480,7 +480,7 @@ export default function ChatUI({
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
+                  justifyContent: "flex-start",
                   gap: "0.6em",
                   padding: "0.4em 0.55em",
                   borderRadius: "8px",
@@ -521,6 +521,7 @@ export default function ChatUI({
                     alignItems: "center",
                     textAlign: "center",
                     gap: 1,
+                    flex: 1,
                     minWidth: 0,
                   }}
                 >

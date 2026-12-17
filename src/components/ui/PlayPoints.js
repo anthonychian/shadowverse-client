@@ -8,6 +8,7 @@ import IconButton from "@mui/material/IconButton";
 import "../../css/PlayPoints.css";
 import {
   drawFromDeck,
+  refreshField,
   setFirstNextTurnTaken,
   setLeaderActive,
   setPlayPoints,
@@ -39,17 +40,25 @@ export default function Scoreboard({ name }) {
   const enemyEndTurnTaken = useSelector(
     (state) => state.card.enemyEndTurnTaken,
   );
+  const firstPlayer = useSelector((state) => state.card.firstPlayer);
+  const mulliganDone = useSelector((state) => state.card.mulliganDone);
+  const enemyMulliganDone = useSelector(
+    (state) => state.card.enemyMulliganDone,
+  );
 
   const canEndTurn = leaderActive;
   const canNextTurn =
     !leaderActive &&
-    (!firstNextTurnTaken ||
-      (enemyEndTurnTaken && !enemyLeaderActive));
+    (firstNextTurnTaken
+      ? enemyEndTurnTaken && !enemyLeaderActive
+      : firstPlayer === "self" && mulliganDone && enemyMulliganDone);
 
   const buttonBackgroundColor = "rgba(0, 0, 0, 0.6)";
 
   const nextTurn = () => {
     if (!canNextTurn) return;
+    // Auto-untap: refresh all of our engaged cards at turn start.
+    dispatch(refreshField());
     incrementBoth();
     dispatch(setTurn(reduxTurn + 1));
     dispatch(setLeaderActive(true));

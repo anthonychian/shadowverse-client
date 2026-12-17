@@ -42,6 +42,7 @@ import { persistor } from "../redux/store";
 import { shuffle } from "../lib/shuffle";
 import ActiveGamesBoard from "../components/ui/ActiveGamesBoard";
 import { ensureShare } from "../lib/shares";
+import { alertOpponentJoined, primeJoinChime } from "../lib/roomJoinAlert";
 
 import CloseIcon from "@mui/icons-material/Close";
 import {
@@ -136,6 +137,7 @@ export default function Home() {
   // (across the 3 rendered copies) nearest the centre ΓÇö that slot scales up.
   const carouselRef = useRef(null);
   const carouselSettleRef = useRef(null);
+  const myRoomRef = useRef(null);
   const [carouselActiveK, setCarouselActiveK] = useState(0);
 
   const reduxDecks = useSelector(selectDecks);
@@ -178,9 +180,16 @@ export default function Home() {
   }));
 
   useEffect(() => {
+    myRoomRef.current = myRoom;
+  }, [myRoom]);
+
+  useEffect(() => {
     dispatch(setGameMode("manual"));
 
-    const onStartGame = () => handleNavigateToGame();
+    const onStartGame = () => {
+      if (myRoomRef.current) alertOpponentJoined();
+      handleNavigateToGame();
+    };
 
     const onActiveUsers = (data) => dispatch(setActiveUsers(data));
     socket.on("start_game", onStartGame);
@@ -326,6 +335,7 @@ export default function Home() {
   const handleCreateRoom = () => {
     if (Object.keys(selectedDeck).length !== 0) {
       if (socket.id) {
+        primeJoinChime();
         const roomId = parseInt(Math.random() * 10000000).toString();
         // Hosting a fresh game abandons any game we could have reconnected to.
         const prev = getSavedRoom();

@@ -24,7 +24,7 @@ const PIP_LAYOUT = {
   6: [0, 2, 3, 5, 6, 8],
 };
 
-function DiceFace({ value }) {
+export function DiceFace({ value }) {
   const pips = PIP_LAYOUT[value] || [4];
   return (
     <div

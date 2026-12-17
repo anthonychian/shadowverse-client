@@ -25,6 +25,8 @@ import { useEngineSync } from "../components/hooks/useEngineSync";
 import { setLeader, setMatchStart } from "../redux/CardSlice";
 import { randomLeaderForClass } from "../decks/classLeaders";
 import MatchTimer from "../components/ui/MatchTimer";
+import PregameRoll from "../components/field/PregameRoll";
+import Mulligan from "../components/field/Mulligan";
 import initialWallpaper from "../../src/assets/wallpapers/3.png";
 
 const RIGHT_CHAT_MIN_HEIGHT = 160;
@@ -231,6 +233,8 @@ export default function Game(callback) {
     >
       <UiChromeRestore />
       <MatchTimer />
+      <PregameRoll />
+      <Mulligan />
       {!uiChromeHidden && (
         <Selection
           setSelectedOption={setSelectedOption}

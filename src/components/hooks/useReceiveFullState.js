@@ -23,6 +23,7 @@ import {
   setEnemyHand,
   setEnemyHealth,
   setEnemyLeader,
+  setEnemyDeckClass,
   setEnemyLeaderActive,
   setEnemySuperEvoActive,
   setEnemyPlayPoints,
@@ -32,6 +33,9 @@ import {
   restoreOwnState,
   setPlayed,
   setSelfResyncing,
+  setPregameEnemyRoll,
+  syncFirstPlayerFromEnemy,
+  receiveMulliganDone,
 } from "../../redux/CardSlice";
 
 const applyEnemyState = (dispatch, s) => {
@@ -40,6 +44,7 @@ const applyEnemyState = (dispatch, s) => {
   if (s.equipField !== undefined) dispatch(setEnemyEquipField(s.equipField));
   if (s.hand !== undefined) dispatch(setEnemyHand(s.hand));
   if (s.leader !== undefined) dispatch(setEnemyLeader(s.leader));
+  if (s.deckClass !== undefined) dispatch(setEnemyDeckClass(s.deckClass));
   if (s.leaderActive !== undefined) {
     dispatch(setEnemyLeaderActive(s.leaderActive));
     if (s.leaderActive === false) dispatch(setEnemyEndTurnTaken(true));
@@ -71,6 +76,20 @@ const applyEnemyState = (dispatch, s) => {
   if (s.customValues !== undefined)
     dispatch(setEnemyCustomValues(s.customValues));
   if (s.engagedField !== undefined) dispatch(setEnemyEngaged(s.engagedField));
+  // The opponent's own pregame roll is our view of their roll; their first
+  // player choice is relative to them, so invert it for us.
+  if (s.pregameMyRoll !== undefined) {
+    dispatch(setPregameEnemyRoll(s.pregameMyRoll));
+  }
+  // Tagged rolls let us recover our own roll / opponent's roll correctly even
+  // if the snapshot came from a mirrored state.
+  if (s.pregameEnemyRoll?.owner !== undefined) {
+    dispatch(setPregameEnemyRoll(s.pregameEnemyRoll));
+  }
+  if (s.firstPlayer === "self" || s.firstPlayer === "enemy") {
+    dispatch(syncFirstPlayerFromEnemy(s.firstPlayer));
+  }
+  if (s.mulliganDone === true) dispatch(receiveMulliganDone(true));
   // The opponent's own art choices (their `myArt`) become our enemy art.
   if (s.myArt !== undefined) dispatch(setEnemyArt(s.myArt));
   // Likewise their Discord identity (their `myName`/`myAvatar`).

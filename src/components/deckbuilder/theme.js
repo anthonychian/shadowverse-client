@@ -158,5 +158,15 @@ export const CLASS_ORDER = [
 // Deck Class dropdown: crafts plus the collab classes (a whole deck can be a
 // collab class even though the pool filter doesn't need a pill for them).
 export const DECK_CLASS_ORDER = [
-  ...CLASS_ORDER, "idolmaster", "umamusume", "vanguard", "priconne", "grandblue",
+  "forest",
+  "sword",
+  "rune",
+  "dragon",
+  "abyss",
+  "haven",
+  "idolmaster",
+  "umamusume",
+  "vanguard",
+  "priconne",
+  "grandblue",
 ];

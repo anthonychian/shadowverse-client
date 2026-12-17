@@ -28,3 +28,13 @@ export const randomLeaderForClass = (cls) => {
   if (!pool || pool.length === 0) return "";
   return pool[Math.floor(Math.random() * pool.length)];
 };
+
+// Reverse lookup so UI can fall back to a leader's class when the deck class
+// hasn't arrived from the opponent yet.
+const LEADER_CLASS = Object.fromEntries(
+  Object.entries(CLASS_LEADERS).flatMap(([cls, leaders]) =>
+    leaders.map((leader) => [leader, cls]),
+  ),
+);
+
+export const classForLeader = (leader) => LEADER_CLASS[leader] || "";

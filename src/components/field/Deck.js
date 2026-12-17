@@ -4,8 +4,6 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   drawFromDeck,
   shuffleDeck,
-  mulliganFour,
-  drawFourFromDeck,
   shuffleCards,
   addToHandFromDeck,
   addToHandFromDeckWithoutRevealing,
@@ -405,19 +403,8 @@ export default function Deck({
     if (reduxDeck.length > 0) triggerGameAnimation("shuffle", reduxRoom);
   };
 
-  const handleMulligan = () => {
-    // handlePopoverClose();
-    dispatch(mulliganFour());
-  };
-
   const handleDraw = () => {
     doDraw();
-  };
-
-  const handleDrawFour = () => {
-    // handlePopoverClose();
-    dispatch(drawFourFromDeck());
-    if (reduxDeck.length > 0) triggerGameAnimation("draw", reduxRoom);
   };
 
   const handleShuffleHand = () => {
@@ -812,8 +799,6 @@ export default function Deck({
             <MenuItem onClick={() => handleShuffle()}>Shuffle Deck</MenuItem>
             <MenuItem onClick={() => handleViewDeck()}>View Deck</MenuItem>
             <MenuItem onClick={() => handleRevealDeck()}>Look At Top</MenuItem>
-            <MenuItem onClick={() => handleDrawFour()}>Draw Four</MenuItem>
-            <MenuItem onClick={() => handleMulligan()}>Mulligan Four</MenuItem>
             <MenuItem onClick={() => handleShuffleHand()}>
               Shuffle Hand
             </MenuItem>

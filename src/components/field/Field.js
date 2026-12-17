@@ -66,6 +66,7 @@ import {
   setEnemyPlayPoints,
   setEnemyHealth,
   setEnemyLeader,
+  setEnemyDeckClass,
   setEnemyCounter,
   setEnemyAura,
   setEnemyBane,
@@ -108,6 +109,11 @@ import {
   clearEquipmentAtIndex,
   removeEquipmentOnField,
   setEnemyEquipField,
+  receivePregameDice,
+  receiveFirstPlayer,
+  receiveFirstPlayerAck,
+  receiveMulliganDone,
+  receiveMulliganAck,
 } from "../../redux/CardSlice";
 import { artImage } from "../../decks/getCards";
 import {
@@ -557,6 +563,9 @@ export default function Field({
         case "leader":
           dispatch(setEnemyLeader(update.data));
           break;
+        case "deckClass":
+          dispatch(setEnemyDeckClass(update.data));
+          break;
         case "showHand":
           dispatch(setShowEnemyHand(update.data));
           break;
@@ -623,6 +632,21 @@ export default function Field({
           break;
         case "dice":
           dispatch(setEnemyDice(update.data));
+          break;
+        case "pregameDice":
+          dispatch(receivePregameDice(update.data));
+          break;
+        case "firstPlayer":
+          dispatch(receiveFirstPlayer(update.data));
+          break;
+        case "firstPlayerAck":
+          dispatch(receiveFirstPlayerAck(update.data));
+          break;
+        case "mulliganDone":
+          dispatch(receiveMulliganDone(update.data));
+          break;
+        case "mulliganAck":
+          dispatch(receiveMulliganAck());
           break;
         case "leaderActive":
           dispatch(setEnemyLeaderActive(update.data));
@@ -760,6 +784,8 @@ export default function Field({
                 dispatch(setEnemyHand(fullState.enemyHand));
               if (fullState.enemyLeader !== undefined)
                 dispatch(setEnemyLeader(fullState.enemyLeader));
+              if (fullState.enemyDeckClass !== undefined)
+                dispatch(setEnemyDeckClass(fullState.enemyDeckClass));
               if (fullState.enemyHealth !== undefined)
                 dispatch(setEnemyHealth(fullState.enemyHealth));
               if (fullState.enemyPlayPoints !== undefined)
