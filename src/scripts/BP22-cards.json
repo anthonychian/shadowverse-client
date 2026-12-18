@@ -33,7 +33,7 @@
       "cost": "3",
       "attack": "1",
       "defense": "3",
-      "effect": "Bane. [fanfare] Banish X Pixie cards from your EX area: Draw X cards. Discard X cards. [act] [engage]: Deal 6 damage to each enemy leader and each enemy follower on the field. Activate only if there are at least 20 [forestcraft] cards in your cemetery."
+      "effect": "Bane. [fanfare] Banish X Pixie cards from your EX area: Draw X cards. Discard X cards. [act] [engage]: Deal 6 damage to each enemy leader and enemy follower on the field. Activate only if there are at least 20 [forestcraft] cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-002EN.png"
   },
@@ -90,7 +90,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "This costs 1 less to play if there's a Brilliant Fairy on your field. [evolve] [cost01]: Evolve this."
+      "effect": "This costs 1 less to play if there's a Brilliant Fairy on your field. ---------- [evolve] [cost01]: Evolve this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-005EN.png"
   },
@@ -128,7 +128,7 @@
       "cost": "7",
       "attack": "4",
       "defense": "4",
-      "effect": "This costs X less to play. X equals the number of Pixie cards in your EX area. [fanfare] Select an enemy follower on the field. Destroy it, draw 2 cards, then discard a card"
+      "effect": "This costs X less to play. X equals the number of Pixie cards in your EX area. ---------- [fanfare] Select an enemy follower on the field. Destroy it, draw 2 cards, then discard a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-007EN.png"
   },
@@ -204,7 +204,7 @@
       "cost": "1",
       "attack": "2",
       "defense": "1",
-      "effect": "[fanfare] Put a Fairy token into your EX area. Then, if there are 5 Pixie cards in your EX area, give your leader [defense]+1 and draw a card"
+      "effect": "[fanfare] Put a Fairy token into your EX area. Then, if there are 5 Pixie cards in your EX area, give your leader [defense]+1 and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-011EN.png"
   },
@@ -223,7 +223,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "[act] [engage]: Select another Crystalian follower on your field and give it Storm. Activate only if there are at least 3 Crystalian cards in your cemetery"
+      "effect": "[act] [engage]: Select another Crystalian follower on your field and give it Storm. Activate only if there are at least 3 Crystalian cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-012EN.png"
   },
@@ -242,7 +242,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Banish 2 Pixie cards from your EX area: Select an enemy follower on the field. Deal it 5 damage and draw a card."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Banish 2 Pixie token cards from your EX area: Select an enemy follower on the field. Deal it 5 damage and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-013EN.png"
   },
@@ -280,7 +280,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "3",
-      "effect": "Ward. [fanfare] Put 2 Fairy tokens into your EX area. Draw a card. Discard a card"
+      "effect": "Ward. [fanfare] Put 2 Fairy tokens into your EX area. Draw a card. Discard a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-015EN.png"
   },
@@ -318,7 +318,7 @@
       "cost": "1",
       "attack": "2",
       "defense": "2",
-      "effect": "Once on each of your turns, when at least 1 Pixie card you control leaves the EX area, put X Fairy tokens into your EX area. X equals the number of Pixie cards had left the EX area."
+      "effect": "Once on each of your turns, when 1 or more cards leave your EX area, put X Fairy tokens into your EX area. X equals the number of cards that left your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-017EN.png"
   },
@@ -337,7 +337,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "[quick]. Select an enemy follower on the field and deal it 3 damage. If there's a Verdant follower on your field, deal 1 damage to each enemy leader and draw a card"
+      "effect": "[quick] Select an enemy follower on the field. Deal it 3 damage and, if there's a Verdant follower on your field, deal 1 damage to each enemy leader and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-018EN.png"
   },
@@ -356,7 +356,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "8",
-      "effect": "Rush. Assail. 10 times during your turn, when this deals combat damage, refresh it. Strike - Give this [defense]+1. Recover 1 play point."
+      "effect": "Rush. Assail. Strike - Give this [defense]+1. Recover 1 play point. 10 times on each of your turns, when this deals combat damage, refresh it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-019EN.png"
   },
@@ -375,7 +375,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "4",
-      "effect": "Whenever a Glittering Gold token is put into your EX area, select an enemy follower on the field and deal it 1 damage. [fanfare] Put a Glittering Gold token into your EX area. Then, if there are at least 4 cards named Glittering Gold in your EX area, recover 3 play points."
+      "effect": "[fanfare] Put a Glittering Gold token into your EX area. Then, if there are at least 4 cards named Glittering Gold in your EX area, recover 3 play points. Whenever a Glittering Gold is put into your EX area, select an enemy follower on the field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-020EN.png"
   },
@@ -413,7 +413,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Super-Evolve - Give this \"Whenever a Glittering Gold is put into your EX area, deal 1 damage to each enemy leader and enemy follower on the field\". Put a Glittering Gold token into your EX area. [act] Banish 2 cards named Glittering Gold from your EX area: Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Draw 2 cards. Put a card from your hand on the bottom of your deck."
+      "effect": "On Super-Evolve - Give this \"Whenever a Glittering Gold is put into your EX area, deal 1 damage to each enemy leader and enemy follower on the field.\" Put a Glittering Gold token into your EX area. [act] Banish 2 cards named Glittering Gold from your EX area: Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Draw 2 cards. Put a card from your hand on the bottom of your deck."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-022EN.png"
   },
@@ -451,7 +451,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Assail. On Evolve - Select a follower on your field. For the rest of this turn, it has \"This doesn't take combat damage.\""
+      "effect": "Assail. On Evolve - Select a follower on your field and give it \"This doesn't take combat damage\" for the rest of this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-024EN.png"
   },
@@ -470,7 +470,7 @@
       "cost": "8",
       "attack": "3",
       "defense": "9",
-      "effect": "Rush. Assail. Bane. During your turn, whenever an enemy follower is put from the field into the cemetery, deal its leader damage equal to its attack."
+      "effect": "Rush. Assail. Bane. During your turn, whenever an enemy follower is put from the field into the cemetery, deal damage to its leader equal to its attack."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-025EN.png"
   },
@@ -489,7 +489,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "This costs 3 less to play if there are at least 5 faceup evolved followers in your evolve deck. If there are 10, it costs 5 less instead. Storm."
+      "effect": "If there are at least 5 faceup evolved followers in your evolve deck, this costs 3 less to play. If there are 10, it costs 5 less instead. ---------- Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-026EN.png"
   },
@@ -508,7 +508,7 @@
       "cost": "3",
       "attack": "2",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there's a follower on your field with both the Commander and Thief traits, evolve this."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there's a Commander–Thief follower on your field, evolve this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-027EN.png"
   },
@@ -565,7 +565,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "Put a Steelclad Knight, Shield Guardian, and Knight token into your EX area. If there are 5 cards in your EX area, the next [swordcraft] token follower you play this turn costs 2 less."
+      "effect": "Put a Steelclad Knight, Shield Guardian, and Knight token into your EX area. Then, if there are 5 cards in your EX area, the next [swordcraft] token follower you play this turn costs 2 less."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-030EN.png"
   },
@@ -584,7 +584,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "4",
-      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Look at the top 4 cards of your deck. You may summon a follower that costs 3 or less and a follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order."
+      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-031EN.png"
   },
@@ -679,7 +679,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "1",
-      "effect": "Rush. [lastwords] Put a Knight token into your EX area."
+      "effect": "Rush. [lastwords] You may put a Knight token onto your field or into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-036EN.png"
   },
@@ -698,7 +698,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "[evolve] [cost01]: Evolve this. During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage. [fanfare] If there are at least 10 cards in your banished zone, the next time 1 or more [runecraft] followers are put onto your field this turn, evolve 1 of them."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there are at least 10 cards in your banished zone, the next time 1 or more [runecraft] followers are put onto your field this turn, evolve one of them. During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-037EN.png"
   },
@@ -717,7 +717,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage. On Evolve - Select up to 2 [runecraft] followers that cost a total of 4 or less in your banished zone and put them into your EX area. They cost 0 to play this turn"
+      "effect": "On Evolve - Select up to 2 [runecraft] followers in your banished zone that cost a total of 4 or less and put them into your EX area. They cost 0 to play this turn. During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-038EN.png"
   },
@@ -736,7 +736,7 @@
       "cost": "9",
       "attack": "6",
       "defense": "6",
-      "effect": "When playing this, Earth Rite (9): This costs 1. Ward. [fanfare] Select up to 3 enemy followers on the field. Destroy them, deal 3 damage to each enemy leader, and give your leader [defense]+3."
+      "effect": "When playing this, Earth Rite (9): This costs 1 to play. ---------- Ward. [fanfare] Select up to 3 enemy followers on the field and destroy them. Deal 3 damage to each enemy leader. Give your leader [defense]+3."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-039EN.png"
   },
@@ -755,7 +755,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "4",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare], Earth Rite: Select an enemy follower on the field and deal it 5 damage."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Earth Rite: Select an enemy follower on the field and deal it 5 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-040EN.png"
   },
@@ -831,7 +831,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Add 1 to a Stack on your field. (If there are no cards on your field with Stack, summon a Magic Sediment token with Stack counters equal to the number you would have added.) [act] [engage], Earth Rite (3): Add 6 to a Stack on your field."
+      "effect": "[fanfare] Add 1 to a Stack on your field. [act] [engage], Earth Rite (3): Add 6 to a Stack on your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-044EN.png"
   },
@@ -888,7 +888,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Summon an Ancient Artifact token. If there are at least 10 cards in your banished zone, summon a Keenedge Artifact token instead"
+      "effect": "On Evolve - Summon an Ancient Artifact token. If there are at least 10 cards in your banished zone, summon a Keenedge Artifact token instead."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-047EN.png"
   },
@@ -907,7 +907,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[fanfare] Select an enemy follower on the field. If there are at least 6 cards in your cemetery with different base costs, deal it 3 damage, give your leader [defense]+3, and, recover 3 play points."
+      "effect": "[fanfare] Select an enemy follower on the field. If there are at least 6 cards in your cemetery with different base costs, deal it 3 damage, give your leader [defense]+3, and recover 3 play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-048EN.png"
   },
@@ -926,7 +926,7 @@
       "cost": "3",
       "attack": "1",
       "defense": "5",
-      "effect": "Whenever a Golem follower is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader. [fanfare] Put a Strikeform Golem token into your EX area. [act] [cost03]: For the rest of this turn, Golem cards you play from your EX area cost 3 less."
+      "effect": "Whenever a Golem follower is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader. [fanfare] Put a Strikeform Golem token into your EX area. [act] [cost03]: For the rest of this turn, any Golem card you play from the EX area costs 3 less."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-049EN.png"
   },
@@ -945,7 +945,7 @@
       "cost": "6",
       "attack": "2",
       "defense": "2",
-      "effect": "This costs 6 less to play if there are at least 6 cards in your cemetery with different base costs. [evolve] [cost03]: Evolve this. [fanfare] Select an enemy follower on the field and deal it 2 damage."
+      "effect": "This costs 6 less to play if there are at least 6 cards in your cemetery with different base costs. ---------- [evolve] [cost03]: Evolve this. [fanfare] Select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-050EN.png"
   },
@@ -1002,7 +1002,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "4",
-      "effect": "Rush. Strike - Summon a Strikeform Golem token. [fanfare] Select up to 2 enemy followers on the field and engage them."
+      "effect": "Rush. [fanfare] Select up to 2 enemy followers on the field and engage them. Strike - Summon a Strikeform Golem token."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-053EN.png"
   },
@@ -1059,7 +1059,7 @@
       "cost": "7",
       "attack": "4",
       "defense": "6",
-      "effect": "When this is discarded, [cost02]: Increase your max play points by 1 [evolve] [cost01]: Evolve this. [fanfare] If there are 3 or less cards in your hand, evolve this."
+      "effect": "When this is discarded, [cost02]: Increase your max play points by 1. ----------- [evolve] [cost01]: Evolve this. [fanfare] If there are 3 cards or less in your hand, evolve this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-056EN.png"
   },
@@ -1116,7 +1116,7 @@
       "cost": "6",
       "attack": "2",
       "defense": "4",
-      "effect": "Whenever another Marine follower is put onto your field, give it [attack]+1/[defense]+1. [fanfare] Search your deck for a Marine follower with \"Whale\" in its name, put it into your EX area, then shuffle. It costs 5 less to play this turn."
+      "effect": "[fanfare] Search your deck for a Marine follower with \"Whale\" in its name, put it into your EX area, then shuffle. It costs 5 less to play this turn. Whenever another Marine follower is put onto your field, give it [attack]+1/[defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-059EN.png"
   },
@@ -1154,7 +1154,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. While this is engaged, it can't be destroyed by abilities or take ability damage. (Can be destroyed by combat damage)"
+      "effect": "Ward. While this is engaged, it doesn't take ability damage and can't be destroyed by abilities."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-061EN.png"
   },
@@ -1192,7 +1192,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "Rush. Strike - Select an enemy follower on the field and deal it damage equal to the number of Dragonewt cards in your EX area. [fanfare] Look at the top 2 cards of your deck. You may put a Dragonewt follower from among them into your EX area. Put the rest on the bottom of your deck in any order."
+      "effect": "Rush. [fanfare] Look at the top 2 cards of your deck. You may put a Dragonewt follower from among them into your EX area. Put the rest on the bottom of your deck in any order. Strike - Select an enemy follower on the field and deal it damage equal to the number of Dragonewt cards in your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-063EN.png"
   },
@@ -1230,7 +1230,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Put a Marine card from your hand into your EX area: Select an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1"
+      "effect": "On Evolve - Put a Marine card from your hand into your EX area: Select an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-065EN.png"
   },
@@ -1249,7 +1249,7 @@
       "cost": "3",
       "attack": "1",
       "defense": "3",
-      "effect": "Ward. Once on each of your turns, when you discard a card, select an enemy follower on the field and deal it 2 damage. [fanfare] Discard a [dragoncraft] card that costs 7 or more: Recover 2 play points."
+      "effect": "Ward. [fanfare] Discard a [dragoncraft] card that costs 7 or more: Recover 2 play points. Once on each of your turns, when you discard a card, select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-066EN.png"
   },
@@ -1268,7 +1268,7 @@
       "cost": "7",
       "attack": "-",
       "defense": "-",
-      "effect": "This costs 7 less to play if there's a card named Ignis Dragon on your field. Deal 2 damage to each enemy leader. Draw 2 cards."
+      "effect": "This costs 7 less to play if there's an Ignis Dragon on your field. ---------- Deal 2 damage to each enemy leader. Draw 2 cards."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-067EN.png"
   },
@@ -1287,7 +1287,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "6",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Discard a [dragoncraft] card that costs 7 or more: Select up to 2 enemy followers on the field and engage them. They doesn't refresh during their controller's next start phase."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Discard a [dragoncraft] card that costs 7 or more: Select up to 2 enemy followers on the field and engage them. They don't refresh during their controllers' next start phase."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-068EN.png"
   },
@@ -1325,7 +1325,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "Rush. [lastwords] [cost02]: Search your deck for an Ironscale Serpent Drake, summon it, then shuffle"
+      "effect": "Rush. [lastwords] [cost02]: Search your deck for an Ironscale Serpent Drake, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-070EN.png"
   },
@@ -1382,7 +1382,7 @@
       "cost": "8",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 3 cards of your deck. You may summon a [dragoncraft] follower from among them. Put the rest on the bottom of your deck in any order. Whenever a [dragoncraft] follower is put onto your field, select an enemy follower on the field and deal it damage equal to the attack of the follower put onto the field."
+      "effect": "[fanfare] Look at the top 3 cards of your deck. You may summon a [dragoncraft] follower from among them. Put the rest on the bottom of your deck in any order. Whenever a [dragoncraft] follower is put onto your field, select an enemy follower on the field and deal it damage equal to the attack of the follower put onto your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-073EN.png"
   },
@@ -1401,7 +1401,7 @@
       "cost": "2",
       "attack": "4",
       "defense": "4",
-      "effect": "This can't attack enemies if there are 9 or less 2-cost cards in your cemetery. [fanfare] Choose up to 1 for every ten 2-cost cards in your cemetery. (1) Select an enemy follower on the field. Destroy it and deal 1 damage to each enemy leader and each enemy follower on the field. (2) Give this Storm."
+      "effect": "While there are 9 or less 2-cost cards in your cemetery, this can't attack enemies. [fanfare] For every ten 2-cost cards in your cemetery, choose up to 1. (1) Select an enemy follower on the field. Destroy it and deal 1 damage to each enemy leader and enemy follower on the field. (2) Give this Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-074EN.png"
   },
@@ -1439,7 +1439,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "7",
-      "effect": "Aura. On Evolve - Select up to 2 enemy followers on the field. Destroy them and give your leader [defense]+5. [lastwords] Deal each enemy leader 5 damage."
+      "effect": "Aura. On Evolve - Select up to 2 enemy followers on the field and destroy them. Give your leader [defense]+5. [lastwords] Deal 5 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-076EN.png"
   },
@@ -1458,7 +1458,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a 2-cost card from your hand: Draw a card. [act] [cost04], [engage]: Select up to two 2-cost [abysscraft] followers not named Cernunnos in your cemetery with different names and summon them. Activate only if there are at least ten 2-cost cards in your cemetery"
+      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-077EN.png"
   },
@@ -1477,7 +1477,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. Activate only if there are at least 10 cards in your cemetery that cost 2. [fanfare] Bury the top 2 cards of your deck."
+      "effect": "[evolve] [cost01]: Evolve this. Activate only if there are at least ten 2-cost cards in your cemetery. [fanfare] Bury the top 2 cards of your deck."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-078EN.png"
   },
@@ -1515,7 +1515,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "Rush. Strike - If there are 2 Dog of the Dead in your cemetery, give this [attack]+2/[defense]+2 and deal 2 damage to each enemy leader. [lastwords] Search your deck for a Dog of the Dead, put it into your EX area, then shuffle."
+      "effect": "Rush. Strike - If there are 2 cards in your cemetery named Dog of the Dead, give this [attack]+2/[defense]+2 and deal 2 damage to each enemy leader. [lastwords] Search your deck for a Dog of the Dead, put it into your EX area, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-080EN.png"
   },
@@ -1534,7 +1534,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "3",
-      "effect": "Storm. During your turn, whenever a Goblinoid follower is put from your field into the cemetery, deal each enemy leader 1 damage and give your leader [defense]+1. [fanfare] Bury another Goblinoid follower: Select an enemy follower on the field and destroy it."
+      "effect": "Storm. [fanfare] Bury another Goblinoid follower: Select an enemy follower on the field and destroy it. During your turn, whenever a Goblinoid follower is put from your field into the cemetery, deal 1 damage to each enemy leader and give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-081EN.png"
   },
@@ -1591,7 +1591,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] Bury another follower: Select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader, and, give your leader [defense]+1."
+      "effect": "[fanfare] Bury another follower: Select an enemy follower on the field. Deal 5 damage to it, 1 damage to its leader, and give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-084EN.png"
   },
@@ -1629,7 +1629,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "4",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and, draw a card."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-086EN.png"
   },
@@ -1648,7 +1648,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "5",
-      "effect": "On Evolve - Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and, draw a card."
+      "effect": "On Evolve - Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-087EN.png"
   },
@@ -1743,7 +1743,7 @@
       "cost": "9",
       "attack": "1",
       "defense": "5",
-      "effect": "This costs X less to play. X equals your turn number. [fanfare] Select an enemy follower on the field and give it 🗡️-5/🛡️-5. At the start of your end phase, deal 2 damage to each enemy leader and give your leader [defense]+2."
+      "effect": "This costs X less to play. X equals your turns passed. ---------- [fanfare] Select an enemy follower on the field and give it [attack]-5/[defense]-5. At the start of your end phase, deal 2 damage to each enemy leader and give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-092EN.png"
   },
@@ -1819,7 +1819,7 @@
       "cost": "5",
       "attack": "0",
       "defense": "5",
-      "effect": "Evolve (1), bury an amulet: Evolve this. Assail. Bane. This doesn't take combat damage."
+      "effect": "[evolve] [cost01], bury an amulet: Evolve this. Assail. Bane. This doesn't take combat damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-096EN.png"
   },
@@ -1838,7 +1838,7 @@
       "cost": "-",
       "attack": "0",
       "defense": "5",
-      "effect": "Assail. Bane. This doesn't take combat damage. Strike - Draw 2 cards. Discard a card. If a follower was discarded this way, deal 3 damage to each enemy leader. If an amulet was discarded this way, deal 3 damage to each enemy follower on the field."
+      "effect": "Assail. Bane. This doesn't take combat damage. Strike - Draw 2 cards. Discard a card. If you discarded a follower, deal 3 damage to each enemy leader. If you discarded an amulet, deal 3 damage to each enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-097EN.png"
   },
@@ -1857,7 +1857,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] Search your deck for a God of Curses, reveal it, add it to your hand, then shuffle. [act] [engage], bury this: Give each enemy follower on the field 🗡️-2/🛡️-2. Activate only if there's a God of Curses on your field"
+      "effect": "[fanfare] Search your deck for a God of Curses, reveal it, add it to your hand, then shuffle. [act] [engage], bury this: Give each enemy follower on the field [attack]-2/[defense]-2. Activate only if there's a God of Curses on your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-098EN.png"
   },
@@ -1876,7 +1876,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "4",
-      "effect": "Whenever an Avian follower is put onto your field, select an enemy follower on the field and deal it 3 damage. [act] [cost01]: Summon a Holy Falcon token. Activate only once per turn."
+      "effect": "Whenever another Avian follower is put onto your field, select an enemy follower on the field and deal it 3 damage. [act] [cost01]: Summon a Holy Falcon token. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-099EN.png"
   },
@@ -1933,7 +1933,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] You may summon an amulet that costs 2 or less from your hand. [act] Engage 3 amulets on your field: Give this [attack]+1/[defense]+1and your leader [defense]+2."
+      "effect": "[fanfare] You may summon an amulet that costs 2 or less from your hand. [act] [engage] 3 amulets on your field: Give this [attack]+1/[defense]+1. Give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-102EN.png"
   },
@@ -1990,7 +1990,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "4",
-      "effect": "(No text.)"
+      "effect": ""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-105EN.png"
   },
@@ -2047,7 +2047,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[fanfare] [cost02], bury an amulet: Select an enemy follower on the field. Destroy it and give this [attack]+2/[defense]+2"
+      "effect": "[fanfare] [cost02], bury an amulet: Select an enemy follower on the field. Destroy it and give this [attack]+2/[defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-108EN.png"
   },
@@ -2066,7 +2066,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Select an enemy follower on the field and destroy it. At the start of your end phase, deal 2 damage to your leader."
+      "effect": "At the start of your end phase, deal 2 damage to your leader. [fanfare] Select an enemy follower on the field and destroy it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-109EN.png"
   },
@@ -2085,7 +2085,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever another Goblinoid follower is put onto your field, select an enemy follower on the field and deal it 2 damage. [fanfare] Look at the top 5 cards of your deck. You may put up to 2 Goblinoid cards that cost a total of 4 or less from among them into your EX area. They cost 0 to play this turn. Put the rest on the bottom of your deck in any order."
+      "effect": "[fanfare] Look a the top 5 cards of your deck. You may put up to 2 Goblinoid cards that cost a total of 4 or less from among them into your EX area. They cost 0 to play this turn. Put the rest on the bottom of your deck in any order. Whenever another Goblinoid follower is put onto your field, select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-110EN.png"
   },
@@ -2104,7 +2104,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "Select an enemy card on the field. Destroy it and, if you have 0 Super-Evolution Points, summon a Shadow General token"
+      "effect": "Select an enemy card on the field. Destroy it and, if you have 0 Super-Evolution Points, summon a Shadow General token."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-111EN.png"
   },
@@ -2123,7 +2123,7 @@
       "cost": "3",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] Look at the top 4 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. You may summon a Goblinoid follower that costs 2 or less from your hand"
+      "effect": "[fanfare] Look at the top 4 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. You may summon a Goblinoid follower that costs 2 or less from your hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-112EN.png"
   },
@@ -2161,7 +2161,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "2",
-      "effect": "Whenever another Goblinoid follower is put onto your field, give it [attack]+1. On Evolve - Look at the top 4 cards of your deck. You may put a Goblinoid card that costs 2 or less from among them into your EX area. It costs 2 less to play this turn. Put the rest on the bottom of your deck in any order."
+      "effect": "On Evolve - Look at the top 4 cards of your deck. You may put a Goblinoid card that costs 2 or less from among them into your EX area. It costs 2 less to play this turn. Put the rest on the bottom of your deck in any order. Whenever another Goblinoid follower is put onto your field, give it [attack]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-114EN.png"
   },
@@ -2199,7 +2199,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "3",
-      "effect": "When this is discarded by the ability of an Umamusume card you control, draw a card. Serve (1): Race this. [fanfare] Select another Umamusume follower on your field and give it [attack]+1/[defense]+1."
+      "effect": "When this is discarded by an ability of an Umamusume card you control, draw a card. ---------- [feed] [cost01]: Race this. [fanfare] Select another Umamusume follower on your field and give it [attack]+1/[defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-116EN.png"
   },
@@ -2218,7 +2218,7 @@
       "cost": "9",
       "attack": "2",
       "defense": "2",
-      "effect": "This costs X less to play. X equals 2 times the number of Umamusume cards on your field. [evolve] [cost01]: Evolve this. Serve (1): Race this. Storm."
+      "effect": "This costs X less to play. X equals 2 times the number of Umamusume cards on your field. ---------- [evolve] [cost01]: Evolve this. [feed] [cost01]: Race this. Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-117EN.png"
   },
@@ -2237,7 +2237,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Storm. On Evolve - Select an enemy follower on the field and deal it 4 damage. On Super-Evolve - Engage X other Umamusume cards on your field: Give this 🗡️+X/🛡️+X."
+      "effect": "Storm. On Evolve - Select an enemy follower on the field and deal it 4 damage. On Super-Evolve - [engage] X other Umamusume cards on your field: Give this [attack]+X/[defense]+X."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-118EN.png"
   },
@@ -2313,7 +2313,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] Discard a 2-cost card from your hand: Draw a card. [act] [cost04], [engage]: Select up to two 2-cost [abysscraft] followers not named Cernunnos in your cemetery with different names and summon them. Activate only if there are at least ten 2-cost cards in your cemetery"
+      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-SP01EN.png"
   },
@@ -2332,7 +2332,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "3",
-      "effect": "When this is discarded by the ability of an Umamusume card you control, draw a card. Serve (1): Race this. [fanfare] Select another Umamusume follower on your field and give it [attack]+1/[defense]+1."
+      "effect": "When this is discarded by an ability of an Umamusume card you control, draw a card. ---------- [feed] [cost01]: Race this. [fanfare] Select another Umamusume follower on your field and give it [attack]+1/[defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-SSP01EN.png"
   },
@@ -2351,7 +2351,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Storm. On Evolve - Select an enemy follower on the field and deal it 4 damage. On Super-Evolve - Engage X other Umamusume cards on your field: Give this 🗡️+X/🛡️+X."
+      "effect": "Storm. On Evolve - Select an enemy follower on the field and deal it 4 damage. On Super-Evolve - [engage] X other Umamusume cards on your field: Give this [attack]+X/[defense]+X."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-SSP02EN.png"
   },
@@ -2389,7 +2389,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "8",
-      "effect": "Rush. Assail. 10 times during your turn, when this deals combat damage, refresh it. Strike - Give this [defense]+1. Recover 1 play point."
+      "effect": "Rush. Assail. Strike - Give this [defense]+1. Recover 1 play point. 10 times on each of your turns, when this deals combat damage, refresh it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-U02EN.png"
   },
@@ -2427,7 +2427,7 @@
       "cost": "7",
       "attack": "4",
       "defense": "6",
-      "effect": "When this is discarded, [cost02]: Increase your max play points by 1 [evolve] [cost01]: Evolve this. [fanfare] If there are 3 or less cards in your hand, evolve this."
+      "effect": "When this is discarded, [cost02]: Increase your max play points by 1. ----------- [evolve] [cost01]: Evolve this. [fanfare] If there are 3 cards or less in your hand, evolve this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-U04EN.png"
   },
@@ -2446,7 +2446,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] Discard a 2-cost card from your hand: Draw a card. [act] [cost04], [engage]: Select up to two 2-cost [abysscraft] followers not named Cernunnos in your cemetery with different names and summon them. Activate only if there are at least ten 2-cost cards in your cemetery"
+      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-U05EN.png"
   },
@@ -2484,7 +2484,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever another Goblinoid follower is put onto your field, select an enemy follower on the field and deal it 2 damage. [fanfare] Look at the top 5 cards of your deck. You may put up to 2 Goblinoid cards that cost a total of 4 or less from among them into your EX area. They cost 0 to play this turn. Put the rest on the bottom of your deck in any order."
+      "effect": "[fanfare] Look a the top 5 cards of your deck. You may put up to 2 Goblinoid cards that cost a total of 4 or less from among them into your EX area. They cost 0 to play this turn. Put the rest on the bottom of your deck in any order. Whenever another Goblinoid follower is put onto your field, select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-U07EN.png"
   }

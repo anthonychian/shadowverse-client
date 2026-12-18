@@ -1,4 +1,5 @@
 import { socket } from "../../sockets";
+import { primaryType } from "../../decks/cardDetails";
 import {
   handCenter,
   cemeteryCenter,
@@ -122,6 +123,12 @@ export const triggerHandReveal = (name, room) => {
 // side targets its own played-zone element; only the card name travels.
 export const triggerPlayedZoneReveal = (name, room) => {
   if (!name || name === 0) return;
+  // Spells go straight to the cemetery, so aim their reveal there instead of
+  // at the shared played pile.
+  if (typeof name === "string" && primaryType(name) === "Spell") {
+    triggerMillReveal(name, room);
+    return;
+  }
   playCardReveal({
     name,
     side: "player",

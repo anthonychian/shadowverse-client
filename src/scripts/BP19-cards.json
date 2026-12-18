@@ -52,7 +52,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "5",
-      "effect": "[fanfare] Select an enemy follower on the field and deal it 4 damage. [lastwords] Summon this."
+      "effect": "[fanfare] Select an enemy follower on the field and deal it 4 damage. [lastwords] Put this onto its owner's field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-003EN.png"
   },
@@ -71,7 +71,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "1",
-      "effect": "[fanfare] Banish 2 cards named Puppet from your EX area: Put a Victoria token into your EX area. [act] [engage]: Select up to 2 cards named Puppet on your field and give them [attack]+1/[defense]+1. Activate only if there are at least 3 Puppetry cards in your cemetery."
+      "effect": "[fanfare] Banish 2 cards named Puppet from your EX area: Put a Victoria token into your EX area. [act] [engage]: Select up to 2 cards on your field named Puppet and give them [attack]+1/[defense]+1. Activate only if there are at least 3 Puppetry cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-004EN.png"
   },
@@ -109,7 +109,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever a Condemned follower on your field evolves, Combo (3) - Draw a card. On Evolve - Select an enemy follower on the field and deal it 2 damage."
+      "effect": "On Evolve - Select an enemy follower on the field and deal it 2 damage. Whenever a Condemned follower on your field evolves, Combo (3) - Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-006EN.png"
   },
@@ -128,7 +128,7 @@
       "cost": "6",
       "attack": "6",
       "defense": "6",
-      "effect": "Ward. [fanfare]/[lastwords] Deal 3 damage to each enemy leader. [act] Discard this: Select a Condemned follower on your field and destroy it. Deal 1 damage to each enemy leader. Draw a card."
+      "effect": "Ward. [fanfare]/[lastwords] Deal 3 damage to each enemy leader. [act] Discard this: Select a Condemned follower on your field. Destroy it, deal 1 damage to each enemy leader, and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-007EN.png"
   },
@@ -147,7 +147,7 @@
       "cost": "5",
       "attack": "-",
       "defense": "-",
-      "effect": "Search your deck for a 3-cost or less card with \"Orchis\" in its name and a 3-cost or less card with \"Zwei\" in its name, summon them, then shuffle. Put 2 Puppet tokens into your EX area."
+      "effect": "Search your deck for a follower with \"Orchis\" in its name that costs 3 or less and a follower with \"Zwei\" in its name that costs 3 or less, summon them, then shuffle. Put 2 Puppet tokens into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-008EN.png"
   },
@@ -166,7 +166,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "[evolve] [cost02]: Evolve this. [fanfare], Combo (3) - Evolve this."
+      "effect": "[evolve] [cost02]: Evolve this. [fanfare] Combo (3) - Evolve this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-009EN.png"
   },
@@ -185,7 +185,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "2",
-      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal a Condemned card from among them and add it to hand. Put the rest on the bottom of your deck in any order."
+      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal a Condemned card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-010EN.png"
   },
@@ -204,7 +204,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Whenever a Condemned follower on your field evolves, select an enemy follower on the field. Combo (3) - Deal it 3 damage. [fanfare] The next Condemned card you play this turn costs 1 less to play."
+      "effect": "Whenever a Condemned follower on your field evolves, Combo (3) - Select an enemy follower on the field and deal it 3 damage. [fanfare] The next Condemned card you play this turn costs 1 less."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-011EN.png"
   },
@@ -318,7 +318,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "Rush. [fanfare] Select another card on your field not named Support Troop Elf and return it to its owner's hand."
+      "effect": "Rush. [fanfare] Select a card on your field not named Support Troop Elf and return it to its owner's hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-017EN.png"
   },
@@ -337,7 +337,7 @@
       "cost": "4",
       "attack": "-",
       "defense": "-",
-      "effect": "Return a card on your field to its owner's hand: Select an enemy follower on the field and deal it 6 damage. Deal 2 damage to its leader."
+      "effect": "Return a card on your field to its owner's hand: Select an enemy follower on the field. Deal 6 damage to it and 2 damage to its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-018EN.png"
   },
@@ -356,7 +356,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. Loot cards in your EX area cost 1 less to play. [fanfare] Put a Dread Pirate's Flag token into your EX area."
+      "effect": "[evolve] [cost01]: Evolve this. During your turn, any Loot card you play from the EX area costs 1 less. [fanfare] Put a Dread Pirate's Flag token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-019EN.png"
   },
@@ -375,7 +375,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Loot cards in your EX area cost 1 less to play. Whenever you play a Loot card during your turn, choose 1 that you haven't already chosen this turn. (1) Select an enemy follower on the field and destroy it. (2) Each opponent buries the top 2 cards of their deck. (3) Recover 2 play points."
+      "effect": "During your turn, any Loot card you play from the EX area costs 1 less. During your turn, whenever you play a Loot card, choose 1 that you haven't chosen this turn. (1) Select an enemy follower on the field and destroy it. (2) Each opponent buries the top 2 cards of their deck. (3) Recover 2 play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-020EN.png"
   },
@@ -394,7 +394,7 @@
       "cost": "7",
       "attack": "6",
       "defense": "8",
-      "effect": "Storm. Ward. Strike - If there are 10 [swordcraft] followers on your field and/or in your EX area, refresh this. Activate only twice per turn. [fanfare] If there are at least 5 [swordcraft] followers on your field and/or in your EX area, banish each enemy follower on the field."
+      "effect": "Storm. Ward. [fanfare] If there are at least 5 [swordcraft] followers on your field and/or in your EX area, banish each enemy follower on the field. Strike - If there are at least 10 [swordcraft] followers on your field and/or in your EX area, refresh this. Perform only twice per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-021EN.png"
   },
@@ -413,7 +413,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "[evolve] [cost02]: Evolve this. [fanfare] Summon a Steelclad Knight and Knight token. If there are 5 [swordcraft] cards on your field, evolve this."
+      "effect": "[evolve] [cost02]: Evolve this. [fanfare] Summon a Steelclad Knight and Knight token. Then, if there are 5 [swordcraft] cards on your field, evolve this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-022EN.png"
   },
@@ -432,7 +432,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "On Evolve - Deal 4 damage to each enemy follower on the field. Deal 2 damage to each enemy leader."
+      "effect": "On Evolve - Deal 4 damage to each enemy follower on the field and 2 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-023EN.png"
   },
@@ -489,7 +489,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Whenever you play a Dread Pirate's Flag, select an enemy leader or enemy follower on the field and deal it 1 damage. [fanfare] Put a Dread Pirate's Flag token into your EX area."
+      "effect": "[fanfare] Put a Dread Pirate's Flag token into your EX area. Whenever you play a Dread Pirate's Flag, select an enemy leader or enemy follower on the field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-026EN.png"
   },
@@ -508,7 +508,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "1",
-      "effect": "[fanfare] Search your deck for a Maid follower, reveal it, add it to your hand, then shuffle. [act] [cost01], [engage]: You may summon a Nonja, Silent Maid from your hand. If you do, give it Ward."
+      "effect": "[fanfare] Search your deck for a Maid follower, reveal it, add it to your hand, then shuffle. [act] [cost01], [engage]: You may summon a Nonja, Silent Maid from your hand and give it Ward."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-027EN.png"
   },
@@ -546,7 +546,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Search your deck for a follower with both the Condemned and Thief traits, reveal it, add it to your hand, then shuffle."
+      "effect": "On Evolve - Search your deck for a Condemned–Thief follower, reveal it, add it to your hand, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-029EN.png"
   },
@@ -622,7 +622,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Storm. Strike - Draw a card. On Evolve - Deal 1 damage to each enemy follower on the field."
+      "effect": "Storm. On Evolve - Deal 1 damage to each enemy follower on the field. Strike - Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-033EN.png"
   },
@@ -660,7 +660,7 @@
       "cost": "5",
       "attack": "5",
       "defense": "5",
-      "effect": "Ward. [fanfare] Select an enemy follower on the field and deal it and its leader 3 damage."
+      "effect": "Ward. [fanfare] Select an enemy follower on the field. Deal 3 damage to it and its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-035EN.png"
   },
@@ -698,7 +698,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "Select an enemy follower on the field. Summon a Shield Guardian and a Knight token. Deal damage to the selected follower equal to the number of [swordcraft] followers on your field."
+      "effect": "Select an enemy follower on the field. Summon a Shield Guardian and Knight token, then deal the selected follower damage equal to the number of [swordcraft] followers on your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-037EN.png"
   },
@@ -717,7 +717,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Remove a fusion counter from this: Summon a Multi-Headed Test Subject token. Activate, Fusion 1 non-token follower: Put a fusion counter on this. If you fused with a Condemned follower, draw a card."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Remove a fusion counter from this: Summon a Chimera Test Subject token. [act] Fuse a non-token follower: Place a fusion counter on this. If you fused a Condemned follower, draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-038EN.png"
   },
@@ -736,7 +736,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Choose 1. If there are at least 10 Condemned followers in your cemetery, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 5 damage. (2) Summon a Multi-Headed Test Subject token. On Super-Evolve - Select up to 2 Volunteer Test Subject or Multi-Headed Test Subject on your field and give them Storm."
+      "effect": "On Evolve - Choose 1. If there are at least 10 Condemned followers in your cemetery, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 5 damage. (2) Summon a Chimera Test Subject token. On Super-Evolve - Select up to 2 cards on your field named Volunteer Test Subject and/or Chimera Test Subject and give them Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-039EN.png"
   },
@@ -755,7 +755,7 @@
       "cost": "10",
       "attack": "3",
       "defense": "5",
-      "effect": "This costs 1 less to play for every pair of a Mage follower and a Mage spell in your cemetery. Storm. Bane. Ward."
+      "effect": "This costs 1 less to play for every pair of Mage follower and Mage spell in your cemetery. ---------- Storm. Bane. Ward."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-040EN.png"
   },
@@ -774,7 +774,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "4",
-      "effect": "Storm. Strike - Give each other Machina follower on your field [attack]+1/[defense]+1. [fanfare] Search your deck for a Warden of the Trigger, summon it, then shuffle."
+      "effect": "Storm. [fanfare] Search your deck for a Warden of the Trigger, summon it, then shuffle. Strike - Give each other Machina follower on your field [attack]+1/[defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-041EN.png"
   },
@@ -793,7 +793,7 @@
       "cost": "3",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Remove a fusion counter from this: Summon a Multi-Headed Test Subject token. Activate, Fusion 1 non-token follower: Put a fusion counter on this."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Remove a fusion counter from this: Summon a Chimera Test Subject token. [act] Fuse a non-token follower: Place a fusion counter on this. (To fuse a card, discard it or bury it from your EX area, and put this from your hand into your EX area.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-042EN.png"
   },
@@ -812,7 +812,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Select an enemy follower on the field and deal it 3 damage. [act] [engage]: Select a Volunteer Test Subject or Multi-Headed Test Subject on your field and give it Drain."
+      "effect": "On Evolve - Select an enemy follower on the field and deal it 3 damage. [act] [engage]: Select a Volunteer Test Subject or Chimera Test Subject on your field and give it Drain."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-043EN.png"
   },
@@ -831,7 +831,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "[fanfare] Look at the top card of your deck. If it's a Machina card, you may put it into your EX area. [act] [engage]: Select an enemy follower on the field and destroy it. Activate only if you have a 6-cost or greater Machina follower on your field."
+      "effect": "[fanfare] Look at the top card of your deck. If it's a Machina card, you may put into your EX area. [act] [engage]: Select an enemy follower on the field and destroy it. Activate only if there's a Machina follower on your field that costs at least 6."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-044EN.png"
   },
@@ -850,7 +850,7 @@
       "cost": "5",
       "attack": "2",
       "defense": "4",
-      "effect": "[fanfare] Deal 2 damage to each enemy follower on the field. Look at the top 3 cards of your deck. You may reveal a Mage card from among them and add it to your hand. Bury the rest. The next 3-cost or less Mage card you play this turn costs 3 less to play."
+      "effect": "[fanfare] Deal 2 damage to each enemy follower on the field. Look at the top 3 cards of your deck. You may reveal a Mage card from among them and add it to your hand. Bury the rest. The next Mage card that costs 3 or less you play this turn costs 3 less."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-045EN.png"
   },
@@ -869,7 +869,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "1",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Remove a fusion counter from this: Summon a Multi-Headed Test Subject token. Activate, Fusion 1 non-token follower: Put a fusion counter on this."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Remove a fusion counter from this: Summon a Chimera Test Subject token. [act] Fuse a non-token follower: Place a fusion counter on this. (To fuse a card, discard it or bury it from your EX area, and put this from your hand into your EX area.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-046EN.png"
   },
@@ -888,7 +888,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "2",
-      "effect": "On Evolve - Search your deck for a Volunteer Test Subject, put it into your EX area, then shuffle. [act] [engage] and bury a Volunteer Test Subject or Multi-Headed Test Subject on your field: Select an enemy follower on the field and deal it damage equal to the attack of the buried follower."
+      "effect": "On Evolve - Search your deck for a Volunteer Test Subject, put it into your EX area, then shuffle. [act] [engage], bury a Volunteer Test Subject or Chimera Test Subject: Select an enemy follower on the field and deal it damage equal to the buried follower's attack."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-047EN.png"
   },
@@ -907,7 +907,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "When this card is fused by your Condemned follower's ability, draw a card, then discard a card. [fanfare] If there are at least 5 Condemned followers in your cemetery, give this[attack]+2/[defense]+2 and Rush. If there are at least 10, give this Assail and Bane. [lastwords] Draw a card."
+      "effect": "When this is fused by an ability of a Condemned follower you control, draw a card, then discard a card. [fanfare] If there are at least 5 Condemned followers in your cemetery, give this [attack]+2/[defense]+2 and Rush. If there are at least 10, give it Assail and Bane. [lastwords] Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-048EN.png"
   },
@@ -926,7 +926,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. [fanfare] Select a follower on your field. Reveal the top card of your deck and give the selected follower 🛡️+X. X equals the revealed card's cost. Draw a card."
+      "effect": "Ward. [fanfare] Select a follower on your field. Reveal the top card of your deck, give the selected follower [defense]+X, and draw a card. X equals the cost of the revealed card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-049EN.png"
   },
@@ -983,7 +983,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Summon a Magic Sediment token. [act] [cost05], Earth Rite: Summon 3 Guardform Golem or Strikeform Golem tokens."
+      "effect": "[fanfare] Summon a Magic Sediment token. [act] [cost05], Earth Rite: Summon a total of 3 Guardform Golem and/or Strikeform Golem tokens."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-052EN.png"
   },
@@ -1040,7 +1040,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "Select an enemy follower on the field. Draw a card. Deal damage to the selected follower equal to the number of cards in your hand."
+      "effect": "Select an enemy follower on the field. Draw a card, then deal it damage equal to the number of cards in your hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-055EN.png"
   },
@@ -1059,7 +1059,7 @@
       "cost": "6",
       "attack": "6",
       "defense": "5",
-      "effect": "This can't be played from the EX area. [fanfare] Bury 2 Condemned cards in your EX area: Give this Storm and Drain. [lastwords] Put this into its owner's EX area."
+      "effect": "This can't be played from the EX area. ---------- [fanfare] Bury 2 Condemned cards from your EX area: Give this Storm and Drain. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-056EN.png"
   },
@@ -1078,7 +1078,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "5",
-      "effect": "This can't be played from the EX area. [evolve] [cost01]: Evolve this. Ward. This can't be destroyed by abilities. [lastwords] Put this into its owner's EX area."
+      "effect": "This can't be played from the EX area. ---------- [evolve] [cost01]: Evolve this. Ward. This can't be destroyed by abilities. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-057EN.png"
   },
@@ -1097,7 +1097,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "6",
-      "effect": "Ward. This can't be destroyed by abilities. On Evolve - Bury 2 Condemned cards in your EX area: Give each enemy follower on the field 🗡️-5/🛡️-5. Give your leader [defense]+5. [lastwords] Put this into its owner's EX area."
+      "effect": "Ward. This can't be destroyed by abilities. On Evolve - Bury two Condemned cards from your EX area: Give each enemy follower on the field [attack]-5/[defense]-5. Give your leader [defense]+5. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-058EN.png"
   },
@@ -1135,7 +1135,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "4",
-      "effect": "This can't be played from the EX area. [evolve] [cost01]: Evolve this. [fanfare] Bury a Condemned card in your EX area: Select an enemy follower on the field and deal it 4 damage. [lastwords] Put this into its owner's EX area."
+      "effect": "This can't be played from the EX area. ---------- [evolve] [cost01]: Evolve this. [fanfare] Bury a Condemned card from your EX area: Select an enemy follower on the field and deal it 4 damage. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-060EN.png"
   },
@@ -1173,7 +1173,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "4",
-      "effect": "Whenever a Megalorca is put onto your field, give it Storm. Give your leader [defense]+1. [fanfare] Put a Megalorca token into your EX area. If Overflow is active for you, summon a Megalorca token. [act] [cost00]: The next Marine card you play from your EX area this turn costs 1 less to play. Activate only once per turn."
+      "effect": "[fanfare] Put a Megalorca token into your EX area. If Overflow is active for you, summon a Megalorca token. Whenever a Megalorca is put onto your field, give it Storm and your leader [defense]+1. [act] [cost00]: The next Marine card you play from the EX area this turn costs 1 less. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-062EN.png"
   },
@@ -1192,7 +1192,7 @@
       "cost": "1",
       "attack": "0",
       "defense": "1",
-      "effect": "This can't be played from the EX area. Ward. [fanfare] Look at the top 4 cards of your deck. You may reveal a Condemned card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [lastwords] Put this into its owner's EX area."
+      "effect": "This can't be played from the EX area. ---------- Ward. [fanfare] Look at the top 4 cards of your deck. You may reveal a Condemned card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-063EN.png"
   },
@@ -1211,7 +1211,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "This can't be played from the EX area. [evolve] [cost01]: Evolve this. [lastwords] Put this into its owner's EX area."
+      "effect": "This can't be played from the EX area. ---------- [evolve] [cost01]: Evolve this. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-064EN.png"
   },
@@ -1249,7 +1249,7 @@
       "cost": "1",
       "attack": "2",
       "defense": "1",
-      "effect": "This can't be played from the EX area. Rush. Assail. [lastwords] Put this into its owner's EX area."
+      "effect": "This can't be played from the EX area. ---------- Rush. Assail. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-066EN.png"
   },
@@ -1287,7 +1287,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. Intimidate. Strike - Select an enemy follower on the field and give it 🗡️-1/🛡️-1."
+      "effect": "[evolve] [cost01]: Evolve this. Intimidate. Strike - Select an enemy follower on the field and give it [attack]-1/[defense]-1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-068EN.png"
   },
@@ -1306,7 +1306,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Intimidate. Strike - Select an enemy follower on the field and give it 🗡️-1/🛡️-1. On Evolve - Select an enemy follower on the field and engage it."
+      "effect": "Intimidate. On Evolve - Select an enemy follower on the field and engage it. Strike - Select an enemy follower on the field and give it [attack]-1/[defense]-1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-069EN.png"
   },
@@ -1325,7 +1325,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "2",
-      "effect": "[fanfare] Discard a Marine card: Put the top card of your deck into your EX area. If your EX area has at least 2 cards, give your leader [defense]+2."
+      "effect": "[fanfare] Discard a Marine card: Put the top card of your deck into your EX area. Then, if there are at least 2 cards in your EX area, give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-070EN.png"
   },
@@ -1344,7 +1344,7 @@
       "cost": "6",
       "attack": "6",
       "defense": "6",
-      "effect": "[fanfare] Select an enemy follower on the field and destroy it. Put the top card of your deck into your EX area."
+      "effect": "[fanfare] Select an enemy follower on the field. Destroy it and put the top card of your deck into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-071EN.png"
   },
@@ -1363,7 +1363,7 @@
       "cost": "4",
       "attack": "-",
       "defense": "-",
-      "effect": "Select up to 2 enemy followers on the field and deal them each 6 damage. You may discard a card. If you do and the discarded card is a Dragonewt follower, deal 2 damage to each enemy leader."
+      "effect": "Select up to 2 enemy followers on the field and deal them 6 damage. You may discard a card. If you discarded a Dragonewt follower, deal 2 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-072EN.png"
   },
@@ -1382,7 +1382,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "This costs 1 less to play from your EX area. Summon a Megalorca token. Draw a card. If Overflow is active for you, summon a Megalorca token."
+      "effect": "This costs 1 less to play from the EX area. ---------- Summon a Megalorca token. Draw a card. If Overflow is active for you, summon a Megalorca token."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-073EN.png"
   },
@@ -1401,7 +1401,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "Once on each of your turns, whenever you have at least 10 cards in your cemetery and another 3-cost or lower Condemned follower on your field is put into the cemetery, summon it. Its [fanfare] abilities don't activate. [fanfare] Bury the top 2 cards of your deck. [act] [engage] and bury a Condemned follower on your field not named Istyndet, Soul Convict: Select an enemy follower on the field and destroy it."
+      "effect": "Once on each of your turns, if there are at least 10 cards in your cemetery, when another Condemned follower that costs 3 or less is put from your field into the cemetery, put it onto its owner's field. Its [fanfare] abilities do not trigger. [fanfare] Bury the top 2 cards of your deck. [act] [engage], bury a Condemned follower not named Istyndet, Soul Convict: Select an enemy follower on the field and destroy it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-074EN.png"
   },
@@ -1420,7 +1420,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost05]: Evolve this. Whenever your leader's defense decreases during your turn, if it's at least the 4th time this turn, evolve this. [fanfare] Deal 1 damage to your leader."
+      "effect": "[evolve] [cost05]: Evolve this. During your turn, whenever your leader loses defense, if your leader has lost defense at least 4 times this turn, evolve this. [fanfare] Deal 1 damage to your leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-075EN.png"
   },
@@ -1458,7 +1458,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "2",
-      "effect": "[fanfare] If you have 2 or less cards in your hand, search your deck for up to 1 Paracelise, Demon of Greed and put it into your EX area. It costs 3 less to play this turn if you have no cards in your hand. [act] [cost01]: Put this card from your hand into your EX area: Give your leader [defense]+1."
+      "effect": "[fanfare] If there are 2 cards or less in your hand, search your deck for a Paracelise, Demon of Greed, put it into your EX area, then shuffle. If there are 0, it costs 3 less to play this turn. [act] [cost01], put this from your hand into your EX area: Give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-077EN.png"
   },
@@ -1515,7 +1515,7 @@
       "cost": "7",
       "attack": "5",
       "defense": "5",
-      "effect": "Whenever a follower on your field is summoned, if it was summoned from the cemetery, deal 1 damage to each enemy follower on the field. [fanfare] Discard a Condemned card: Draw a card. [act] [engage]: Select a 5-cost or lower Condemned follower and a 3-cost or lower Condemned follower from your cemetery and summon them."
+      "effect": "[fanfare] Discard a Condemned card: Draw a card. Whenever a follower is put onto your field from the cemetery, deal 1 damage to each enemy follower on the field. [act] [engage]: Select up to 1 Condemned follower that costs 5 or less and up to 1 Condemned follower that costs 3 or less in your cemetery and summon them."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-080EN.png"
   },
@@ -1534,7 +1534,7 @@
       "cost": "5",
       "attack": "5",
       "defense": "5",
-      "effect": "At the start of your end phase, give each enemy follower on the field 🗡️-3/🛡️-3. Deal 3 damage to each enemy leader."
+      "effect": "At the start of your end phase, give each enemy follower on the field [attack]-3/[defense]-3 and deal 3 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-081EN.png"
   },
@@ -1553,7 +1553,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. [evolve] [cost00]: Evolve this. Activate only if this was summoned from the cemetery. [lastwords] Bury the top card of your deck."
+      "effect": "[evolve] [cost01]: Evolve this. [evolve] [cost00]: Evolve this. Activate only if this was put onto the field from the cemetery. [lastwords] Bury the top card of your deck."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-082EN.png"
   },
@@ -1610,7 +1610,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "1",
-      "effect": "Your cards named Garodeth, Insurgent Convict cost 1 less to play. Four times on each of your turns, whenever your leader's defense decreases, select an enemy follower on the field and deal it 1 damage. [fanfare] Deal 1 damage to your leader. Draw a card."
+      "effect": "Any Garodeth, Insurgent Convict you play costs 1 less. [fanfare] Deal 1 damage to your leader. Draw a card. 4 times on each of your turns, when your leader loses defense, select an enemy follower on the field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-085EN.png"
   },
@@ -1686,7 +1686,7 @@
       "cost": "1",
       "attack": "0",
       "defense": "2",
-      "effect": "Ward. Four times on each of your turns, whenever your leader's defense decreases, give your leader [defense]+1. [fanfare] Deal 1 damage to your leader."
+      "effect": "Ward. [fanfare] Deal 1 damage to your leader. 4 times on each of your turns, when your leader loses defense, give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-089EN.png"
   },
@@ -1705,7 +1705,7 @@
       "cost": "0",
       "attack": "-",
       "defense": "-",
-      "effect": "Choose up to 2. (1) [cost01]: Select an enemy follower on the field and deal it 2 damage. Deal 1 damage to your leader. (2) [cost01]: Deal 1 damage to your leader. Draw a card."
+      "effect": "Choose up to 2. (1) [cost01]: Select an enemy follower on the field. Deal 2 damage to it and 1 damage to your leader. (2) [cost01]: Deal 1 damage to your leader. Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-090EN.png"
   },
@@ -1724,7 +1724,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Put 2 pain counters on this. Draw a card. [act] [engage] and remove a pain counter from this: Deal 1 damage to your leader. If this has no pain counters, bury this."
+      "effect": "[fanfare] Place 2 pain counters on this. Draw a card. [act] [engage], remove a pain counter from this: Deal 1 damage to your leader. If this has no pain counters, bury it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-091EN.png"
   },
@@ -1743,7 +1743,7 @@
       "cost": "6",
       "attack": "5",
       "defense": "5",
-      "effect": "Your abilities that activate at the start of the end phase activate 1 additional time. At the start of your end phase. choose 1. If you have another Condemned follower on your field, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 4 damage. (2) Give your leader [defense]+1 and refresh this. (3) Draw a card."
+      "effect": "Abilities you control that trigger at the start of the end phase trigger an additional time. At the start of your end phase, choose 1. If there's another Condemned follower on your field, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 4 damage. (2) Give your leader [defense]+1. Refresh this. (3) Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-092EN.png"
   },
@@ -1781,7 +1781,7 @@
       "cost": "-",
       "attack": "6",
       "defense": "6",
-      "effect": "On Evolve - Destroy each amulet on your field. Deal each enemy leader and enemy follower on the field X damage. Give your leader 🛡️+X. Recover X play points. X equals the number of amulets destroyed this way."
+      "effect": "On Evolve - Destroy each amulet on your field. Deal X damage to each enemy leader and enemy follower on the field, give your leader [defense]+X, and recover X play points. X equals the number of amulets destroyed this way."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-094EN.png"
   },
@@ -1819,7 +1819,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. [lastwords] You may summon a 1-cost or less amulet from your hand."
+      "effect": "[evolve] [cost01]: Evolve this. [lastwords] You may summon an amulet that costs 1 or less from your hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-096EN.png"
   },
@@ -1838,7 +1838,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal an amulet or an Uneriel, Winged Enforcer from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [lastwords] You may summon a 1-cost or less amulet from your hand."
+      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal an amulet or Uneriel, Winged Enforcer from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [lastwords] You may summon an amulet that costs 1 or less from your hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-097EN.png"
   },
@@ -1857,7 +1857,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "When playing this, engage an Erralde, Troth Convict on your field: This costs 0 to play. At the start of your end phase, select an enemy follower on the field and deal it 2 damage. [fanfare] Search your deck for an Agent of the Commandments or a Follower of the Precepts, summon it, then shuffle."
+      "effect": "When playing this, [engage] an Erralde, Troth Convict on your field: This costs 0 to play. ---------- [fanfare] Search your deck for an Agent of the Commandments or Follower of the Precepts, summon it, then shuffle. At the start of your end phase, select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-098EN.png"
   },
@@ -1876,7 +1876,7 @@
       "cost": "1",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] If this was put onto the field from anywhere other than the hand, choose 1. (1) Deal 2 damage to each enemy leader. (2) Give your leader [defense]+2."
+      "effect": "[fanfare] If this wasn't put onto the field from hand, choose 1. (1) Deal 2 damage to each enemy leader. (2) Give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-099EN.png"
   },
@@ -1895,7 +1895,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "When playing this, engage an Erralde, Troth Convict on your field: This costs 0 to play. [evolve] [cost01]: Evolve this. At the start of your end phase, give your leader [defense]+1."
+      "effect": "When playing this, [engage] an Erralde, Troth Convict on your field: This costs 0 to play. ---------- [evolve] [cost01]: Evolve this. At the start of your end phase, give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-100EN.png"
   },
@@ -1914,7 +1914,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "At the start of your end phase, give your leader [defense]+1. On Evolve - Search your deck for an Erralde, Troth Convict, reveal it, add it to your hand, then shuffle."
+      "effect": "On Evolve - Search your deck for an Erralde, Troth Convict, reveal it, add it to your hand, then shuffle. At the start of your end phase, give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-101EN.png"
   },
@@ -1933,7 +1933,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "When playing this, engage an Erralde, Troth Convict on your field: This costs 0 to play. At the start of your end phase, select an enemy follower on the field and deal it 1 damage."
+      "effect": "When playing this, [engage] an Erralde, Troth Convict on your field: This costs 0 to play. ---------- At the start of your end phase, select an enemy follower on the field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-102EN.png"
   },
@@ -1952,7 +1952,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost01], [engage] and bury an amulet: Select an enemy follower on the field and deal it 1 damage."
+      "effect": "[act] [cost01], [engage], bury an amulet: Select an enemy follower on the field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-103EN.png"
   },
@@ -2009,7 +2009,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[fanfare] Search your deck for a 1-cost Beast follower or a 1-cost Beast amulet, summon it, then shuffle."
+      "effect": "[fanfare] Search your deck for a Beast follower that costs 1 or less or Beast amulet that costs 1 or less, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-106EN.png"
   },
@@ -2028,7 +2028,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "6",
-      "effect": "Storm. At the start of your end phase, select a follower on your field and change its defense to its original defense."
+      "effect": "Storm. At the start of your end phase, select a follower on your field and change its defense to its original value."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-107EN.png"
   },
@@ -2085,7 +2085,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "Evolve (4): Evolve this follower. [fanfare] Look at the top 8 cards of your deck. Reveal a card from among them and add it to your hand. Shuffle the rest and put them on the bottom of your deck. --------- Your main deck and evolve deck cannot contain more than 1 of any card, except those with \"Cutthroat\" in their name."
+      "effect": "[evolve] [cost04]: Evolve this. [fanfare] Look at the top 8 cards of your deck. Add one of them to your hand. Shuffle the rest and put them on the bottom of your deck. ---------- Your main deck and evolve deck may only contain 1 copy of any card without \"Cutthroat\" in its name."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-110EN.png"
   },
@@ -2104,7 +2104,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select up to 2 enemy followers on the field and deal 4 damage divided between them. On Super Evolve - Select an enemy follower on the field and deal 8 damage to it and its leader."
+      "effect": "On Evolve - Select up to 2 enemy followers on the field and deal 4 damage divided between them. On Super-Evolve - Select an enemy follower on the field. Deal 8 damage to it and its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-111EN.png"
   },
@@ -2123,7 +2123,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Ward. [fanfare] Draw a card. If you don't have a Super Evolution Point, give this follower [attack]+2/[defense]+2 and give your leader [defense]+2."
+      "effect": "Ward. [fanfare] Draw a card. If you have 0 Super-Evolution Points, give this [attack]+2/[defense]+2 and your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-112EN.png"
   },
@@ -2142,7 +2142,7 @@
       "cost": "7",
       "attack": "9",
       "defense": "9",
-      "effect": "[fanfare] Reveal the top 9 cards of your deck, shuffle them, then put them on the bottom of your deck. If you revealed 9 cards each with different names, bury this, and you may summon a Zerael, Regent of Vicissitude from your evolve deck."
+      "effect": "[fanfare] Reveal the top 9 cards of your deck. Shuffle them and put them on the bottom of your deck. If you revealed 9 cards with different names this way, bury this, and you may summon a Zerael, Regent of Transmigration from your evolve deck."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-113EN.png"
   },
@@ -2180,7 +2180,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "[fanfare] Draw a card. If there's a follower with \"Cutthroat\" in its name on your field or in your cemetery, recover 2 play points."
+      "effect": "[fanfare] Draw a card. If there's a follower on your field or in your cemetery with \"Cutthroat\" in its name, recover 2 play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-115EN.png"
   },
@@ -2199,7 +2199,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 4 cards of your deck. You may reveal a Condemned card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage] and bury it: If it's your 8th turn or later, draw a card."
+      "effect": "[fanfare] Look at the top 4 cards of your deck. You may reveal a Condemned card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage], bury this: If this is your 8th turn or later, draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-116EN.png"
   },
@@ -2237,7 +2237,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. On Evolve - Select an enemy follower on the field and, if there is a follower with \"Cutthroat\" in its name on your field or in your cemetery, deal it 4 damage. Give your leader [defense]+2."
+      "effect": "Ward. On Evolve - Select an enemy follower on the field. If there's a follower on your field or in your cemetery with \"Cutthroat\" in its name, deal the selected follower 4 damage and give your leader [defense]+4."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-118EN.png"
   },
@@ -2275,7 +2275,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Storm. Strike - Select an enemy follower on the field and, if there's a follower with \"Cutthroat\" in its name on your field or in your cemetery, deal it 4 damage."
+      "effect": "Storm. Strike - Select an enemy follower on the field and, if there's a follower on your field or in your cemetery with \"Cutthroat\" in its name, deal the selected follower 4 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-120EN.png"
   },
@@ -2294,7 +2294,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "Select a Thief follower on your field and give it [attack]+1. If it has both the Condemned and Thief traits, deal 1 damage to each enemy leader."
+      "effect": "Select a Thief follower on your field. Give it [attack]+1 and, if it's a Condemned–Thief follower, deal 1 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-T01EN.png"
   },
@@ -2313,7 +2313,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] If there are at least 5 Condemned followers in your cemetery, give this [attack]+2/[defense]+2 and Rush. If there are at least 10, give this Assail and Bane. [lastwords] Draw a card."
+      "effect": "[fanfare] If there are at least 5 Condemned followers in your cemetery, give this [attack]+2/[defense]+2 and Rush. If there are at least 10, give it Assail and Bane. [lastwords] Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-T02EN.png"
   },
@@ -2332,7 +2332,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. Loot cards in your EX area cost 1 less to play. [fanfare] Put a Dread Pirate's Flag token into your EX area."
+      "effect": "[evolve] [cost01]: Evolve this. During your turn, any Loot card you play from the EX area costs 1 less. [fanfare] Put a Dread Pirate's Flag token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-SP01EN.png"
   },
@@ -2351,7 +2351,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Storm. On Evolve - Select an enemy follower on the field. Combo (3) - Deal it 4 damage. On Super Evolve - Give each other Condemned follower on your field Storm."
+      "effect": "Storm. On Evolve - Select an enemy follower on the field. Combo (3) - Deal it 4 damage. On Super-Evolve - Give each other Condemned follower on your field Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-U01EN.png"
   },
@@ -2370,7 +2370,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Loot cards in your EX area cost 1 less to play. Whenever you play a Loot card during your turn, choose one that you haven't already chosen this turn. (1) Select an enemy follower on the field and destroy it. (2) Each opponent buries the top 2 cards of their deck. (3) Recover 2 play points."
+      "effect": "During your turn, any Loot card you play from the EX area costs 1 less. During your turn, whenever you play a Loot card, choose 1 that you haven't chosen this turn. (1) Select an enemy follower on the field and destroy it. (2) Each opponent buries the top 2 cards of their deck. (3) Recover 2 play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-U02EN.png"
   },
@@ -2389,7 +2389,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Choose 1. If there are at least 10 Condemned followers in your cemetery, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 5 damage. (2) Summon a Multi-Headed Test Subject token. On Super-Evolve - Select up to 2 Volunteer Test Subject or Multi-Headed Test Subject on your field and give them Storm."
+      "effect": "On Evolve - Choose 1. If there are at least 10 Condemned followers in your cemetery, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 5 damage. (2) Summon a Chimera Test Subject token. On Super-Evolve - Select up to 2 cards on your field named Volunteer Test Subject and/or Chimera Test Subject and give them Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-U03EN.png"
   },
@@ -2408,7 +2408,7 @@
       "cost": "6",
       "attack": "6",
       "defense": "5",
-      "effect": "This can't be played from the EX area. [fanfare] Bury 2 Condemned cards in your EX area: Give this Storm and Drain. [lastwords] Put this into its owner's EX area."
+      "effect": "This can't be played from the EX area. ---------- [fanfare] Bury 2 Condemned cards from your EX area: Give this Storm and Drain. [lastwords] Put this into its owner's EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-U04EN.png"
   },
@@ -2427,7 +2427,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "Once on each of your turns, whenever you have at least 10 cards in your cemetery and another 3-cost or lower Condemned follower on your field is put into the cemetery, summon it. Its [fanfare] abilities don't activate. [fanfare] Bury the top 2 cards of your deck. [act] [engage] and bury a Condemned follower on your field not named Istyndet, Soul Convict: Select an enemy follower on the field and destroy it."
+      "effect": "Once on each of your turns, if there are at least 10 cards in your cemetery, when another Condemned follower that costs 3 or less is put from your field into the cemetery, put it onto its owner's field. Its [fanfare] abilities do not trigger. [fanfare] Bury the top 2 cards of your deck. [act] [engage], bury a Condemned follower not named Istyndet, Soul Convict: Select an enemy follower on the field and destroy it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-U05EN.png"
   },
@@ -2446,7 +2446,7 @@
       "cost": "6",
       "attack": "5",
       "defense": "5",
-      "effect": "Your abilities that activate at the start of the end phase activate 1 additional time. At the start of your end phase. choose 1. If you have another Condemned follower on your field, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 4 damage. (2) Give your leader [defense]+1 and refresh this. (3) Draw a card."
+      "effect": "Abilities you control that trigger at the start of the end phase trigger an additional time. At the start of your end phase, choose 1. If there's another Condemned follower on your field, choose up to 2 instead. (1) Select an enemy follower on the field and deal it 4 damage. (2) Give your leader [defense]+1. Refresh this. (3) Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-U06EN.png"
   },
@@ -2465,7 +2465,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select up to 2 enemy followers on the field and deal 4 damage divided between them. On Super Evolve - Select an enemy follower on the field and deal 8 damage to it and its leader."
+      "effect": "On Evolve - Select up to 2 enemy followers on the field and deal 4 damage divided between them. On Super-Evolve - Select an enemy follower on the field. Deal 8 damage to it and its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP19/BP19-U07EN.png"
   }

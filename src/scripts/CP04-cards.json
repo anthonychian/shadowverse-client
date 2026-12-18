@@ -2299,25 +2299,6 @@
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP04/CP04-121EN.png"
   },
   {
-    "cardNo": "CP04-EP01EN",
-    "name": "Ever-Lively Table",
-    "type": "base",
-    "class": "",
-    "details": {
-      "format": "Any",
-      "class": "-",
-      "cardType": "Evolution Point",
-      "trait": "-",
-      "rarity": "Super Legendary",
-      "cardSet": "Crossover Set \"Princess Connect! Re: Dive\"",
-      "cost": "-",
-      "attack": "-",
-      "defense": "-",
-      "effect": ""
-    },
-    "imgSrc": "/wordpress/wp-content/images/cardlist/CP04/CP04-EP01EN.png"
-  },
-  {
     "cardNo": "CP04-P06EN",
     "name": "Shizuru & Rino Evolved",
     "type": "evolved",

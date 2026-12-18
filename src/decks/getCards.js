@@ -5816,8 +5816,6 @@ const rawCardImage = (cardName) => {
       return `${TEXTURES_BASE}BP03-006EN.png`;
     case "Biofabrication":
       return `${TEXTURES_BASE}BP06-113EN.png`;
-    case "Regal Wildcat":
-      return `${TEXTURES_BASE}PR-440EN.png`;
     case "Mithra, Daybreak Deity":
       return `${TEXTURES_BASE}BP06-106EN.png`;
     case "Mithra, Daybreak Deity Evolved":
@@ -5832,8 +5830,6 @@ const rawCardImage = (cardName) => {
       return `${TEXTURES_BASE}BP02-018EN.png`;
     case "Albert, Levin Saber Evolved":
       return `${TEXTURES_BASE}BP02-019EN.png`;
-    case "Genesis of Legend":
-      return `${TEXTURES_BASE}PR-137EN.png`;
     case "Wingy, Chirpy Gemstone":
       return `${TEXTURES_BASE}BP03-094EN.png`;
     case "Wingy, Chirpy Gemstone Evolved":
@@ -5846,10 +5842,6 @@ const rawCardImage = (cardName) => {
       return `${TEXTURES_BASE}BP02-111EN.png`;
     case "Jabberwock":
       return `${TEXTURES_BASE}BP03-055EN.png`;
-    case "Grand Summoning":
-      return `${TEXTURES_BASE}PR-219EN.png`;
-    case "Dragonrend Quake":
-      return `${TEXTURES_BASE}PR-138EN.png`;
     case "Spawn of the Abyss Evolved":
       return `${TEXTURES_BASE}PR-220EN.png`;
     case "Mimi, Infernal Right Paw TOKEN":
@@ -5858,8 +5850,6 @@ const rawCardImage = (cardName) => {
       return `${TEXTURES_BASE}BP01-T13EN.png`;
     case "Pulsefire Assault":
       return `${TEXTURES_BASE}SS01-U01EN.png`;
-    case "New Year's Soul Devil":
-      return `${TEXTURES_BASE}NY2024-001EN.png`;
     case "Baalt, King of the Elves":
       return `${TEXTURES_BASE}BP02-010EN.png`;
     case "Sparkling☆Days":
@@ -7417,8 +7407,6 @@ const rawCardImage = (cardName) => {
       return `${TEXTURES_BASE}CP04-108EN.png`;
     case "Lyrael":
       return `${TEXTURES_BASE}CP04-112EN.png`;
-    case "Ever-Lively Table":
-      return `${TEXTURES_BASE}CP04-EP01EN.png`;
     case "Shizuru & Rino Evolved":
       return `${TEXTURES_BASE}CP04-P06EN.png`;
     case "Misogi, Mimi & Kyoka Evolved":

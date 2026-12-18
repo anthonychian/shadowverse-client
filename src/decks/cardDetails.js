@@ -5,11 +5,14 @@
 
 import cardData from "./cardData.json";
 import cardPrintings from "./cardPrintings.json";
+import cardAliases from "./cardAliases.json";
 import { doubleEvoDetails } from "./doubleEvo";
+
+const canonicalName = (name) => cardAliases[name] || name;
 
 // Dual-sided evolve cards aren't in the scraped data under their in-game names
 // (only as "<A-side> Evolved") — doubleEvoDetails covers both of their faces.
-const lookup = (name) => cardData[name] || doubleEvoDetails(name);
+const lookup = (name) => cardData[canonicalName(name)] || doubleEvoDetails(name);
 
 export const getDetails = (name) => lookup(name) || null;
 
@@ -46,7 +49,10 @@ const SAME_CARD_NAMES = (() => {
 // same-card aliases. Returns just [name] for a card with no alias. The returned
 // array is shared by every member of a group, so it doubles as a stable group
 // identity (e.g. via .join()).
-export const sameNameCards = (name) => SAME_CARD_NAMES[name] || [name];
+export const sameNameCards = (name) => {
+  const canonical = canonicalName(name);
+  return SAME_CARD_NAMES[canonical] || [canonical];
+};
 
 // Collab "classes" aren't stored in the `class` field — those cards carry a base
 // craft (often neutral) — but they're identifiable by trait. Detect them so a

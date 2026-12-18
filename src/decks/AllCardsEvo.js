@@ -52,9 +52,9 @@ export const allCardsEvo = [
   "Holy Kitty Evolved",
   "Goblin Leader Evolved",
   "Oguri Cap [Surging Beast] Evolved",
-  "Shizuru & Rino Evolved",
-  "Misogi, Mimi & Kyoka Evolved",
-  "Akino & Saren Evolved",
+  "Rino Evolved",
+  "Kyoka Evolved",
+  "Saren Evolved",
   "Lyelth, Immaculate Idol Evolved",
   "Cleaver Cat Evolved",
   "Elven Farmhand Evolved",
@@ -139,7 +139,6 @@ export const allCardsEvo = [
   "Smeltwork Bodyguard Evolved",
   "Kokkoro Evolved",
   "Shiori Evolved",
-  "Rino Evolved",
   "Lima Evolved",
   "Pecorine Evolved",
   "Jun Evolved",
@@ -147,7 +146,6 @@ export const allCardsEvo = [
   "Tamaki Evolved",
   "Karyl Evolved",
   "Maho Evolved",
-  "Kyoka Evolved",
   "Yuki Evolved",
   "Sheffy Evolved",
   "Kaya Evolved",
@@ -157,7 +155,6 @@ export const allCardsEvo = [
   "Shinobu Evolved",
   "Yori Evolved",
   "Misaki Evolved",
-  "Saren Evolved",
   "Yui Evolved",
   "Chika Evolved",
   "Mimi Evolved",
@@ -202,11 +199,11 @@ export const allCardsEvo = [
   "Navalgazer Dragon Evolved",
   "Orchis, Resolute Puppet Evolved",
   "Paula, Gentle Warmth Evolved",
-  "Fortuna Regina Evolved",
+  "Ranko Kanzaki Evolved",
   "Silvernail Markswoman Evolved",
   "Vania, Kind Queen Evolved",
   "Ceryneian Lighthind Evolved",
-  "SugarSugar☆Mi〜n Evolved",
+  "Shin Sato Evolved",
   "Celia, Hope's Strategist Evolved",
   "King of Knights, Alfred Evolved",
   "Soul Saver Dragon Evolved",
@@ -1602,7 +1599,6 @@ export const forestEvo = [
   "Elven Farmhand Evolved",
   "Bladebunny Evolved",
 
-  "Shizuru & Rino Evolved",
 
   "Aerin, Forever Brilliant Evolved",
   "Flower Fox Evolved",
@@ -1859,7 +1855,6 @@ export const runeEvo = [
   "Gruinne, Leonardian Provost Evolved",
   "Wolf Whisperer Evolved",
 
-  "Misogi, Mimi & Kyoka Evolved",
 
   "Chrono Witch Evolved",
   "Levi, Wizard of Ages Evolved",
@@ -2008,7 +2003,7 @@ export const dragonEvo = [
 ];
 
 export const abyssEvo = [
-  "Fortuna Regina Evolved",
+  "Ranko Kanzaki Evolved",
   "Silvernail Markswoman Evolved",
   "Vania, Kind Queen Evolved",
   "Aragavy, Eternal Hunter Evolved",
@@ -2135,7 +2130,7 @@ export const abyssEvo = [
 
 export const havenEvo = [
   "Ceryneian Lighthind Evolved",
-  "SugarSugar☆Mi〜n Evolved",
+  "Shin Sato Evolved",
   "Rodeo, Anathema of Judgment Evolved",
   "Ronavero, Darkhaven Ward Evolved",
   "Angelic Prism Priestess Evolved",
@@ -2246,7 +2241,6 @@ export const havenEvo = [
   "Pureflame Lady Evolved",
   "Zlatorog Evolved",
 
-  "Akino & Saren Evolved",
 
   "Holy Saber Evolved",
   "Sacred Lion Evolved",

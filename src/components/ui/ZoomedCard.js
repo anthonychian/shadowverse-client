@@ -14,11 +14,11 @@ import { displayName } from "../deckbuilder/theme";
 const PREVIEW_BOARD_GAP = 32;
 
 const GRID_GAP = 4;
-const MIN_CARD_WIDTH = 34;
-const MAX_COLUMNS = 12;
-const CARD_ASPECT = 150 / 110;
+// Fixed column count (matches the previous preview size for a full deck), so
+// every deck renders its cards at the same size regardless of deck size.
+const DECK_COLUMNS = 5;
 const SECTION_LABEL_HEIGHT = 20;
-const SECTION_GAP = 8;
+const SECTION_GAP = 16;
 
 const countEntries = (names = []) => {
   const counts = new Map();
@@ -26,63 +26,10 @@ const countEntries = (names = []) => {
   return [...counts.entries()].sort((a, b) => compareCardsByCost(a[0], b[0]));
 };
 
-const fitColumns = (mainCount, evoCount, width, height) => {
-  const preferredMax = Math.floor(
-    (width + GRID_GAP) / (MIN_CARD_WIDTH + GRID_GAP),
-  );
-  const maxColumns = Math.max(
-    2,
-    Math.min(
-      MAX_COLUMNS,
-      Math.max(
-        preferredMax,
-        Math.ceil((mainCount + evoCount) / 2),
-      ),
-    ),
-  );
-  if (!mainCount && !evoCount) return maxColumns;
-  for (let columns = 2; columns <= maxColumns; columns += 1) {
-    const cardWidth = (width - (columns - 1) * GRID_GAP) / columns;
-    const rows = Math.ceil(mainCount / columns) + Math.ceil(evoCount / columns);
-    const sections = evoCount ? 2 : 1;
-    const totalHeight =
-      rows * (cardWidth * CARD_ASPECT + GRID_GAP) +
-      sections * SECTION_LABEL_HEIGHT +
-      (sections - 1) * SECTION_GAP;
-    if (totalHeight <= height) return columns;
-  }
-  return maxColumns;
-};
-
 function DeckPreview({ deck, art }) {
-  const areaRef = useRef(null);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-
-  useLayoutEffect(() => {
-    const el = areaRef.current;
-    if (!el) return undefined;
-    const measure = () => {
-      const rect = el.getBoundingClientRect();
-      setSize({ width: rect.width, height: rect.height });
-    };
-    measure();
-    if (typeof ResizeObserver !== "undefined") {
-      const observer = new ResizeObserver(measure);
-      observer.observe(el);
-      return () => observer.disconnect();
-    }
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
   const main = countEntries(deck.deck);
   const evo = countEntries(deck.evoDeck);
-  const columns = fitColumns(
-    main.length,
-    evo.length,
-    size.width || 360,
-    size.height || 700,
-  );
+  const columns = DECK_COLUMNS;
   const deckArt = deck.art || art;
   const deckClass = deck.class || computeDeckClass(deck.deck) || "";
 
@@ -209,7 +156,7 @@ function DeckPreview({ deck, art }) {
           {(deck.evoDeck || []).length} EVO
         </div>
       </div>
-      <div ref={areaRef} style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
+      <div style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
         {sectionLabel("MAIN DECK", main.length)}
         {cardGrid(main)}
         {evo.length > 0 && (

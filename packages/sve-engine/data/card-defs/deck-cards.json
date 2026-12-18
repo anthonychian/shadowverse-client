@@ -73386,62 +73386,6 @@
     "parseConfidence": "manual",
     "abilities": []
   },
-  "PR-137EN": {
-    "name": "Genesis of Legend",
-    "class": "neutral",
-    "printingType": "base",
-    "keywords": [
-      "fanfare"
-    ],
-    "parseConfidence": "review",
-    "abilities": [
-      {
-        "timing": "fanfare",
-        "effect": {
-          "op": "destroy",
-          "targets": {
-            "type": "enemyFollower",
-            "count": 1
-          }
-        }
-      }
-    ]
-  },
-  "PR-138EN": {
-    "name": "Dragonrend Quake",
-    "class": "dragon",
-    "printingType": "base",
-    "keywords": [
-      "quick"
-    ],
-    "parseConfidence": "manual",
-    "abilities": [
-      {
-        "timing": "spell",
-        "effect": {
-          "op": "sequence",
-          "steps": [
-            {
-              "op": "noop",
-              "label": "This card costs 3 less to play if your leader is [dragoncraft]. ---------- Select 2 followers on the field"
-            },
-            {
-              "op": "dealDamageCompare",
-              "targets": {
-                "type": "anyFollower",
-                "count": 2
-              }
-            },
-            {
-              "op": "noop",
-              "label": "Deal the second follower damage equal to the first's attack"
-            }
-          ]
-        },
-        "quick": true
-      }
-    ]
-  },
   "PR-139EN": {
     "name": "Heavenly Aegis",
     "class": "haven",
@@ -74524,31 +74468,6 @@
     ],
     "parseConfidence": "manual",
     "abilities": []
-  },
-  "PR-219EN": {
-    "name": "Grand Summoning",
-    "class": "rune",
-    "printingType": "base",
-    "keywords": [],
-    "parseConfidence": "manual",
-    "abilities": [
-      {
-        "timing": "spell",
-        "effect": {
-          "op": "sequence",
-          "steps": [
-            {
-              "op": "noop",
-              "label": "Search your deck for a follower that costs 3 or less and a follower that costs 5 or less and summon them"
-            },
-            {
-              "op": "noop",
-              "label": "If your leader is [runecraft], also search your deck for a follower that costs 7 or less, summon it, and recover 2 play "
-            }
-          ]
-        }
-      }
-    ]
   },
   "PR-220EN": {
     "name": "Spawn of the Abyss Evolved",
@@ -76897,40 +76816,6 @@
     ],
     "parseConfidence": "manual",
     "abilities": []
-  },
-  "PR-440EN": {
-    "name": "Regal Wildcat",
-    "class": "sword",
-    "printingType": "base",
-    "keywords": [
-      "storm",
-      "fanfare"
-    ],
-    "parseConfidence": "manual",
-    "abilities": [
-      {
-        "timing": "fanfare",
-        "effect": {
-          "op": "sequence",
-          "steps": [
-            {
-              "op": "buff",
-              "atk": 2,
-              "def": 2,
-              "targets": {
-                "type": "selfFollower",
-                "count": 1,
-                "excludeSelf": true
-              }
-            },
-            {
-              "op": "noop",
-              "label": "and Storm. If your leader is [swordcraft], give to each other follower on your field instead"
-            }
-          ]
-        }
-      }
-    ]
   },
   "PR-443EN": {
     "name": "Baby Carbuncle",
@@ -86324,24 +86209,6 @@
               "label": "---------- (At the start of the game, if your deck is based on the Cardfight!! Vanguard universe, put a card with Starti"
             }
           ]
-        }
-      }
-    ]
-  },
-  "NY2024-001EN": {
-    "name": "New Year's Soul Devil",
-    "class": "abyss",
-    "printingType": "base",
-    "keywords": [
-      "fanfare"
-    ],
-    "parseConfidence": "manual",
-    "abilities": [
-      {
-        "timing": "fanfare",
-        "effect": {
-          "op": "noop",
-          "label": "The coming year will be filled with happiness. ---------- This card can't be used in official events"
         }
       }
     ]

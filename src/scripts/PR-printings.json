@@ -38,25 +38,6 @@
     "imgSrc": "/wordpress/wp-content/images/cardlist/PR/BSF2025-001EN.png"
   },
   {
-    "cardNo": "NY2024-001EN",
-    "name": "New Year's Soul Devil",
-    "type": "base",
-    "class": "abyss",
-    "details": {
-      "format": "Any",
-      "class": "Abysscraft",
-      "cardType": "Follower",
-      "trait": "Demon / New Year",
-      "rarity": "Promo",
-      "cardSet": "Promo Cards",
-      "cost": "2",
-      "attack": "2",
-      "defense": "4",
-      "effect": "[fanfare] The coming year will be filled with happiness. ---------- This card can't be used in official events."
-    },
-    "imgSrc": "/wordpress/wp-content/images/cardlist/PR/NY2024-001EN.png"
-  },
-  {
     "cardNo": "PR-000EN",
     "name": "Fighter",
     "type": "base",
@@ -2660,44 +2641,6 @@
     "imgSrc": "/wordpress/wp-content/images/cardlist/PR/PR-136EN.png"
   },
   {
-    "cardNo": "PR-137EN",
-    "name": "Genesis of Legend",
-    "type": "base",
-    "class": "neutral",
-    "details": {
-      "format": "Gloryfinder",
-      "class": "Neutral",
-      "cardType": "Amulet",
-      "trait": "Mercenary",
-      "rarity": "Promo",
-      "cardSet": "Promo Cards",
-      "cost": "4",
-      "attack": "-",
-      "defense": "-",
-      "effect": "[fanfare] Each player reveals up to 1 non-spell card from their hand simultaneously. Each player who revealed an X-cost card summons it. X equals the cost of the 2nd card when the revealed cards are ordered from highest cost to lowest. [q][act] [cost02], [engage], bury this card: Select an enemy follower on the field and destroy it."
-    },
-    "imgSrc": "/wordpress/wp-content/images/cardlist/PR/PR-137EN.png"
-  },
-  {
-    "cardNo": "PR-138EN",
-    "name": "Dragonrend Quake",
-    "type": "base",
-    "class": "dragon",
-    "details": {
-      "format": "Gloryfinder",
-      "class": "Dragoncraft",
-      "cardType": "Spell",
-      "trait": "Wyrmkin",
-      "rarity": "Promo",
-      "cardSet": "Promo Cards",
-      "cost": "4",
-      "attack": "-",
-      "defense": "-",
-      "effect": "[quick] This card costs 3 less to play if your leader is [dragoncraft]. ---------- Select 2 followers on the field. Deal the first follower damage equal to the second's attack. Deal the second follower damage equal to the first's attack."
-    },
-    "imgSrc": "/wordpress/wp-content/images/cardlist/PR/PR-138EN.png"
-  },
-  {
     "cardNo": "PR-139EN",
     "name": "Heavenly Aegis",
     "type": "base",
@@ -4216,25 +4159,6 @@
       "effect": "On Evolve - [cost05]: Bury the top 5 cards of your deck. Give this follower Storm. Strike - Select a [neutral] spell that costs 3 or less in your cemetery and play it for 0 play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/PR/PR-218EN.png"
-  },
-  {
-    "cardNo": "PR-219EN",
-    "name": "Grand Summoning",
-    "type": "base",
-    "class": "rune",
-    "details": {
-      "format": "Gloryfinder",
-      "class": "Runecraft",
-      "cardType": "Spell",
-      "trait": "Alchemist",
-      "rarity": "Promo",
-      "cardSet": "Promo Cards",
-      "cost": "8",
-      "attack": "-",
-      "defense": "-",
-      "effect": "Search your deck for a follower that costs 3 or less and a follower that costs 5 or less and summon them. If your leader is [runecraft], also search your deck for a follower that costs 7 or less, summon it, and recover 2 play points. Shuffle your deck."
-    },
-    "imgSrc": "/wordpress/wp-content/images/cardlist/PR/PR-219EN.png"
   },
   {
     "cardNo": "PR-220EN",
@@ -8415,25 +8339,6 @@
       "effect": "[evolve] [cost01]: Evolve this. [fanfare] Earth Rite: Select an enemy leader or enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/PR/PR-439EN.png"
-  },
-  {
-    "cardNo": "PR-440EN",
-    "name": "Regal Wildcat",
-    "type": "base",
-    "class": "sword",
-    "details": {
-      "format": "Any",
-      "class": "Swordcraft",
-      "cardType": "Follower",
-      "trait": "Commander / Beast",
-      "rarity": "Promo",
-      "cardSet": "Promo Cards",
-      "cost": "5",
-      "attack": "4",
-      "defense": "4",
-      "effect": "Storm. [fanfare] Select another follower on your field and give it [attack]+2/[defense]+2 and Storm. If your leader is [swordcraft], give to each other follower on your field instead."
-    },
-    "imgSrc": "/wordpress/wp-content/images/cardlist/PR/PR-440EN.png"
   },
   {
     "cardNo": "PR-441EN",

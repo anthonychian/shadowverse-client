@@ -6360,7 +6360,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
+      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-077EN.png"
   },
@@ -7082,7 +7082,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Bury the rest."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-115EN.png"
   },
@@ -8412,7 +8412,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Bury the rest."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-P67EN.png"
   },
@@ -8868,7 +8868,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
+      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-SL21EN.png"
   },
@@ -9172,7 +9172,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
+      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-SP01EN.png"
   },
@@ -9495,7 +9495,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
+      "effect": "[fanfare] Discard a 2-cost card: Draw a card. [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP22/BP22-U05EN.png"
   },

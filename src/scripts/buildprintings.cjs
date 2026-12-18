@@ -22,6 +22,7 @@ const path = require("path");
 const SCRIPTS_DIR = __dirname;
 const DECKS_DIR = path.join(__dirname, "..", "decks");
 const OUT = path.join(DECKS_DIR, "cardPrintings.json");
+const ALIASES = JSON.parse(fs.readFileSync(path.join(DECKS_DIR, "cardAliases.json"), "utf8"));
 
 // Pick one source file per set: the full printings file if present, else the
 // deduped cards file.
@@ -57,7 +58,7 @@ for (const f of files) {
     if (byNo[c.cardNo]) continue;
     const d = c.details || {};
     byNo[c.cardNo] = {
-      name: c.name,
+      name: ALIASES[c.name] || c.name,
       cardNo: c.cardNo,
       set: c.cardNo.split("-")[0], // e.g. "BP01"
       class: c.class || "",

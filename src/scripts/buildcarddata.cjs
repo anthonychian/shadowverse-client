@@ -24,6 +24,7 @@ const path = require("path");
 const SCRIPTS_DIR = __dirname;
 const DECKS_DIR = path.join(__dirname, "..", "decks");
 const OUT_JSON = path.join(DECKS_DIR, "cardData.json");
+const ALIASES = JSON.parse(fs.readFileSync(path.join(DECKS_DIR, "cardAliases.json"), "utf8"));
 const ICONS_SRC = path.join(SCRIPTS_DIR, "icons.json");
 const ICONS_OUT = path.join(DECKS_DIR, "icons.json");
 
@@ -51,6 +52,48 @@ const completeness = (d) => {
   return rar * 2 + (d.effect ? 1 : 0);
 };
 
+// Alternate-art names map to a canonical card whose regular printing may only
+// exist in the full printings scrape, not in the deduped <SET>-cards.json files.
+// Prefer that regular printing's set/rarity for the default representative.
+function normRarity(r) {
+  if (!r) return "";
+  const parts = r.split("/").map((s) => s.trim()).filter(Boolean);
+  if (parts.length > 1) {
+    return parts.find((p) => /Premium|Ultimate|Special|Promo|Super/i.test(p)) || parts[parts.length - 1];
+  }
+  return r;
+}
+
+const allScriptFiles = fs.readdirSync(SCRIPTS_DIR);
+const printingSets = new Set();
+for (const f of allScriptFiles) {
+  const m = f.match(/^(.*)-(?:cards|printings)\.json$/);
+  if (m) printingSets.add(m[1]);
+}
+const printingFiles = [];
+for (const s of [...printingSets].sort()) {
+  printingFiles.push(
+    allScriptFiles.includes(`${s}-printings.json`) ? `${s}-printings.json` : `${s}-cards.json`,
+  );
+}
+const canonicalFromPrintings = {};
+const aliasTargets = new Set(Object.values(ALIASES));
+for (const f of printingFiles) {
+  const cards = JSON.parse(fs.readFileSync(path.join(SCRIPTS_DIR, f), "utf8"));
+  for (const c of cards) {
+    if (!c.name) continue;
+    const d = c.details || {};
+    if ((d.cardType || "").toLowerCase().includes("leader")) continue;
+    const name = ALIASES[c.name] || c.name;
+    if (!aliasTargets.has(name)) continue;
+    const rarity = normRarity(d.rarity || "");
+    const meta = { cardSet: d.cardSet || "", rarity, effect: d.effect || "" };
+    if (!canonicalFromPrintings[name] || completeness(meta) > completeness(canonicalFromPrintings[name])) {
+      canonicalFromPrintings[name] = meta;
+    }
+  }
+}
+
 const byName = {};
 let total = 0;
 for (const f of files) {
@@ -61,6 +104,7 @@ for (const f of files) {
     // Leader cards aren't deckable and are excluded from the builder data.
     if ((d.cardType || "").toLowerCase().includes("leader")) continue;
     total++;
+    const name = ALIASES[c.name] || c.name;
     const rec = {
       class: c.class || "",
       type: c.type || "", // base | evolved | token
@@ -73,10 +117,17 @@ for (const f of files) {
       effect: d.effect || "",
       cardSet: d.cardSet || "",
     };
-    const existing = byName[c.name];
+    const existing = byName[name];
     if (!existing || completeness(rec) > completeness(existing)) {
-      byName[c.name] = rec;
+      byName[name] = rec;
     }
+  }
+}
+
+for (const [name, meta] of Object.entries(canonicalFromPrintings)) {
+  if (byName[name] && completeness(meta) > completeness(byName[name])) {
+    byName[name].rarity = meta.rarity;
+    byName[name].cardSet = meta.cardSet;
   }
 }
 

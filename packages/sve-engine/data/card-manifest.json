@@ -28887,16 +28887,6 @@
     "scenarioIds": [],
     "blockers": []
   },
-  "NY2024-001EN": {
-    "set": "NY2024",
-    "name": "New Year's Soul Devil",
-    "complexityTier": "simple",
-    "dslStatus": "stub",
-    "dslSource": "NY2024-001EN",
-    "evalStatus": "fail",
-    "scenarioIds": [],
-    "blockers": []
-  },
   "PR-000EN": {
     "set": "PR",
     "name": "Fighter",
@@ -30188,26 +30178,6 @@
     "scenarioIds": [],
     "blockers": []
   },
-  "PR-137EN": {
-    "set": "PR",
-    "name": "Genesis of Legend",
-    "complexityTier": "simple",
-    "dslStatus": "stub",
-    "dslSource": "PR-137EN",
-    "evalStatus": "fail",
-    "scenarioIds": [],
-    "blockers": []
-  },
-  "PR-138EN": {
-    "set": "PR",
-    "name": "Dragonrend Quake",
-    "complexityTier": "keyword-only",
-    "dslStatus": "authored",
-    "dslSource": "PR-138EN",
-    "evalStatus": "pass",
-    "scenarioIds": [],
-    "blockers": []
-  },
   "PR-139EN": {
     "set": "PR",
     "name": "Heavenly Aegis",
@@ -30940,16 +30910,6 @@
     "dslStatus": "authored",
     "dslSource": "BP07-109EN",
     "evalStatus": "unverified",
-    "scenarioIds": [],
-    "blockers": []
-  },
-  "PR-219EN": {
-    "set": "PR",
-    "name": "Grand Summoning",
-    "complexityTier": "keyword-only",
-    "dslStatus": "stub",
-    "dslSource": "PR-219EN",
-    "evalStatus": "fail",
     "scenarioIds": [],
     "blockers": []
   },
@@ -32593,16 +32553,6 @@
     "dslStatus": "authored",
     "dslSource": "BP15-043EN",
     "evalStatus": "unverified",
-    "scenarioIds": [],
-    "blockers": []
-  },
-  "PR-440EN": {
-    "set": "PR",
-    "name": "Regal Wildcat",
-    "complexityTier": "complex",
-    "dslStatus": "authored",
-    "dslSource": "PR-440EN",
-    "evalStatus": "pass",
     "scenarioIds": [],
     "blockers": []
   },

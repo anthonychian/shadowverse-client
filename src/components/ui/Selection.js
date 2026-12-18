@@ -221,7 +221,17 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
   //   socket.emit("join_room", reduxRoom.toString());
   // };
 
+  const closeAllModals = () => {
+    setDrawerOpen(false);
+    setOpen(false);
+    setOpenCardBack(false);
+    setOpenSwapDeck(false);
+    setPreviewDeck?.(null);
+  };
+
   const handleAcceptRematchUI = () => {
+    closeAllModals();
+    if (reduxEnemyRematchStatus) setRematchOpenDialog(false);
     setAcceptRematch(true);
     dispatch(setRematchStatus(true));
   };
@@ -253,6 +263,12 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
     rematchHandledRef.current = true;
     dispatch(reset());
     setAcceptRematch(false);
+    setDrawerOpen(false);
+    setOpen(false);
+    setOpenCardBack(false);
+    setOpenSwapDeck(false);
+    setRematchOpenDialog(false);
+    setPreviewDeck?.(null);
   }, [acceptRematch, reduxEnemyRematchStatus]);
 
   return (

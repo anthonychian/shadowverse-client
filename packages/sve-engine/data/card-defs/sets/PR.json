@@ -1848,56 +1848,6 @@
     "parseConfidence": "manual",
     "abilities": []
   },
-  "PR-137EN": {
-    "name": "Genesis of Legend",
-    "class": "neutral",
-    "printingType": "base",
-    "keywords": [
-      "fanfare"
-    ],
-    "parseConfidence": "auto",
-    "abilities": [
-      {
-        "timing": "fanfare",
-        "effect": {
-          "op": "destroy",
-          "targets": {
-            "type": "enemyFollower",
-            "count": 1
-          }
-        }
-      },
-      {
-        "timing": "activated",
-        "effect": {
-          "op": "noop",
-          "label": "stub missing activated timing"
-        }
-      }
-    ]
-  },
-  "PR-138EN": {
-    "name": "Dragonrend Quake",
-    "class": "dragon",
-    "printingType": "base",
-    "keywords": [
-      "quick"
-    ],
-    "parseConfidence": "manual",
-    "abilities": [
-      {
-        "timing": "spell",
-        "effect": {
-          "op": "dealDamageCompare",
-          "targets": {
-            "type": "anyFollower",
-            "count": 2
-          }
-        },
-        "quick": true
-      }
-    ]
-  },
   "PR-139EN": {
     "name": "Heavenly Aegis",
     "class": "haven",
@@ -2945,35 +2895,6 @@
     ],
     "parseConfidence": "manual",
     "abilities": []
-  },
-  "PR-219EN": {
-    "name": "Grand Summoning",
-    "class": "rune",
-    "printingType": "base",
-    "keywords": [],
-    "parseConfidence": "manual",
-    "abilities": [
-      {
-        "timing": "spell",
-        "effect": {
-          "op": "sequence",
-          "steps": [
-            {
-              "op": "noop",
-              "label": "Search your deck for a follower that costs 3 or less and a follower that costs 5 or less and summon them"
-            },
-            {
-              "op": "noop",
-              "label": "If your leader is [runecraft], also search your deck for a follower that costs 7 or less, summon it, and recover 2 play "
-            },
-            {
-              "op": "noop",
-              "label": "Shuffle your deck"
-            }
-          ]
-        }
-      }
-    ]
   },
   "PR-220EN": {
     "name": "Spawn of the Abyss Evolved",
@@ -5175,31 +5096,6 @@
     ],
     "parseConfidence": "manual",
     "abilities": []
-  },
-  "PR-440EN": {
-    "name": "Regal Wildcat",
-    "class": "sword",
-    "printingType": "base",
-    "keywords": [
-      "storm",
-      "fanfare"
-    ],
-    "parseConfidence": "manual",
-    "abilities": [
-      {
-        "timing": "fanfare",
-        "effect": {
-          "op": "buff",
-          "atk": 2,
-          "def": 2,
-          "targets": {
-            "type": "selfFollower",
-            "count": 1,
-            "excludeSelf": true
-          }
-        }
-      }
-    ]
   },
   "PR-443EN": {
     "name": "Baby Carbuncle",

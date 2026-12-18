@@ -14,7 +14,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "2",
-      "effect": "Each Academic and Beast follower on your field not named Castelle, Budding Mage doesn't take ability damage. [fanfare] If there are at least 3 Academic and/or Beast followers on your field, put a Verdant Prayer token into your EX area."
+      "effect": "Each Academic follower not named Castelle, Budding Mage and Beast follower on your field doesn't take ability damage. [fanfare] If there are at least 3 Academic and/or Beast followers on your field, put a Verdant Prayer token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-001EN.png"
   },
@@ -71,7 +71,7 @@
       "cost": "3",
       "attack": "1",
       "defense": "1",
-      "effect": "[fanfare] If there are at least 2 Pixie cards in your EX area, search your deck for a Pixie follower not named Titania, Queen of Fairies that costs 3 or less, summon it, then shuffle. [act] [cost01], [engage], bury this: Select an enemy follower on the field, destroy it, and its controller summons a Fairy token. Activate only if there are 5 Pixie cards in your EX area."
+      "effect": "[fanfare] If there are at least 2 Pixie cards in your EX area, search your deck for a Pixie follower not named Titania, Queen of Fairies that costs 3 or less, summon it, then shuffle. [act] [cost01], [engage], bury this: Select an enemy follower on the field and destroy it. Its controller summons a Fairy token. Activate only if there are 5 Pixie cards in your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-004EN.png"
   },
@@ -109,7 +109,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Return another Academic or Beast follower from your field to its owner's hand: Select an enemy follower on the field and deal it 3 damage."
+      "effect": "On Evolve - Return another Academic or Beast follower on your field to its owner's hand: Select an enemy follower on the field and deal it 3 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-006EN.png"
   },
@@ -128,7 +128,7 @@
       "cost": "3",
       "attack": "4",
       "defense": "2",
-      "effect": "Rush. Assail. [fanfare] Choose 1. (1) Select up to 2 Pixie token followers in your EX area or on your field, and give them [attack]+1/[defense]+1. (2) Summon 2 Fairy tokens."
+      "effect": "Rush. Assail. [fanfare] Choose 1. (1) Select up to 2 Pixie token followers on your field and/or in your EX area and give them [attack]+1/[defense]+1. (2) Summon 2 Fairy tokens."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-007EN.png"
   },
@@ -147,7 +147,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "Whenever another Academic or Beast follower is put onto your field, select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader. [fanfare] You may summon an Academic or Beast follower that costs 4 or less from your hand."
+      "effect": "[fanfare] You may summon an Academic or Beast follower that costs 4 or less from your hand. Whenever a Beast or another Academic follower is put onto your field, select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-008EN.png"
   },
@@ -242,7 +242,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "2",
-      "effect": "[evolve] [cost00]: Evolve this. Activate only if a card was returned to hand from your field this turn. When this is returned to hand from your field, you may summon a Bladebunny from your hand."
+      "effect": "[evolve] [cost00]: Evolve this. Activate only if a card on your field was returned to hand this turn. When this is returned to hand from your field, you may summon a Bladebunny from your hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-013EN.png"
   },
@@ -261,7 +261,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "3",
-      "effect": "(None.)"
+      "effect": ""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-014EN.png"
   },
@@ -299,7 +299,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] Return a Beast follower not named Flying Mistletoe Squirrel from your field to its owner's hand: Give this Storm. Draw a card"
+      "effect": "[fanfare] Return a Beast follower on your field not named Flying Mistletoe Squirrel to its owner's hand: Give this Storm. Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-016EN.png"
   },
@@ -318,7 +318,7 @@
       "cost": "6",
       "attack": "5",
       "defense": "3",
-      "effect": "[fanfare] Deal 5 damage to each enemy follower on the field"
+      "effect": "[fanfare] Deal 5 damage to each enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-017EN.png"
   },
@@ -394,7 +394,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Search your deck for an Academic follower that costs 3 or less, summon it, then shuffle. On Super-Evolve - Give this \"If an Academic follower you control would take damage, it takes that much minus 2 instead.\""
+      "effect": "On Evolve - Search your deck for an Academic follower that costs 3 or less, summon it, then shuffle. On Super-Evolve - Give this \"If an Academic follower on your field would take damage, it takes that much -2 instead.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-021EN.png"
   },
@@ -413,7 +413,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "4",
-      "effect": "[fanfare] Reveal 2 Levin cards from your hand: Choose 1 of the following. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards and discard a card."
+      "effect": "[fanfare] Reveal 2 Levin cards from your hand: Choose 1. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards. Discard a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-022EN.png"
   },
@@ -451,7 +451,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Strike - [cost02]: If there's another Academic follower on your field, refresh this. Activate only once per turn."
+      "effect": "Strike - [cost02]: If there's another Academic follower on your field, refresh this. Perform only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-024EN.png"
   },
@@ -470,7 +470,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "At the start of your end phase, select an enemy leader or enemy follower on the field and deal it damage equal to the number of other Academic followers on your field. [fanfare] Look at the top 5 cards of your deck. You may summon up to 2 Academic followers that cost a total of 4 or less from among them. Put the rest on the bottom of your deck in any order."
+      "effect": "[fanfare] Look at the top 5 cards of your deck. You may summon up to 2 Academic followers that cost a total of 4 or less from among them. Put the rest on the bottom of your deck in any order. At the start of your end phase, select an enemy leader or enemy follower on the field and deal it damage equal to the number of other Academic followers on your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-025EN.png"
   },
@@ -489,7 +489,7 @@
       "cost": "4",
       "attack": "-",
       "defense": "-",
-      "effect": "You may play this for 2 more play points. Choose 1. If you played this for 2 more play points, choose up to 2 instead. (1) Search your deck for a follower with \"Amelia\" in its name, summon it, then shuffle. (2) Search your deck for a follower with \"Lecia\" in its name, summon it, then shuffle."
+      "effect": "You may play this for 2 more play points. ---------- Choose 1. If you played this for 2 more play points, choose up to 2 instead. (1) Search your deck for a follower with \"Amelia\" in its name, summon it, then shuffle. (2) Search your deck for a follower with \"Lecia\" in its name, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-026EN.png"
   },
@@ -546,7 +546,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "2",
-      "effect": "Ward. [fanfare] Select an enemy follower on the field. If this was put onto the field by an ability, destroy it and deal 1 damage to its leader."
+      "effect": "Ward. [fanfare] Select an enemy follower on the field. If this was put onto the field by an ability, destroy the selected follower and deal 1 damage to its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-029EN.png"
   },
@@ -565,7 +565,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[act] XPP, [engage]: Select an Academic follower that costs X or less in your cemetery not named Sharp Strategist and summon it."
+      "effect": "[act] [costX], [engage]: Select an Academic follower in your cemetery not named Sharp Strategist that costs X or less and summon it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-030EN.png"
   },
@@ -660,7 +660,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "When playing this, engage an Officer follower on your field: This costs 1 less. Select an enemy follower on the field. Deal it 4 damage and summon a Knight token."
+      "effect": "When playing this, [engage] an Officer follower on your field: This costs 1 less to play. ---------- Select an enemy follower on the field. Deal it 4 damage and summon a Knight token."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-035EN.png"
   },
@@ -698,7 +698,7 @@
       "cost": "1",
       "attack": "0",
       "defense": "3",
-      "effect": "At the start of your end phase, you may bury the top card of your deck. Once per turn, when this takes ability damage, give this [attack]+2. [fanfare] If there are at least 10 Academic cards in your cemetery, put a Curse of Suffering token into your EX area."
+      "effect": "[fanfare] If there are at least 10 Academic cards in your cemetery, put a Curse of Suffering token into your EX area. At the start of your end phase, you may bury the top card of your deck. Once per turn, when this takes ability damage, give it [attack]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-037EN.png"
   },
@@ -736,7 +736,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Summon an Anne's Summoning token and, if there are at least 10 Academic cards in your cemetery, give it Assail. On Super-Evolve - Search your deck for an Anne's Sorcery, reveal it, add it to your hand, then shuffle. The next Anne's Sorcery you play this turn costs 5 less."
+      "effect": "On Evolve - Summon an Anne's Summoning token. If there are at least 10 Academic cards in your cemetery, give it Assail. On Super-Evolve - Search your deck for an Anne's Sorcery, reveal it, add it to your hand, then shuffle. The next Anne's Sorcery you play this turn costs 5 less."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-039EN.png"
   },
@@ -755,7 +755,7 @@
       "cost": "3",
       "attack": "2",
       "defense": "4",
-      "effect": "At the start of your end phase, select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counters from cards on your field with Stack this turn, deal it 2 damage. [fanfare] - Earth Rite: Search your deck for a follower with Earth Rite or Earth Sigil amulet that costs 1 or less, summon it, then shuffle."
+      "effect": "[fanfare] Earth Rite: Search your deck for a follower with Earth Rite that costs 1 or less or an Earth Sigil amulet that costs 1 or less, summon it, then shuffle. At the start of your end phase, select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counter from cards on your field with Stack this turn, deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-040EN.png"
   },
@@ -793,7 +793,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Select an enemy follower on the field and deal it 2 damage. If there are at least 10 Academic cards in your cemetery, deal 4 damage instead and 1 damage to its leader."
+      "effect": "On Evolve - Select an enemy follower on the field and deal it 2 damage. If there are at least 10 Academic cards in your cemetery, deal 4 damage instead and deal 1 damage to its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-042EN.png"
   },
@@ -812,7 +812,7 @@
       "cost": "7",
       "attack": "-",
       "defense": "-",
-      "effect": "When this is discarded by the ability of an Academic card you control, draw a card. ---------- Look at the top 5 cards of your deck. You may summon up to 3 Academic followers that cost a total of 6 or less from among them. Put the rest on the bottom of your deck in any order."
+      "effect": "When this is discarded by an ability of an Academic card you control, draw a card. ---------- Look at the top 5 cards of your deck. You may summon up to 3 Academic followers that cost a total of 6 or less from among them. Put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-043EN.png"
   },
@@ -831,7 +831,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "Stack. [fanfare] Put an Emergency Summoning token or a Reactive Barrier token into your EX area."
+      "effect": "Stack. [fanfare] Put an Emergency Summoning or Reactive Barrier token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-044EN.png"
   },
@@ -850,7 +850,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Add 1 to a Stack on your field. (If there are no cards on your field with Stack, summon a Magic Sediment token with 1 Stack counter.) [act] [engage], Earth Rite (2): Deal 1 damage to each enemy follower on the field"
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Add 1 to a Stack on your field. [act] [engage], Earth Rite (2): Deal 1 damage to each enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-045EN.png"
   },
@@ -907,7 +907,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[fanfare] Look at the top 4 cards of your deck. From among them, you may put up to 1 Academic follower and up to 1 Academic spell into your EX area. Put the rest on the bottom of your deck in any order."
+      "effect": "[fanfare] Look at the top 4 cards of your deck. You may put up to 1 Academic follower and up to 1 Academic spell from among them into your EX area. Put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-048EN.png"
   },
@@ -945,7 +945,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Look at the top 5 cards of your deck. You may summon up to 2 followers with different classes that costs 4 or less from among them. Put the rest on the bottom of your deck in any order."
+      "effect": "On Evolve - Look at the top 5 cards of your deck. You may summon up to 2 followers of different classes that cost 4 or less from among them. Put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-050EN.png"
   },
@@ -983,7 +983,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "When playing this, engage 2 Academic followers on your field: This costs 2 less. Select a follower on your field. Give it [attack]+1/[defense]+1 and draw a card."
+      "effect": "When playing this, [engage] 2 Academic followers on your field: This costs 2 less to play. ---------- Select a follower on your field. Give it [attack]+1/[defense]+1 and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-052EN.png"
   },
@@ -1002,7 +1002,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "[quick]. Spellchain (10) - This costs 2 less to play. Select an enemy follower on the field and deal it 4 damage."
+      "effect": "[quick] Spellchain (10) - This costs 2 less to play. ---------- Select an enemy follower on the field and deal it 4 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-053EN.png"
   },
@@ -1059,7 +1059,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "At the start of your end phase, if there are at least 3 Academic followers on your field, summon a Lilium's Hatchling token. On Evolve - Search your deck for an Academic follower not named Lilium, the Wyrmwitch, reveal it, add it to your hand, then shuffle. On Super-Evolve - Summon a Lilium's Dragon token."
+      "effect": "On Evolve - Search your deck for an Academic follower not named Lilium, the Wyrmwitch, reveal it, add it to your hand, then shuffle. On Super-Evolve - Summon a Lilium's Dragon token. At the start of your end phase, if there are at least 3 Academic followers on your field, summon a Lilium's Hatchling token."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-056EN.png"
   },
@@ -1078,7 +1078,7 @@
       "cost": "5",
       "attack": "5",
       "defense": "5",
-      "effect": "Whenever an Academic follower is put onto your field, if this in your EX area, place a passion counter on it. [act] [engage]: If this or a card in your EX area has at least 10 passion counters, deal 5 damage to each enemy leader and enemy follower on the field. Give this [defense]+6. [act] [cost00]: Put this from your hand into your EX area."
+      "effect": "Whenever an Academic follower is put onto your field, place a passion counter on this in your EX area. ---------- [act] [engage]: If this or a card in your EX area has at least 10 passion counters, deal 5 damage to each enemy leader and enemy follower on the field, and give this [defense]+6. [act] [cost00]: Put this from your hand into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-057EN.png"
   },
@@ -1097,7 +1097,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "4",
-      "effect": "At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field. [fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and a 1-cost Dragonewt follower, summon them, then shuffle"
+      "effect": "[fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and 1-cost Dragonewt follower, summon them, then shuffle. At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-058EN.png"
   },
@@ -1135,7 +1135,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Select an enemy follower on the field, deal it 2 damage. If there's a card in your EX area with at least 4 passion counters, deal it 4 damage instead. If it has at least 10, give this [defense]+6."
+      "effect": "On Evolve - Select an enemy follower on the field and deal it 2 damage. If a card in your EX area has at least 4 passion counters, deal 4 damage instead. If it has at least 10, give this [defense]+6."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-060EN.png"
   },
@@ -1154,7 +1154,7 @@
       "cost": "2",
       "attack": "3",
       "defense": "1",
-      "effect": "Rush. Assail. Strike - If there's a card in your EX area with at least 4 passion counters, increase your max play points by 1. If it has at least 10, give this [defense]+6."
+      "effect": "Rush. Assail. Strike - If a card in your EX area has at least 4 passion counters, increase your max play points by 1. If it has at least 10, give this [defense]+6."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-061EN.png"
   },
@@ -1173,7 +1173,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Ward. At the start of your end phase, if there's a Lumiore, Prestigious Gold on your field, give your leader [defense]+3. [fanfare] Draw a card."
+      "effect": "Ward. [fanfare] Draw a card. At the start of your end phase, if there's a Lumiore, Prestigious Gold on your field, give your leader [defense]+3."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-062EN.png"
   },
@@ -1192,7 +1192,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "[evolve] [cost03]: Evolve this. Storm. Strike - If there's a card in your EX area with at least 4 passion counters, evolve this. If it has at least 10, give this [defense]+6."
+      "effect": "[evolve] [cost03]: Evolve this. Storm. Strike - If a card in your EX area has at least 4 passion counters, evolve this. If it has at least 10, give this [defense]+6."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-063EN.png"
   },
@@ -1230,7 +1230,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Ward. [fanfare] [cost02]: Search your deck for a Gunbein, Lofty Dragonewt, summon it, then shuffle. [act] [engage]: Select an enemy follower on the field. If there's a card in your EX area with at least 4 passion counters, deal it 4 damage. If it has at least 10, give this [defense]+6."
+      "effect": "Ward. [fanfare] [cost02]: Search your deck for a Gunbein, Lofty Dragonewt, summon it, then shuffle. [act] [engage]: Select an enemy follower on the field and, if a card in your EX area has at least 4 passion counters, deal the selected follower 4 damage. If it has at least 10, give this [defense]+6."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-065EN.png"
   },
@@ -1249,7 +1249,7 @@
       "cost": "10",
       "attack": "4",
       "defense": "9",
-      "effect": "Storm. Ward. [fanfare] Reveal the top card of your deck. If it's a [dragoncraft] follower, summon it. Otherwise, draw the revealed card."
+      "effect": "Storm. Ward. [fanfare] Reveal the top card of your deck. If it's a [dragoncraft] follower, summon it. If not, draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-066EN.png"
   },
@@ -1306,7 +1306,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "Ward. [lastwords] Draw a card. [act] [engage]: If there's a card in your EX area with at least 4 passion counters, give your leader [defense]+2. If it has at least 10, give this [defense]+6"
+      "effect": "Ward. [act] [engage]: If a card in your EX area has at least 4 passion counters, give your leader [defense]+2. If it has at least 10, give this [defense]+6. [lastwords] Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-069EN.png"
   },
@@ -1344,7 +1344,7 @@
       "cost": "6",
       "attack": "5",
       "defense": "5",
-      "effect": "Whenever a non-[dragoncraft] card is put into your EX area, select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2. [fanfare] Do the following 2 times. \"Put the top card of your deck into your EX area.\""
+      "effect": "[fanfare] Do the following 2 times. \"Put the top card of your deck into your EX area.\" Once per turn, when a non-[dragoncraft] card is put into your EX area, select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-071EN.png"
   },
@@ -1363,7 +1363,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "Select an enemy follower on the field and destroy it. If it costs 4 or more, draw a card."
+      "effect": "Select an enemy follower on the field. Destroy it and, if it costs 4 or more, draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-072EN.png"
   },
@@ -1382,7 +1382,7 @@
       "cost": "4",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Select an Academic follower that costs 2 or less in your cemetery. Summon it and give it \"At the start of your end phase, bury this.\""
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Select an Academic follower in your cemetery that costs 2 or less. Summon it and give it \"At the start of your end phase, bury this.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-073EN.png"
   },
@@ -1401,7 +1401,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Select an Academic follower that costs 3 or less in your cemetery and summon it. On Super-Evolve - Do the following 3 times. \"Roll a 6-sided die.\""
+      "effect": "On Evolve - Select an Academic follower in your cemetery that costs 3 or less and summon it. On Super-Evolve - Do the following 3 times. \"Roll a 6-sided die.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-074EN.png"
   },
@@ -1420,7 +1420,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to the number you roll. Whenever you roll a 6-sided die, if you roll a 6, deal 4 damage to each enemy leader. [fanfare] Roll a 6-sided die."
+      "effect": "[fanfare] Roll a 6-sided die. Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. Whenever you roll a 6-sided die, if you roll a 6, deal 4 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-075EN.png"
   },
@@ -1439,7 +1439,7 @@
       "cost": "3",
       "attack": "2",
       "defense": "2",
-      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. The next Academic card that costs 2 or less you play this turn costs 2 less. [act] [engage], bury another card on your field: Select an enemy follower on the field. Deal it 3 damage and draw a card. Activate only if you rolled a 6-sided die this turn."
+      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. The next Academic card that costs 2 or less you play this turn costs 2 less. [act] [engage], bury another card: Select an enemy follower on the field. Deal it 3 damage and draw a card. Activate only if you've rolled a 6-sided die this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-076EN.png"
   },
@@ -1458,7 +1458,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal it 3 damage instead."
+      "effect": "[evolve] [cost01]: Evolve this. Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-077EN.png"
   },
@@ -1477,7 +1477,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal it 3 damage instead. On Evolve - Do the following 2 times. \"Roll a 6-sided die.\""
+      "effect": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead. On Evolve - Do the following 2 times. \"Roll a 6-sided die.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-078EN.png"
   },
@@ -1496,7 +1496,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "3",
-      "effect": "Storm. Strike - Give this 🗡️+X. X equals the number of other followers on your field with Storm."
+      "effect": "Storm. Strike - Give this [attack]+X, where X equals the number of other followers on your field with Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-079EN.png"
   },
@@ -1534,7 +1534,7 @@
       "cost": "1",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost03]: Evolve this. [fanfare] Roll a 6-sided die. If you rolled a 6 when rolling a die this turn, evolve this."
+      "effect": "[evolve] [cost03]: Evolve this. [fanfare] Roll a 6-sided die. If you've rolled a 6 this turn, evolve this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-081EN.png"
   },
@@ -1629,7 +1629,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "6",
-      "effect": "Assail. Follower Strike - Deal each enemy leader damage equal to this follower's attack. On Evolve - Select an enemy follower on the field and deal it 4 damage."
+      "effect": "Assail. On Evolve - Select an enemy follower on the field and deal it 4 damage. Follower Strike - Deal each enemy leader damage equal to this follower's attack."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-086EN.png"
   },
@@ -1686,7 +1686,7 @@
       "cost": "6",
       "attack": "5",
       "defense": "5",
-      "effect": "At the start of your end phase, select up to 2 enemy followers on the field and engage them. They doesn't refresh during their controller's next start phase. Give your leader [defense]+3."
+      "effect": "At the start of your end phase, select up to 2 enemy followers on the field and engage them. They don't refresh during their controller's next start phase. Give your leader [defense]+3."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-089EN.png"
   },
@@ -1705,7 +1705,7 @@
       "cost": "4",
       "attack": "-",
       "defense": "-",
-      "effect": "Choose up to 2. (1) Banish an [abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to 2 times the attack of the [abysscraft] follower banished this way. (2) Banish a non-[abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to the attack of the non-[abysscraft] follower banished this way."
+      "effect": "Choose up to 2. (1) Banish an [abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to 2 times the banished follower's attack. (2) Banish a non-[abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to the banished follower's attack."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-090EN.png"
   },
@@ -1724,7 +1724,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Select an enemy follower on the field and, if this was put onto the field by an ability, deal it 2 damage."
+      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Select an enemy follower on the field and, if this was put onto the field by an ability, deal the selected follower 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-091EN.png"
   },
@@ -1762,7 +1762,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Twice per turn, when your leader gains 🛡️, give each other follower on your field [attack]+1/[defense]+1. [fanfare] You may summon an Academic follower not named Elluvia, Graceful Lady that costs X or less from your hand. X equals your remaining play points."
+      "effect": "[fanfare] You may summon an Academic follower not named Elluvia, Graceful Lady that costs X or less from your hand. X equals your play points. Twice per turn, when your leader gains [defense], give each other follower on your field [attack]+1/[defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-093EN.png"
   },
@@ -1819,7 +1819,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "[evolve] [cost01]: Evolve this. Activate only if this gained defense this turn. [fanfare] If there's another Academic follower on your field, give your leader [defense]+1."
+      "effect": "[evolve] [cost01]: Evolve this. Activate only if this has gained [defense] this turn. [fanfare] If there's another Academic follower on your field, give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-096EN.png"
   },
@@ -1876,7 +1876,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [engage]: Select an Academic follower on your field and give it [attack]+1/[defense]+1. Activate only if your leader gained 🛡️ this turn. [act] [cost01], discard an Academic amulet: Search your deck for a 1-cost Academic follower, reveal it, add it to your hand, then shuffle. Activate only once per turn"
+      "effect": "[act] [engage]: Select an Academic follower on your field and give it [attack]+1/[defense]+1. Activate only if your leader has gained [defense] this turn. [act] [cost01], discard an Academic amulet: Search your deck for a 1-cost Academic follower, reveal it, add it to your hand, then shuffle. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-099EN.png"
   },
@@ -1895,7 +1895,7 @@
       "cost": "3",
       "attack": "1",
       "defense": "1",
-      "effect": "[evolve] [cost01]: Evolve this. Whenever this gains 🛡️, deal 1 damage to each enemy follower on the field. [fanfare] If there's another Academic follower on your field, give this [attack]+1/[defense]+1."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there's another Academic follower on your field, give this [attack]+1/[defense]+1. Whenever this gains [defense], deal 1 damage to each enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-100EN.png"
   },
@@ -1914,7 +1914,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "2",
-      "effect": "Whenever this gains🛡️, deal 1 damage to each enemy follower on the field. On Evolve - Select your leader or a follower on your field and give it [defense]+2."
+      "effect": "On Evolve - Select your leader or a follower on your field and give it [defense]+2. Whenever this gains [defense], deal 1 damage to each enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-101EN.png"
   },
@@ -1952,7 +1952,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Once per turn, when this gains 🛡️, draw a card. [act] [engage]: Give your leader [defense]+1. Activate only if there's another Academic follower on your field."
+      "effect": "Once per turn, when this gains [defense], draw a card. [act] [engage]: Give your leader [defense]+1. Activate only if there's another Academic follower on your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-103EN.png"
   },
@@ -1990,7 +1990,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "Ward. On Evolve - You may summon a follower with Ward that costs 5 or less from your hand"
+      "effect": "Ward. On Evolve - You may summon a follower with Ward that costs 5 or less from your hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-105EN.png"
   },
@@ -2028,7 +2028,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Whenever your leader gains 🛡️, give this Storm."
+      "effect": "Whenever your leader gains [defense], give this Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-107EN.png"
   },
@@ -2066,7 +2066,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "When your leader takes ability damage, bury this: Give your leader [defense]+4 and draw a card."
+      "effect": "Whenever your leader takes ability damage, bury this: Give your leader [defense]+4. Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-109EN.png"
   },
@@ -2123,7 +2123,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "5",
-      "effect": "While you don't have a Super Evolution Point, this has Storm. [act] Discard an Academic card: Select an enemy follower on the field. Deal it 5 damage and draw a card. Activate only once per turn"
+      "effect": "While you have 0 Super-Evolution Points, this has Storm. [act] Discard an Academic card: Select an enemy follower on the field. Deal it 5 damage and draw a card. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-112EN.png"
   },
@@ -2161,7 +2161,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage], bury this: Give your leader [defense]+1. Activate only if there at least 2 Academic followers on your field."
+      "effect": "[fanfare] Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage], bury this: Give your leader [defense]+1. Activate only if there are at least 2 Academic followers on your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-114EN.png"
   },
@@ -2199,7 +2199,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "Look at the top 4 cards of your deck. You may reveal up to 2 Academic cards from among them and add them to your hand. Put the rest on the bottom of your deck in any order. Recover 1 play point."
+      "effect": "Look at the top 4 cards of your deck. From among them, you may reveal up to 2 Academic cards and add them to your hand. Put the rest on the bottom of your deck in any order. Recover 1 play point."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-116EN.png"
   },
@@ -2218,7 +2218,7 @@
       "cost": "0",
       "attack": "1",
       "defense": "1",
-      "effect": "While this card is on the field, its name is also Puppet. Storm. Bane. Ward."
+      "effect": "Storm. Bane. Ward. While this is on the field, its name is also Puppet."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T01EN.png"
   },
@@ -2256,7 +2256,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "Deal 2 damage to each enemy leader, each enemy follower, and each Amaryllis, the Princess on your field."
+      "effect": "Deal 2 damage to each enemy leader, enemy follower on the field, and Amaryllis, the Princess on your field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T03EN.png"
   },
@@ -2275,7 +2275,7 @@
       "cost": "0",
       "attack": "-",
       "defense": "-",
-      "effect": "Stack. [fanfare] Summon a Guardform Golem token. If there's an Alchemist follower that costs at least 3 on your field, put a Guardian Golem token into your EX area."
+      "effect": "Stack. [fanfare] Summon a Guardform Golem token. If there's an Alchemist follower on your field that costs 3 or more, put a Guardian Golem token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T04EN.png"
   },
@@ -2294,7 +2294,7 @@
       "cost": "0",
       "attack": "-",
       "defense": "-",
-      "effect": "Stack. [fanfare] Draw a card. If there's an Alchemist follower that costs at least 3 on your field, draw 2 instead."
+      "effect": "Stack. [fanfare] Draw a card. If there's an Alchemist follower on your field that costs 3 or more, draw 2 instead."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T05EN.png"
   },
@@ -2332,7 +2332,7 @@
       "cost": "2",
       "attack": "5",
       "defense": "5",
-      "effect": "Rush. Assail. Follower Strike - Change the enemy follower's attack and defense to 1."
+      "effect": "Rush. Assail. Follower Strike - Change the attack target's attack and defense to 1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T07EN.png"
   },
@@ -2351,7 +2351,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "2",
-      "effect": "Ward. Whenever this gains 🗡️, give it Rush."
+      "effect": "Ward. Whenever this gains [attack], give it Rush."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T08EN.png"
   },
@@ -2370,7 +2370,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "Select up to X enemy followers on the field. Deal them each 5 damage and give each Academic follower on your field [attack]+1[defense]+1. X equals the number of time your leader has gained defense this turn."
+      "effect": "Select up to X enemy followers on the field and deal them 5 damage. Give each Academic follower on your field [attack]+1/[defense]+1. X equals the number of times your leader has gained [defense] this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T09EN.png"
   },
@@ -2389,7 +2389,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a follower with Ward on your field and, if there are at least 3 followers with Ward on your field, give it [attack]+1/[defense]+1. If there are at least 5, give [attack]+2/[defense]+2 instead. Activate only once per turn"
+      "effect": "[act] [cost00]: Select a follower on your field with Ward and, if there are at least 3 followers on your field with Ward, give it [attack]+1/[defense]+1. If there are 5, give [attack]+2/[defense]+2 instead. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-T10EN.png"
   },
@@ -2427,7 +2427,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "4",
-      "effect": "At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field. [fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and a 1-cost Dragonewt follower, summon them, then shuffle"
+      "effect": "[fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and 1-cost Dragonewt follower, summon them, then shuffle. At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-SP01EN.png"
   },
@@ -2446,7 +2446,7 @@
       "cost": "3",
       "attack": "1",
       "defense": "1",
-      "effect": "[fanfare] If there are at least 2 Pixie cards in your EX area, search your deck for a Pixie follower not named Titania, Queen of Fairies that costs 3 or less, summon it, then shuffle. [act] [cost01], [engage], bury this: Select an enemy follower on the field, destroy it, and its controller summons a Fairy token. Activate only if there are 5 Pixie cards in your EX area."
+      "effect": "[fanfare] If there are at least 2 Pixie cards in your EX area, search your deck for a Pixie follower not named Titania, Queen of Fairies that costs 3 or less, summon it, then shuffle. [act] [cost01], [engage], bury this: Select an enemy follower on the field and destroy it. Its controller summons a Fairy token. Activate only if there are 5 Pixie cards in your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-U01EN.png"
   },
@@ -2465,7 +2465,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "4",
-      "effect": "[fanfare] Reveal 2 Levin cards from your hand: Choose 1 of the following. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards and discard a card."
+      "effect": "[fanfare] Reveal 2 Levin cards from your hand: Choose 1. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards. Discard a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-U02EN.png"
   },
@@ -2484,7 +2484,7 @@
       "cost": "3",
       "attack": "2",
       "defense": "4",
-      "effect": "At the start of your end phase, select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counters from cards on your field with Stack this turn, deal it 2 damage. [fanfare] - Earth Rite: Search your deck for a follower with Earth Rite or Earth Sigil amulet that costs 1 or less, summon it, then shuffle."
+      "effect": "[fanfare] Earth Rite: Search your deck for a follower with Earth Rite that costs 1 or less or an Earth Sigil amulet that costs 1 or less, summon it, then shuffle. At the start of your end phase, select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counter from cards on your field with Stack this turn, deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-U03EN.png"
   },
@@ -2503,7 +2503,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "4",
-      "effect": "At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field. [fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and a 1-cost Dragonewt follower, summon them, then shuffle"
+      "effect": "[fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and 1-cost Dragonewt follower, summon them, then shuffle. At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-U04EN.png"
   },
@@ -2522,7 +2522,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to the number you roll. Whenever you roll a 6-sided die, if you roll a 6, deal 4 damage to each enemy leader. [fanfare] Roll a 6-sided die."
+      "effect": "[fanfare] Roll a 6-sided die. Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. Whenever you roll a 6-sided die, if you roll a 6, deal 4 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-U05EN.png"
   },
@@ -2541,7 +2541,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Twice per turn, when your leader gains 🛡️, give each other follower on your field [attack]+1/[defense]+1. [fanfare] You may summon an Academic follower not named Elluvia, Graceful Lady that costs X or less from your hand. X equals your remaining play points."
+      "effect": "[fanfare] You may summon an Academic follower not named Elluvia, Graceful Lady that costs X or less from your hand. X equals your play points. Twice per turn, when your leader gains [defense], give each other follower on your field [attack]+1/[defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-U06EN.png"
   },
@@ -2560,7 +2560,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "5",
-      "effect": "While you don't have a Super Evolution Point, this has Storm. [act] Discard an Academic card: Select an enemy follower on the field. Deal it 5 damage and draw a card. Activate only once per turn"
+      "effect": "While you have 0 Super-Evolution Points, this has Storm. [act] Discard an Academic card: Select an enemy follower on the field. Deal it 5 damage and draw a card. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP21/BP21-U07EN.png"
   }

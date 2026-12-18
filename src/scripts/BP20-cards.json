@@ -14,7 +14,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "5",
-      "effect": "[fanfare] Search your deck for a 2-cost or less spell with Omen and Hunter traits, reveal it, add it to your hand, then shuffle. If there are at least 6 Hunter cards in your cemetery, put an Annihilating Onslaught token into your EX area. [act] [cost00]: The next card with Omen and Hunter traits you play this turn costs 2 less to play. Activate only once per turn."
+      "effect": "[fanfare] Search your deck for an Omen–Hunter spell that costs 2 or less, reveal it, add it to your hand, then shuffle. If there are at least 6 Hunter cards in your cemetery, put an Annihilating Onslaught token into your EX area. [act] [cost00]: The next Omen–Hunter card you play this turn costs 2 less. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-001EN.png"
   },
@@ -33,7 +33,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there are at least 6 Hunter cards in your cemetery, put a Crest: Krulle, Heir to Unkilling token into your EX area. Give your leader [defense]+2."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there are at least 6 Hunter cards in your cemetery, put a Crest: Krulle, Heir to Unkilling token into your EX area and give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-002EN.png"
   },
@@ -52,7 +52,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select an enemy follower on the field and give it 🗡️-3/🛡️-3. On Super Evolve - Give each enemy follower on the field 🗡️-3/🛡️-3."
+      "effect": "On Evolve - Select an enemy follower on the field and give it [attack]-3/[defense]-3. On Super-Evolve - Give each enemy follower on the field [attack]-3/[defense]-3."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-003EN.png"
   },
@@ -71,7 +71,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "Once per turn, when a 5-cost or less Verdant follower on your field evolves, give it Storm. [fanfare] If there are at least 3 Verdant cards in your cemetery, draw a card."
+      "effect": "[fanfare] If there are at least 3 Verdant cards in your cemetery, draw a card. Once per turn, when a Verdant follower on your field that costs 5 or less evolves, give it Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-004EN.png"
   },
@@ -109,7 +109,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever you play a Fae-Touched card, give your leader [defense]+1. On Evolve - Search your deck for a Fae-Touched card not named Windbloom Sylph, reveal it, add it to your hand, then shuffle."
+      "effect": "On Evolve - Search your deck for a Fae-Touched card not named Windbloom Sylph, reveal it, add it to your hand, then shuffle. Whenever you play a Fae-Touched card, give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-006EN.png"
   },
@@ -128,7 +128,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "Ward. [fanfare] Search your deck for up 1 follower with Omen and Hunter traits that costs 3 or less, summon it, then shuffle."
+      "effect": "Ward. [fanfare] Search your deck for an Omen–Hunter follower that costs 3 or less, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-007EN.png"
   },
@@ -223,7 +223,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal a card with Omen and Hunter traits and add it to your hand. Put the rest on the bottom of your deck in any order. [act] Bury this: Give your leader [defense]+1. Activate only if there are at least 3 Hunter cards in your cemetery."
+      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal an Omen–Hunter card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage], bury this: Give your leader [defense]+1. Activate only if there are at least 3 Hunter cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-012EN.png"
   },
@@ -242,7 +242,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. Whenever you summon a Pixie token follower, give it [attack]+1. [fanfare] Put a Fairy token into your EX area."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Put a Fairy token into your EX area. Whenever a Pixie token follower is put onto your field, give it [attack]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-013EN.png"
   },
@@ -261,7 +261,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Whenever you summon a Pixie token follower, give it [attack]+1. On Evolve - Select an enemy follower on the field and deal it 2 damage."
+      "effect": "On Evolve - Select an enemy follower on the field and deal it 2 damage. Whenever a Pixie token follower is put onto your field, give it [attack]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-014EN.png"
   },
@@ -280,7 +280,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a card with Omen and Hunter traits: Draw 2 cards."
+      "effect": "[fanfare] Discard an Omen–Hunter card: Draw 2 cards."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-015EN.png"
   },
@@ -337,7 +337,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "As an additional cost to play this, you may discard a Beast card. ------- Select an enemy follower on the field and deal it 3 damage. If you paid the additional cost, deal 5 damage instead and draw a card."
+      "effect": "As an additional cost to play this, you may discard a Beast card. ---------- Select an enemy follower on the field and deal it 3 damage. If you paid this card's additional cost, deal 5 damage instead and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-018EN.png"
   },
@@ -356,7 +356,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Whenever you play or fuse a Loot card, give this Storm. [fanfare] Choose one. (1) Put a Crest: Octrice, Hollowness Manifest token into your EX area. (2) Search your deck for a Returning Slash, reveal it, add it to your hand, then shuffle."
+      "effect": "Whenever you play or fuse a Loot card, give this Storm. [fanfare] Choose 1. (1) Put a Crest: Octrice, Hollowness Manifest token into your EX area. (2) Search your deck for a Returning Slash, reveal it, add it to your hand, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-019EN.png"
   },
@@ -375,7 +375,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there's at least 1 fusion counter on this, draw a card. If there are no fusion counters on this, put a Gilded Blade token into your EX area. Activate, Fuse 2 or less Loot cards that cost at least 1: Put X fusion counters on this. X equals the number of cards fused."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If this has a fusion counter, draw a card. If not, put a Gilded Blade token into your EX area. [act] Fuse X Loot cards that cost 1 or more: Place X fusion counters on this. X must be 2 or less."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-020EN.png"
   },
@@ -394,7 +394,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "This deals 2 additional ability damage for each fusion counter on it. On Evolve - Select an enemy follower on the field and deal it 3 damage. On Super Evolve - Deal each enemy leader and enemy follower on the field 1 damage."
+      "effect": "If this would deal ability damage, it deals that much +2 for every fusion counter on it instead. On Evolve - Select an enemy follower on the field and deal it 3 damage. On Super-Evolve - Deal 1 damage to each enemy leader and enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-021EN.png"
   },
@@ -413,7 +413,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "4",
-      "effect": "This costs X less to play. X equals the number of [swordcraft] cards on your field. Rush. Assail. Ward. Strike - Draw a card."
+      "effect": "This costs X less to play. X equals the number of [swordcraft] cards on your field. ---------- Rush. Assail. Ward. Strike - Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-022EN.png"
   },
@@ -451,7 +451,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "Whenever an enemy follower on the field is put into the cemetery, put a Gilded Blade, Gilded Goblet or Gilded Boots token into your EX area. On Evolve - Select an enemy follower on the field and deal it 5 damage. The next Loot card you play this turn costs 2 less."
+      "effect": "On Evolve - Select an enemy follower on the field and deal it 5 damage. The next Loot card you play this turn costs 2 less. Whenever an enemy follower is put from the field into the cemetery, put a Gilded Blade, Gilded Goblet, or Gilded Boots token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-024EN.png"
   },
@@ -470,7 +470,7 @@
       "cost": "5",
       "attack": "5",
       "defense": "5",
-      "effect": "Intimidate. Whenever an enemy follower that took damage from this is put from the field into the cemetery during your turn, put the top card of your deck into your EX area. [fanfare] Select up to 2 enemy followers on the field and deal 6 damage divided between them."
+      "effect": "Intimidate. [fanfare] Select up to 2 enemy followers on the field and deal 6 damage divided between them. During your turn, whenever an enemy follower that took damage this turn from this is put from the field into the cemetery, put the top card of your deck into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-025EN.png"
   },
@@ -489,7 +489,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "Select an enemy follower on the field and deal it 4 damage. If there's a follower with \"Octrice\" in its name on your field, put a Gilded Blade token into your EX area. Activate, Fuse 1 Loot card that costs at least 1: Give this \"This costs 1 less to play.\""
+      "effect": "Select an enemy follower on the field. Deal it 4 damage and, if there's a follower on your field with \"Octrice\" in its name, put a Gilded Blade token into your EX area. [act] Fuse a Loot card that costs 1 or more: Give this \"This costs 1 less to play.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-026EN.png"
   },
@@ -527,7 +527,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Once per turn, when an Officer follower is put onto your field, draw a card. On Evolve - Search your deck for a 3-cost or less Officer follower, summon it, then shuffle."
+      "effect": "On Evolve - Search your deck for an Officer follower that costs 3 or less, summon it, then shuffle. Once per turn, when an Officer follower is put onto your field, draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-028EN.png"
   },
@@ -546,7 +546,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Once per turn, when you play or fuse a Loot card, give your leader [defense]+1. [fanfare] Put a Gilded Goblet token in your EX area."
+      "effect": "[fanfare] Put a Gilded Goblet token into your EX area. Once per turn, when you play or fuse a Loot card, give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-029EN.png"
   },
@@ -565,7 +565,7 @@
       "cost": "8",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] Remove a fusion counter from this, [engage], bury this: Search your deck for up to 3 followers with Omen and Thief traits each with different names and total cost 8 or less, summon them, then shuffle. Activate, Fuse 3 Loot cards that cost at least 1: Put a fusion counter on this."
+      "effect": "[act] [engage], remove a fusion counter from this, bury this: Search your deck for up to 3 differently named Omen–Thief followers that cost a total of 8 or less, summon them, then shuffle. [act] Fuse 3 Loot cards that cost 1 or more: Place a fusion counter on this."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-030EN.png"
   },
@@ -584,7 +584,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Search your deck for a 2-cost or less Officer follower, put it into your EX area, then shuffle."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Search your deck for an Officer follower that costs 2 or less, put it into your EX area, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-031EN.png"
   },
@@ -641,7 +641,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] [cost02]: Search your deck for a Mercurial Mercenary, summon it, then shuffle. Give each Mercurial Mercenary on your field [attack]+1/[defense]+1. [act] [engage]: Select an enemy follower on the field and deal damage to it equal to the number of cards named Mercurial Mercenary on your field."
+      "effect": "[fanfare] [cost02]: Search your deck for a Mercurial Mercenary, summon it, then shuffle. Give each Mercurial Mercenary on your field [attack]+1/[defense]+1. [act] [engage]: Select an enemy follower on the field and deal it damage equal to the number of cards on your field named Mercurial Mercenary."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-034EN.png"
   },
@@ -679,7 +679,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "Select a follower on your field. Give it Assail and, for the rest of this turn, \"This doesn't take damage.\""
+      "effect": "Select a follower on your field and give it Assail and, for the rest of this turn, \"This doesn't take damage.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-036EN.png"
   },
@@ -698,7 +698,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "1",
-      "effect": "[fanfare] Choose one. (1) Select another Idolatry card on your field. Destroy it and put a Melodious Monody token into your EX area. (2) Summon a White Psalm, New Revelation token."
+      "effect": "[fanfare] Choose 1. (1) Select another Idolatry card on your field. Destroy it and put a Melodious Monody token into your EX area. (2) Summon a White Psalm, New Revelation token."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-037EN.png"
   },
@@ -736,7 +736,7 @@
       "cost": "-",
       "attack": "1",
       "defense": "3",
-      "effect": "On Evolve - Select an enemy follower on the field and destroy it. On Super Evolve - Select a 9-cost or less [runecraft] spell from your cemetery and put it into your EX area. It costs 3 less to play this turn."
+      "effect": "On Evolve - Select an enemy follower on the field and destroy it. On Super-Evolve - Select a [runecraft] spell in your cemetery that costs 9 or less and put it into your EX area. It costs 3 less to play this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-039EN.png"
   },
@@ -774,7 +774,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Once per turn, whenever an Idolatry amulet is put onto your field, select an enemy follower on the field and deal it 2 damage. On Evolve - Bury another Idolatry card on your field: Search your deck for a follower with \"Lishenna\" in its name, reveal, add it to your hand, then shuffle. On Super Evolve - Deal each enemy leader damage equal to the number of Idolatry cards on your field."
+      "effect": "On Evolve - Bury another Idolatry card: Search your deck for a follower with \"Lishenna\" in its name, reveal it, add it to your hand, then shuffle. On Super-Evolve - Deal each enemy leader damage equal to the number of Idolatry cards on your field. Once per turn, when an Idolatry amulet is put onto your field, select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-041EN.png"
   },
@@ -793,7 +793,7 @@
       "cost": "9",
       "attack": "8",
       "defense": "8",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If this wasn't put onto the field from hand, evolve this. [act] Discard this and a spell with Omen and Mage traits: Put an Ersatz Elimination token into your EX area."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If this wasn't put onto the field from hand, evolve it. [act] Discard this and an Omen–Mage spell: Put an Ersatz Elimination token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-042EN.png"
   },
@@ -812,7 +812,7 @@
       "cost": "-",
       "attack": "9",
       "defense": "9",
-      "effect": "On Evolve - Deal each enemy follower on the field 9 damage. Put 2 Ersatz Elimination tokens into your EX area. They cost 1 less to play this turn."
+      "effect": "On Evolve - Deal 9 damage to each enemy follower on the field. Put 2 Ersatz Elimination tokens into your EX area. They cost 1 less to play this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-043EN.png"
   },
@@ -831,7 +831,7 @@
       "cost": "6",
       "attack": "5",
       "defense": "5",
-      "effect": "[fanfare] Bury another Idolatry card on your field: Select an enemy follower on the field. Destroy it and deal its leader 2 damage. [act] Bury another Idolatry card on your field: Select an enemy follower on the field. Destroy it and deal its leader 2 damage. Activate only once per turn."
+      "effect": "[fanfare] Bury another Idolatry card: Select an enemy follower on the field. Destroy it and deal 2 damage to its leader. [act] Bury another Idolatry card: Select an enemy follower on the field. Destroy it and deal 2 damage to its leader. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-044EN.png"
   },
@@ -850,7 +850,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "Choose one. (1) Select an Idolatry card on your field. Destroy it and draw a card. (2) Summon a White Psalm, New Revelation token."
+      "effect": "Choose 1. (1) Select an Idolatry card on your field. Destroy it and draw a card. (2) Summon a White Psalm, New Revelation token."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-045EN.png"
   },
@@ -869,7 +869,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If this wasn't put onto the field from hand, evolve this."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If this wasn't put onto the field from hand, evolve it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-046EN.png"
   },
@@ -888,7 +888,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select an enemy follower on the field and deal it 3 damage. Draw a card, then discard a card."
+      "effect": "On Evolve - Select an enemy follower on the field. Deal it 3 damage, draw a card, then discard a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-047EN.png"
   },
@@ -907,7 +907,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[act] [engage] and bury another Idolatry card on your field: Select an enemy leader or enemy follower on the field and deal it 2 damage."
+      "effect": "[act] [engage], bury another Idolatry card: Select an enemy leader or enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-048EN.png"
   },
@@ -926,7 +926,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "Look at the top 3 cards of your deck. You may reveal a card with Omen and Mage traits from among them and add it to your hand or put it into your EX area. Put the rest on the bottom of your deck in any order."
+      "effect": "Look at the top 3 cards of your deck. You may reveal an Omen–Mage card from among them and add it to your hand or put it into your EX area. Put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-049EN.png"
   },
@@ -964,7 +964,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "2",
-      "effect": "Assail. On Evolve - Bury another Idolatry card on your field: Draw a card."
+      "effect": "Assail. On Evolve - Bury another Idolatry card: Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-051EN.png"
   },
@@ -983,7 +983,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Ward. [fanfare] Draw 2 cards, then discard a card. If this wasn't put onto the field from hand, give this [defense]+2."
+      "effect": "Ward. [fanfare] Draw 2 cards. Discard a card. If this wasn't put onto the field from hand, give it [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-052EN.png"
   },
@@ -1002,7 +1002,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Draw a card, then discard a card. If this wasn't put onto the field from hand, give your leader [defense]+2."
+      "effect": "[fanfare] Draw a card. Discard a card. If this wasn't put onto the field from hand, give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-053EN.png"
   },
@@ -1021,7 +1021,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a card: Look at the top 3 cards of your deck. From among them, you may reveal an Onmyoji follower or a spell and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage]: Summon a Paper Shikigami token. Activate only if there are at least 7 Onmyoji cards and/or spells in your cemetery."
+      "effect": "[fanfare] Discard a card: Look at the top 3 cards of your deck. You may reveal a spell or Onmyoji follower from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage]: Summon a Paper Shikigami token. Activate only if there are at least 7 spells and/or Onmyoji cards in your cemetery."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-054EN.png"
   },
@@ -1040,7 +1040,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal a card with Omen and Idolatry traits from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] Bury this: Bury another Idolatry card on your field."
+      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal an Omen–Idolatry card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] Bury this: Bury another Idolatry card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-055EN.png"
   },
@@ -1059,7 +1059,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "This has Storm while Overflow is active for you. Once during each of your turns, whenever this takes ability damage, select an enemy follower on the field and deal it 2 damage. [fanfare] Put a Crest: Galmieux, Ardor Manifest token into your EX area."
+      "effect": "While Overflow is active for you, this has Storm. Once on each of your turns, when this takes ability damage, select an enemy follower on the field and deal it 2 damage. [fanfare] Put a Crest: Galmieux, Ardor Manifest token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-056EN.png"
   },
@@ -1078,7 +1078,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "5",
-      "effect": "[evolve] [cost01]: Evolve this. Ward. During your turn, whenever this takes ability damage, deal 1 damage to each enemy follower on the field. [fanfare] If there's another Omen card on your field or in your EX area, deal 1 damage to each follower on the field."
+      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] If there's another Omen card on your field or in your EX area, deal 1 damage to each follower on the field. During your turn, whenever this takes ability damage, deal 1 damage to each enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-057EN.png"
   },
@@ -1097,7 +1097,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "6",
-      "effect": "Ward. During your turn, whenever this takes ability damage, deal 1 damage to each enemy follower on the field. On Evolve - Deal 1 damage to each follower on the field. On Super Evolve - Deal 1 damage to each follower on the field and 4 damage to each enemy leader. Change this follower's defense to 7."
+      "effect": "Ward. On Evolve - Deal 1 damage to each follower on the field. On Super-Evolve - Deal 1 damage to each follower on the field and 4 damage to each enemy leader. Change this follower's defense to 7. During your turn, whenever this takes ability damage, deal 1 damage to each enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-058EN.png"
   },
@@ -1116,7 +1116,7 @@
       "cost": "10",
       "attack": "10",
       "defense": "10",
-      "effect": "This costs 3 less to play from the EX area. Rush. Assail. If this would take more than 3 damage, it takes 3 instead. Strike - Refresh this. Activate only twice per turn."
+      "effect": "This costs 3 less to play from the EX area. ---------- Rush. Assail. If this would take more than 3 damage, it takes 3 instead. Strike - Refresh this. Perform only twice per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-059EN.png"
   },
@@ -1173,7 +1173,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "4",
-      "effect": "Once on each of your turns, when this takes ability damage, increase your max play points by 1. [fanfare] If Overflow is active for you, deal each follower on the field 1 damage."
+      "effect": "[fanfare] If Overflow is active for you, deal 1 damage to each follower on the field. Once on each of your turns, when this takes ability damage, increase your max play points by 1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-062EN.png"
   },
@@ -1192,7 +1192,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "Select a follower on your field and an enemy follower on the field. Deal 1 damage to the first follower and 4 damage to the second. Draw a card. If you have a follower on your field with \"Galmieux\" in its name, increase your max play points by 1."
+      "effect": "Select a follower on your field and an enemy follower on the field. Deal 1 damage to the first follower and 4 damage to the second, draw a card, and if there's a follower on your field with \"Galmieux\" in its name, increase your max play points by 1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-063EN.png"
   },
@@ -1211,7 +1211,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Select a follower on your field. If Overflow is active for you, deal it 1 damage and give your leader [defense]+2."
+      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Select a follower on the field. If Overflow is active for you, deal it 1 damage and give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-064EN.png"
   },
@@ -1230,7 +1230,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Ward. On Evolve - Select an an enemy follower on the field and deal it 2 damage."
+      "effect": "Ward. On Evolve - Select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-065EN.png"
   },
@@ -1249,7 +1249,7 @@
       "cost": "7",
       "attack": "-",
       "defense": "-",
-      "effect": "Look at the top 5 cards of your deck. You may reveal a Marine follower from among them and summon it. Put the rest on the bottom of your deck in any order. Deal each enemy follower on the field damage equal to the defense of the Marine follower summoned by this."
+      "effect": "Look at the top 5 cards of your deck. You may summon a Marine follower from among them. Put the rest on the bottom of your deck in any order. Deal X damage to each enemy follower on the field. X equals the defense of the Marine follower summoned this way."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-066EN.png"
   },
@@ -1268,7 +1268,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal a card with Omen and Wyrmkin traits from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage], bury this: Select a follower on your field and deal it 1 damage."
+      "effect": "[fanfare] Look at the top 2 cards of your deck. You may reveal an Omen–Wyrmkin card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [engage], bury this: Select a follower on your field and deal it 1 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-067EN.png"
   },
@@ -1306,7 +1306,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "On Evolve - Destroy each enemy follower on the field that took damage this turn."
+      "effect": "On Evolve - Destroy each enemy follower on the field that has taken damage this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-069EN.png"
   },
@@ -1382,7 +1382,7 @@
       "cost": "4",
       "attack": "-",
       "defense": "-",
-      "effect": "[quick]. Select an enemy follower on the field. Deal it 6 damage and, if you selected a follower with 3 or less defense, deal 3 damage to its leader."
+      "effect": "[quick] Select an enemy follower on the field and deal it 6 damage. If you selected a follower with 3 defense or less, deal 3 damage to its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-073EN.png"
   },
@@ -1420,7 +1420,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Choose one. (1) Summon 2 Rulenye, Echoing Scream tokens. (2) Give this Storm and each [abysscraft] Omen follower on your field [attack]+1."
+      "effect": "On Evolve - Choose 1. (1) Summon 2 Rulenye, Echoing Scream tokens. (2) Give this Storm. Give each [abysscraft] Omen follower on your field [attack]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-075EN.png"
   },
@@ -1458,7 +1458,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Put a Crest: Sham-Nacha, Heir to Entwining token into your EX area. On Super Evolve - Select an [abysscraft] Omen follower from your cemetery with Evolve, summon it and evolve it."
+      "effect": "On Evolve - Put a Crest: Sham-Nacha, Heir to Entwining token into your EX area. On Super-Evolve - Select an [abysscraft] Omen follower in your cemetery. Summon it and evolve it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-077EN.png"
   },
@@ -1515,7 +1515,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Choose one. (1) Select an enemy follower on the field and deal it 5 damage. (2) Select a 3-cost or less [abysscraft] Omen follower from your cemetery and summon it. (3) Give each [abysscraft] Omen follower on your field [attack]+1/[defense]+1."
+      "effect": "On Evolve - Choose 1. (1) Select an enemy follower on the field and deal it 5 damage. (2) Select an [abysscraft] Omen follower in your cemetery that costs 3 or less and summon it. (3) Give each [abysscraft] Omen follower on your field [attack]+1/[defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-080EN.png"
   },
@@ -1534,7 +1534,7 @@
       "cost": "6",
       "attack": "4",
       "defense": "4",
-      "effect": "[fanfare] Choose one. (1) Deal 4 damage to each enemy follower on the field. (2) Give your leader [defense]+4. Draw 2 cards."
+      "effect": "[fanfare] Choose 1. (1) Deal 4 damage to each enemy follower on the field. (2) Give your leader [defense]+4. Draw 2 cards."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-081EN.png"
   },
@@ -1553,7 +1553,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "Choose one. (1) Select an enemy follower on the field and deal it 3 damage. (2) Deal 2 damage to each enemy leader. (3) Draw a card, then discard a card. (4) Recover 1 play point."
+      "effect": "Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Deal 2 damage to each enemy leader. (3) Draw a card. Discard a card. (4) Recover 1 play point."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-082EN.png"
   },
@@ -1591,7 +1591,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "5",
-      "effect": "On Evolve - Select a 5-cost or less non-[abysscraft] follower and a 3-cost or less non-[abysscraft] follower in your cemetery and summon them."
+      "effect": "On Evolve - Select a non-[abysscraft] follower that costs 5 or less and a non-[abysscraft] follower that costs 3 or less in your cemetery and summon them."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-084EN.png"
   },
@@ -1610,7 +1610,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Choose one. (1) Select an enemy follower on the field and deal it 1 damage. (2) Deal 2 damage to each enemy leader. (3) Give your leader [defense]+2."
+      "effect": "[fanfare] Choose 1. (1) Select an enemy follower on the field and deal it 1 damage. (2) Deal 2 damage to each enemy leader. (3) Give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-085EN.png"
   },
@@ -1629,7 +1629,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 3 cards of your deck. You may reveal an [abysscraft] Omen card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [cost01], [engage], bury this: Choose one. (1) Select a follower on your field, and give it Rush. (2) Select a follower on your field and give it Assail."
+      "effect": "[fanfare] Look at the top 3 cards of your deck. You may reveal an [abysscraft] Omen card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [act] [cost01], [engage], bury this: Choose 1. (1) Select a follower on your field and give it Rush. (2) Select a follower on your field and give it Assail."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-086EN.png"
   },
@@ -1667,7 +1667,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select up to 2 Yokai cards that cost a total of 4 or less in your cemetery and put them into your EX area. They cost 0 to play this turn."
+      "effect": "On Evolve - Select up to 2 Yokai cards in your cemetery that cost a total of 4 or less and put them into your EX area. They cost 0 to play this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-088EN.png"
   },
@@ -1686,7 +1686,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[fanfare] Choose one. (1) Select an enemy follower on the field and deal it 3 damage. (2) Deal 1 damage to each enemy leader and enemy follower on the field. (3) Draw a card."
+      "effect": "[fanfare] Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Deal 1 damage to each enemy leader and enemy follower on the field. (3) Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-089EN.png"
   },
@@ -1743,7 +1743,7 @@
       "cost": "6",
       "attack": "-",
       "defense": "-",
-      "effect": "Select up to 2 enemy followers on the field. Deal 5 damage to them and 3 damage to each enemy leader."
+      "effect": "Select up to 2 enemy followers on the field and deal them 5 damage. Deal 3 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-092EN.png"
   },
@@ -1762,7 +1762,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "4",
-      "effect": "[fanfare] Choose one. (1) Select an enemy follower on the field and, if there are at least 3 crests in your EX area, banish it and give your leader [defense]+2. (2) Put a Crest: Marwynn, Despair Manifest token into your EX area."
+      "effect": "[fanfare] Choose 1. (1) Select an enemy follower on the field. If there are at least 3 crests in your EX area, banish it and give your leader [defense]+2. (2) Put a Crest: Marwynn, Despair Manifest token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-093EN.png"
   },
@@ -1800,7 +1800,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Search your deck for a card with Omen and Zealot traits not named Himeka, Heir to Repose, reveal it, add it to your hand, then shuffle. On Super Evolve - [cost02]: Search your deck for a 4-cost or less follower with Omen and Zealot traits not named Himeka, Heir to Repose, summon it, then shuffle."
+      "effect": "On Evolve - Search your deck for an Omen–Zealot card not named Himeka, Heir to Repose, reveal it, add it to your hand, then shuffle. On Super-Evolve - [cost02]: Search your deck for an Omen–Zealot follower not named Himeka, Heir to Repose that costs 4 or less, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-095EN.png"
   },
@@ -1819,7 +1819,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Select an enemy follower on the field and deal it 4 damage. [lastwords] Choose one. (1) Give your leader [defense]+2. (2) [cost01]: Search your deck for a Holy Serpent's Blessing, summon it, then shuffle."
+      "effect": "[fanfare] Select an enemy follower on the field and deal it 4 damage. [lastwords] Choose 1. (1) Give your leader [defense]+2. (2) [cost01]: Search your deck for a Holy Serpent's Blessing, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-096EN.png"
   },
@@ -1857,7 +1857,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select an enemy follower on the field and deal damage to it equal to 2 times the number of crests in your EX area."
+      "effect": "On Evolve - Select an enemy follower on the field and deal it damage equal to 2 times the number of crests in your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-098EN.png"
   },
@@ -1876,7 +1876,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "At the start of each opponent's main phase, the next time your leader would take damage this turn, it doesn't take damage."
+      "effect": "At the start of each opponent's main phase, the next time your leader would take damage this turn, it doesn't."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-099EN.png"
   },
@@ -1933,7 +1933,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Put a Crest: Supplicant of Repose token in your EX area."
+      "effect": "On Evolve - Put a Crest: Supplicant of Repose token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-102EN.png"
   },
@@ -1952,7 +1952,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Look at the top 3 cards of your deck. You may reveal a card with Omen and Zealot traits from among them and add it to your hand. Put the rest on the bottom of your deck in any order. Quick/[act] [cost01], [engage], bury this: Reduce the next damage your leader takes this turn by 2. Activate only if you have at least 3 Crests in your EX area."
+      "effect": "[fanfare] Look at the top 3 cards of your deck. You may reveal an Omen–Zealot card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. [q] [act] [cost01], [engage], bury this: The next time your leader would take damage this turn, it takes that much -2 instead. Activate only if there are at least 3 crests in your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-103EN.png"
   },
@@ -1990,7 +1990,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] If this was summoned by an ability, evolve it."
+      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] If this was put onto the field by an ability, evolve it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-105EN.png"
   },
@@ -2028,7 +2028,7 @@
       "cost": "1",
       "attack": "0",
       "defense": "2",
-      "effect": "Ward. [fanfare] Select an enemy follower on the field and deal it damage equal to the number of crests in your EX area."
+      "effect": "Ward. [fanfare] Select an enemy follower on the field and deal it X damage. X equals the number of crests in your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-107EN.png"
   },
@@ -2047,7 +2047,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "4",
-      "effect": "Storm. Strike - Draw a card. [fanfare] [cost02]: Search your deck for a follower with Storm and 3 or less attack, summon it, then shuffle."
+      "effect": "Storm. Strike - Draw a card. [fanfare] [cost02]: Search your deck for a follower with Storm that has 3 attack or less, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-108EN.png"
   },
@@ -2085,7 +2085,7 @@
       "cost": "6",
       "attack": "-",
       "defense": "-",
-      "effect": "Deal 4 damage to each enemy follower on the field, give your leader [defense]+2 and draw a card."
+      "effect": "Deal 4 damage to each enemy follower on the field. Give your leader [defense]+2. Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-110EN.png"
   },
@@ -2123,7 +2123,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "At the start of your end phase, select an enemy follower on the field and, if there are 1 or less cards in your hand, destroy it. On Evolve - Put a Crest: Mjerrabaine, Great Manifest token into your EX area. On Super-Evolve - Select an enemy follower on the field. Destroy it and deal 2 damage to its leader."
+      "effect": "On Evolve - Put a Crest: Mjerrabaine, Great Manifest token into your EX area. On Super-Evolve - Select an enemy follower on the field. Destroy it and deal 2 damage to its leader. At the start of your end phase, select an enemy follower on the field and, if there's 1 card or less in your hand, destroy it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-112EN.png"
   },
@@ -2142,7 +2142,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Drain. Whenever you play a card named Ravenous Sweetness, select an enemy follower on the field and deal it 5 damage. [fanfare] Select another follower on the field and give it [attack]+3/🛡️-3. If you don't have a Super Evolution Point, put a Ravenous Sweetness token into your EX area."
+      "effect": "Drain. [fanfare] Select another follower on the field. Give it [attack]+3/[defense]-3 and, if you have 0 Super-Evolution Points, put a Ravenous Sweetness token into your EX area. Whenever you play a Ravenous Sweetness, select an enemy follower on the field and deal it 5 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-113EN.png"
   },
@@ -2161,7 +2161,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If you don't have a Super Evolution Point, give this [attack]+1/[defense]+1 and Storm."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If you have 0 Super-Evolution Points, give this [attack]+1/[defense]+1 and Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-114EN.png"
   },
@@ -2199,7 +2199,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "Ward. [fanfare] Select an enemy follower on the field. If you don't have a Super Evolution Point, deal it 5 damage and give your leader [defense]+2."
+      "effect": "Ward. [fanfare] Select an enemy follower on the field. If you have 0 Super-Evolution Points, deal it 5 damage and give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-116EN.png"
   },
@@ -2218,7 +2218,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost09], [engage], bury this: Search your deck for up to 10 Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their different card names. You may summon any number of them and put any number of them into your EX area, then shuffle."
+      "effect": "[act] [cost09], [engage], bury this: Search your deck for up to 10 differently named Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their names, summon any number of them, put any number of them into your EX area, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-117EN.png"
   },
@@ -2237,7 +2237,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Select another follower on the field and give it [attack]+2/🛡️-2."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Select another follower on the field and give it [attack]+2/[defense]-2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-118EN.png"
   },
@@ -2256,7 +2256,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select another follower on the field and give it [attack]+2/🛡️-2."
+      "effect": "On Evolve - Select another follower on the field and give it [attack]+2/[defense]-2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-119EN.png"
   },
@@ -2275,7 +2275,7 @@
       "cost": "3",
       "attack": "-",
       "defense": "-",
-      "effect": "When this is discarded, if there's a follower on your field with \"Mjerrabaine\" in its name, you may put it into your EX area. -------- This costs 2 less to play from the EX area. Draw 2 cards."
+      "effect": "This costs 2 less to play from the EX area. When this is discarded, if there's a follower on your field with \"Mjerrabaine\" in its name, you may put this into your EX area. ---------- Draw 2 cards."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-120EN.png"
   },
@@ -2313,7 +2313,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "At the start of your main phase or whenever you play or fuse a Loot card, put a reversal counter on this. If this has at least 8 reversal counters, banish this, search your deck for a Thief card, reveal it, add it to your hand, then shuffle."
+      "effect": "At the start of your main phase or whenever you play or fuse a Loot card, place a reversal counter on this. Then, if this has at least 8 reversal counters, banish it, search your deck for a Thief card, reveal it, add it to your hand, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-T02EN.png"
   },
@@ -2332,7 +2332,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[lastwords] Summon a Black Psalm, New Revelation token and give your leader [defense]+1. [act] Engage 3 Idolatry cards on your field: Bury this."
+      "effect": "[act] [engage] 3 Idolatry cards on your field: Bury this. [lastwords] Summon a Black Psalm, New Revelation token. Give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-T03EN.png"
   },
@@ -2351,7 +2351,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[lastwords] Summon a White Psalm, New Revelation token and deal 1 damage to each enemy leader. [act] Engage 3 Idolatry cards on your field: Bury this."
+      "effect": "[act] [engage] 3 Idolatry cards on your field: Bury this. [lastwords] Summon a White Psalm, New Revelation token. Deal 1 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-T04EN.png"
   },
@@ -2389,7 +2389,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "When you would choose 1 or more effects, you may choose any number of effects instead."
+      "effect": "If you would choose 1 or more options, choose any number instead."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-T06EN.png"
   },
@@ -2408,7 +2408,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "At the start of your end phase, select an enemy leader or enemy follower on the field and deal it 1 damage. If there are at least 3 crests in your EX area, deal it 2 damage. If there are at least 5 crests, deal it 4 damage instead."
+      "effect": "At the start of your end phase, select an enemy leader or enemy follower on the field and deal it 1 damage. If there are at least 3 crests in your EX area, deal 2 damage instead. If there are 5, deal 4 damage instead."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-T07EN.png"
   },
@@ -2427,7 +2427,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "At the start of your end phase, select an enemy follower on the field. If there are at least 3 crests in your EX area, give it 🗡️-2/🛡️-2. If there are at least 5 crests, give it 🗡️-4/🛡️-4 instead."
+      "effect": "At the start of your end phase, select an enemy follower on the field and, if there are at least 3 crests in your EX area, give it [attack]-2/[defense]-2. If there are 5, give [attack]-4/[defense]-4 instead."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-T08EN.png"
   },
@@ -2484,7 +2484,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "At the start of your end phase, if there are 1 or less cards in your hand, draw a card."
+      "effect": "At the start of your end phase, if there's 1 card or less in your hand, draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-T11EN.png"
   },
@@ -2522,7 +2522,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select an enemy follower on the field and give it 🗡️-3/🛡️-3. On Super Evolve - Give each enemy follower on the field 🗡️-3/🛡️-3."
+      "effect": "On Evolve - Select an enemy follower on the field and give it [attack]-3/[defense]-3. On Super-Evolve - Give each enemy follower on the field [attack]-3/[defense]-3."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U01EN.png"
   },
@@ -2541,7 +2541,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "This deals 2 additional ability damage for each fusion counter on it. On Evolve - Select an enemy follower on the field and deal it 3 damage. On Super Evolve - Deal each enemy leader and enemy follower on the field 1 damage."
+      "effect": "If this would deal ability damage, it deals that much +2 for every fusion counter on it instead. On Evolve - Select an enemy follower on the field and deal it 3 damage. On Super-Evolve - Deal 1 damage to each enemy leader and enemy follower on the field."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U02EN.png"
   },
@@ -2560,7 +2560,7 @@
       "cost": "-",
       "attack": "1",
       "defense": "3",
-      "effect": "On Evolve - Select an enemy follower on the field and destroy it. On Super Evolve - Select a 9-cost or less [runecraft] spell from your cemetery and put it into your EX area. It costs 3 less to play this turn."
+      "effect": "On Evolve - Select an enemy follower on the field and destroy it. On Super-Evolve - Select a [runecraft] spell in your cemetery that costs 9 or less and put it into your EX area. It costs 3 less to play this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U03EN.png"
   },
@@ -2579,7 +2579,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "Once per turn, whenever an Idolatry amulet is put onto your field, select an enemy follower on the field and deal it 2 damage. On Evolve - Bury another Idolatry card on your field: Search your deck for a follower with \"Lishenna\" in its name, reveal, add it to your hand, then shuffle. On Super Evolve - Deal each enemy leader damage equal to the number of Idolatry cards on your field."
+      "effect": "On Evolve - Bury another Idolatry card: Search your deck for a follower with \"Lishenna\" in its name, reveal it, add it to your hand, then shuffle. On Super-Evolve - Deal each enemy leader damage equal to the number of Idolatry cards on your field. Once per turn, when an Idolatry amulet is put onto your field, select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U04EN.png"
   },
@@ -2598,7 +2598,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "This has Storm while Overflow is active for you. Once during each of your turns, whenever this takes ability damage, select an enemy follower on the field and deal it 2 damage. [fanfare] Put a Crest: Galmieux, Ardor Manifest token into your EX area."
+      "effect": "While Overflow is active for you, this has Storm. [fanfare] Put a Crest: Galmieux, Ardor Manifest token into your EX area. Once on each of your turns, when this takes ability damage, select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U05EN.png"
   },
@@ -2617,7 +2617,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Choose one. (1) Summon 2 Rulenye, Echoing Scream tokens. (2) Give this Storm and each [abysscraft] Omen follower on your field [attack]+1."
+      "effect": "On Evolve - Choose 1. (1) Summon 2 Rulenye, Echoing Scream tokens. (2) Give this Storm. Give each [abysscraft] Omen follower on your field [attack]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U06EN.png"
   },
@@ -2636,7 +2636,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Search your deck for a card with Omen and Zealot traits not named Himeka, Heir to Repose, reveal it, add it to your hand, then shuffle. On Super Evolve - [cost02]: Search your deck for a 4-cost or less follower with Omen and Zealot traits not named Himeka, Heir to Repose, summon it, then shuffle."
+      "effect": "On Evolve - Search your deck for an Omen–Zealot card not named Himeka, Heir to Repose, reveal it, add it to your hand, then shuffle. On Super-Evolve - [cost02]: Search your deck for an Omen–Zealot follower not named Himeka, Heir to Repose that costs 4 or less, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U07EN.png"
   },
@@ -2655,7 +2655,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "Drain. Whenever you play a card named Ravenous Sweetness, select an enemy follower on the field and deal it 5 damage. [fanfare] Select another follower on the field and give it [attack]+3/🛡️-3. If you don't have a Super Evolution Point, put a Ravenous Sweetness token into your EX area."
+      "effect": "Drain. [fanfare] Select another follower on the field. Give it [attack]+3/[defense]-3 and, if you have 0 Super-Evolution Points, put a Ravenous Sweetness token into your EX area. Whenever you play a Ravenous Sweetness, select an enemy follower on the field and deal it 5 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/BP20/BP20-U08EN.png"
   }

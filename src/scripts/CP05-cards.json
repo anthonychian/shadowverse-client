@@ -14,7 +14,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "3",
-      "effect": "When playing this, engage two 5-cost Granblue followers on your field: This costs 5 less. ---------- Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then discard a card. When this becomes fully uncapped, give this Storm."
+      "effect": "When playing this, [engage] 2 5-cost Granblue followers on your field: This costs 5 less to play. ---------- Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then discard a card. When this becomes fully uncapped, give this Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-001EN.png"
   },
@@ -33,7 +33,7 @@
       "cost": "3",
       "attack": "3",
       "defense": "3",
-      "effect": "[fanfare] Reveal 3 Fire cards from your hand: Select an enemy follower on the field. Deal 3 to it and its leader. Quick-[act] [cost01], discard this: Select an enemy follower on the field and deal it 4 damage. Activate only if another Quick-[act] you control has executed this turn."
+      "effect": "[fanfare] Reveal 3 Fire cards from your hand: Select an enemy follower on the field. Deal 3 damage to it and its leader. [q][act] [cost01], discard this: Select an enemy follower on the field and deal it 4 damage. Activate only if you have played another [q][act] ability this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-002EN.png"
   },
@@ -128,7 +128,7 @@
       "cost": "7",
       "attack": "5",
       "defense": "5",
-      "effect": "Storm. When this uncaps, select up to 2 followers in your cemetery with Quick-[act] that cost a total of 6 or less and summon them. Quick-[act] [cost02], discard this: Select an enemy follower on the field and deal it 4 damage."
+      "effect": "Storm. When this becomes uncapped, select up to 2 followers in your cemetery with [q][act] abilities whose original costs total 6 or less and summon them. [q][act] [cost02], discard this: Select an enemy follower on the field and deal it 4 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-007EN.png"
   },
@@ -147,7 +147,7 @@
       "cost": "2",
       "attack": "0",
       "defense": "4",
-      "effect": "[fanfare] Put a Water Quartz token into your EX area. Quick-[act] [engage]: Select an enemy follower on the field and deal it 1 damage. If there are at least 7 followers in your cemetery with Quick-Activate, deal 7 damage instead and deal 2 damage to its leader."
+      "effect": "[fanfare] Put a Water Quartz token into your EX area. [q][act] [engage]: Select an enemy follower on the field and deal it 1 damage. If there are at least 7 followers with [q][act] abilities in your cemetery, deal 7 damage to it instead and deal 2 damage to its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-008EN.png"
   },
@@ -166,7 +166,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there are at least 7 followers in your cemetery with Quick-Activate, summon a Camieux, Gunpowder Gal token. Quick-[act] [cost01], discard this: Deal 2 damage to each enemy leader."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If there are at least 7 followers with [q][act] abilities in your cemetery, summon a Camieux, Gunpowder Gal token. [q][act] [cost01], discard this: Deal 2 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-009EN.png"
   },
@@ -356,7 +356,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "3",
-      "effect": "Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then put a card from your hand on the bottom of your deck. When this becomes fully uncapped, search your deck for up to 2 differently named followers that costs 2 or less, summon them, then shuffle."
+      "effect": "Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then put a card from your hand on the bottom of your deck. When this becomes fully uncapped, search your deck for up to 2 differently named followers that cost 2 or less, summon them, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-019EN.png"
   },
@@ -413,7 +413,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select a 5-cost Granblue follower in your cemetery and summon it. On Super-Evolve - Give this Aura and \"Whenever an enemy follower on the field with Storm attacks, give it 🗡️-5.\""
+      "effect": "On Evolve - Select a 5-cost Granblue follower in your cemetery and summon it. On Super-Evolve - Give this Aura and \"Whenever an enemy follower on the field with Storm attacks, give it [attack]-5.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-022EN.png"
   },
@@ -565,7 +565,7 @@
       "cost": "6",
       "attack": "5",
       "defense": "5",
-      "effect": "[fanfare] Deal each enemy follower on the field damage equal to the number of followers in your cemetery with Quick-Activate. Quick-[act] [cost03], discard this: Select an enemy follower on the field and destroy it."
+      "effect": "[fanfare] Deal each enemy follower on the field damage equal to the number of followers with [q][act] abilities in your cemetery. [q][act] [cost03], discard this: Select an enemy follower on the field and destroy it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-030EN.png"
   },
@@ -622,7 +622,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "2",
-      "effect": "While followers you control have become uncapped and/or fully uncapped at least 3 times this turn, this has Rush, Assail, and, Bane. [fanfare] If there are no cards named Mordred, Slumbering Lion on your field, search your deck for a Mordred, Slumbering Lion, summon it, then shuffle."
+      "effect": "While followers you control have become uncapped and/or fully uncapped at least 3 times this turn, this has Rush, Assail, and Bane. [fanfare] If there are no cards named Mordred, Slumbering Lion on your field, search your deck for a Mordred, Slumbering Lion, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-033EN.png"
   },
@@ -717,7 +717,7 @@
       "cost": "3",
       "attack": "4",
       "defense": "2",
-      "effect": "Full Uncap Unlocked. When this becomes uncapped, select an enemy follower on the field and deal it 4 damage. When this becomes fully uncapped, deal 4 damage to each enemy leader. Quick-[act] [cost03], discard this: Select an enemy follower on the field. Deal it 4 damage and draw a card."
+      "effect": "Full Uncap Unlocked. When this becomes uncapped, select an enemy follower on the field and deal it 4 damage. When this becomes fully uncapped, deal 4 damage to each enemy leader. [q][act] [cost03], discard this: Select an enemy follower on the field. Deal it 4 damage and draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-038EN.png"
   },
@@ -736,7 +736,7 @@
       "cost": "3",
       "attack": "1",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Look at the top 3 cards of your deck. You may reveal up to 2 spells with Quick and/or followers with Quick-[act] from among them and add them to your hand. Bury the rest. Quick-[act] [cost01], discard this: Select an enemy follower on the field and deal it 2 damage."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] Look at the top 3 cards of your deck. You may reveal up to 2 spells with [quick] and/or followers with [q][act] abilities from among them and add them to your hand. Bury the rest. [q][act] [cost01], discard this: Select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-039EN.png"
   },
@@ -755,7 +755,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "4",
-      "effect": "On Super-Evolve - Give this \"Any spell with Quick, follower with Quick-Activate, or Quick-[act] ability you play costs 1 less.\" At the start of your end phase, recover 3 play points."
+      "effect": "On Super-Evolve - Give this \"While this is on your field, when you play a spell with [quick], a follower with [q][act] abilities, or a [q][act] ability, it costs 1 less.\" At the start of your end phase, recover 3 play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-040EN.png"
   },
@@ -774,7 +774,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "2",
-      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If you have at least 7 max play points, put an Ars Magna and Gold Brick token into your EX area. [act] [engage], discard a Granblue card: Select an enemy follower on the field and deal it 2 damage."
+      "effect": "[evolve] [cost01]: Evolve this. [fanfare] If you have at least 7 max play points, put an Ars Magna token and a Gold Brick token into your EX area. [act] [engage], discard a Granblue card: Select an enemy follower on the field and deal it 2 damage."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-041EN.png"
   },
@@ -812,7 +812,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[fanfare] Draw a card. If there are at least 7 followers in your cemetery with Quick-Activate, recover 3 play points. Quick-[act] [cost01], discard this: Look at the top 3 cards of your deck. You may reveal a follower with Quick-[act] from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      "effect": "[fanfare] Draw a card. If there are at least 7 followers with [q][act] abilities in your cemetery, recover 3 play points. [q][act] [cost01], discard this: Look at the top 3 cards of your deck. You may reveal a follower with a [q][act] ability from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-043EN.png"
   },
@@ -888,7 +888,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "5",
-      "effect": "[fanfare] If there are at least 7 followers in your cemetery with Quick-Activate, summon a Bai Ze token. Quick-[act] [cost00]: The next Quick-[act] ability you play this turn costs 1 less. Activate only once per turn."
+      "effect": "[fanfare] If there are at least 7 followers with [q][act] abilities in your cemetery, summon a Bai Ze token. [q][act] [cost00]: The next [q][act] ability you play this turn costs 1 less. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-047EN.png"
   },
@@ -907,7 +907,7 @@
       "cost": "2",
       "attack": "-",
       "defense": "-",
-      "effect": "When this is revealed from your hand, put a Fire Quartz token into your EX area. Select an enemy follower on the field. Deal it 4 damage and put a Fire Quartz token into your EX area."
+      "effect": "Whenever this is revealed from your hand, put a Fire Quartz token into your EX area. ---------- Select an enemy follower on the field. Deal it 4 damage and put a Fire Quartz token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-048EN.png"
   },
@@ -945,7 +945,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Select another Granblue follower on your field. Search your deck for a card of the same name, summon it, give it \"At the start of your end phase, banish this.\", then shuffle. When this becomes uncapped, select a Granblue follower in your cemetery and add it to your hand."
+      "effect": "On Evolve - Select another Granblue follower on your field. Search your deck for a card with the same name as it, summon it, give it \"At the start of your end phase, banish this.\", then shuffle. When this becomes uncapped, select a Granblue follower in your cemetery and add it to your hand."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-050EN.png"
   },
@@ -983,7 +983,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "[fanfare] Put a Water Quartz token into your EX area. Quick-[act] [engage]: Look at the top card of your deck. You may bury it."
+      "effect": "[fanfare] Put a Water Quartz token into your EX area. [q][act] [engage]: Look at the top card of your deck. You may bury it."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-052EN.png"
   },
@@ -1154,7 +1154,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[fanfare] Put 2 Wind Quartz tokens into your EX area. [act] [engage], bury this: Look at the top card of your deck. If it's a Wind card, you may reveal it and add it to your hand. [act] this only if followers you control have become uncapped and/or fully uncapped at least 3 times this turn."
+      "effect": "[fanfare] Put 2 Wind Quartz tokens into your EX area. [act] [engage], bury this: Look at the top card of your deck. If it's a Wind card, you may reveal it and add it to your hand. Activate only if followers you control have become uncapped and/or fully uncapped at least 3 times this turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-061EN.png"
   },
@@ -1363,7 +1363,7 @@
       "cost": "6",
       "attack": "3",
       "defense": "2",
-      "effect": "During your turn, when this is discarded by the ability of a Dark card you control, [cost03]: Summon this. --------- Full Uncap Unlocked. When this becomes uncapped, give this Storm. When this becomes fully uncapped, [cost02]: Search your deck for a Seox, Heavenly Howl, summon it, then shuffle."
+      "effect": "During your turn, when this is discarded by the ability of a Dark card you control, [cost03]: Summon this. ---------- Full Uncap Unlocked. When this becomes uncapped, give this Storm. When this becomes fully uncapped, [cost02]: Search your deck for a Seox, Heavenly Howl, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-072EN.png"
   },
@@ -1382,7 +1382,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "Full Uncap Unlocked. When this becomes uncapped, select an enemy follower on the field and give it 🗡️-1/🛡️-1. When this becomes fully uncapped, select an enemy follower on the field and give it 🗡️-2/🛡️-2."
+      "effect": "Full Uncap Unlocked. When this becomes uncapped, select an enemy follower on the field and give it [attack]-1/[defense]-1. When this becomes fully uncapped, select an enemy follower on the field and give it [attack]-2/[defense]-2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-073EN.png"
   },
@@ -1572,7 +1572,7 @@
       "cost": "5",
       "attack": "-",
       "defense": "-",
-      "effect": "As an additional cost to play this, discard a Dark card. ---------- Deal 5 damage to each enemy follower on the field and 2 damage to each enemy leader."
+      "effect": "As an additional cost to play this, discard a Dark card. ---------- Deal 5 damage to each follower on the field and 2 damage to each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-083EN.png"
   },
@@ -1648,7 +1648,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[quick]. Discard a Dark card: Put 2 Dark Quartz tokens into your EX area. Draw a card."
+      "effect": "[quick] Discard a Dark card: Put 2 Dark Quartz tokens into your EX area. Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-087EN.png"
   },
@@ -1667,7 +1667,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[quick]. Choose 1. (1) Select an enemy follower on the field and deal it 2 damage. (2) Discard a Dark card: Select an enemy follower on the field. Deal 3 damage to it and 1 damage to its leader."
+      "effect": "[quick] Choose 1. (1) Select an enemy follower on the field and deal it 2 damage. (2) Discard a Dark card: Select an enemy follower on the field. Deal 3 damage to it and 1 damage to its leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-088EN.png"
   },
@@ -1686,7 +1686,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "1",
-      "effect": "Ward. Full Uncap Unlocked. When this becomes uncapped, draw a card, then discard a card. When this becomes fully uncapped, select an enemy follower on the field and deal it 4 damage. Quick-[act] [cost01], [engage]: Give your leader [defense]+1."
+      "effect": "Ward. Full Uncap Unlocked. When this becomes uncapped, draw a card, then discard a card. When this becomes fully uncapped, select an enemy follower on the field and deal it 4 damage. [q][act] [cost01], [engage]: Give your leader [defense]+1."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-089EN.png"
   },
@@ -1743,7 +1743,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal a Granblue card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. On Super-Evolve - Put X Earth Quartz tokens into your EX area. Give your leader 🛡️+X. X equals half the number of faceup evolved Earth followers in your evolve deck (rounded up)."
+      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal a Granblue card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. On Super-Evolve - Put X Earth Quartz tokens into your EX area. Give your leader [defense]+X. X equals half the number of faceup evolved Earth followers in your evolve deck (rounded up)."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-092EN.png"
   },
@@ -1781,7 +1781,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and, put the rest on the bottom of your deck in any order."
+      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-094EN.png"
   },
@@ -1876,7 +1876,7 @@
       "cost": "5",
       "attack": "1",
       "defense": "1",
-      "effect": "Ward. [fanfare] Give this 🗡️+X/🛡️+X. X equals your max play points."
+      "effect": "Ward. [fanfare] Give this [attack]+X/[defense]+X. X equals your max play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-099EN.png"
   },
@@ -1895,7 +1895,7 @@
       "cost": "1",
       "attack": "1",
       "defense": "2",
-      "effect": "[fanfare] Select an enemy follower on the field. It doesn't refresh during its controller's next start phase and put a Wind Quartz token into your EX area."
+      "effect": "[fanfare] Select an enemy follower on the field. It doesn't refresh during its controller's next start phase. Put a Wind Quartz token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-100EN.png"
   },
@@ -1914,7 +1914,7 @@
       "cost": "4",
       "attack": "3",
       "defense": "3",
-      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Put a Water Quartz token into your EX area. Quick-[act] [cost03], discard this: Draw 2 cards."
+      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Put a Water Quartz token into your EX area. [q][act] [cost03], discard this: Draw 2 cards."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-101EN.png"
   },
@@ -1933,7 +1933,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. On Evolve - Search your deck for a follower with Quick-[act] that costs 3 or less, summon it, then shuffle."
+      "effect": "Ward. On Evolve - Search your deck for a follower with a [q][act] ability that costs 3 or less, summon it, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-102EN.png"
   },
@@ -1952,7 +1952,7 @@
       "cost": "2",
       "attack": "1",
       "defense": "3",
-      "effect": "Ward. [fanfare] Put a Water Quartz token into your EX area. Draw a card. Quick-[act] [engage]: Put a Water Quartz token into your EX area."
+      "effect": "Ward. [fanfare] Put a Water Quartz token into your EX area. Draw a card. [q][act] [engage]: Put a Water Quartz token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-103EN.png"
   },
@@ -1971,7 +1971,7 @@
       "cost": "1",
       "attack": "-",
       "defense": "-",
-      "effect": "[quick]. Select an enemy follower on the field. Deal it 2 damage, put a Light Quartz token into your EX area, and, you may discard a 5-cost Granblue follower. If you do, search your deck for a Vira, Knight Fanatic, reveal it, add it to your hand, then shuffle."
+      "effect": "[quick] Select an enemy follower on the field. Deal it 2 damage, put a Light Quartz token into your EX area, and you may discard a 5-cost Granblue follower. If you do, search your deck for a Vira, Knight Fanatic, reveal it, add it to your hand, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-104EN.png"
   },
@@ -1990,7 +1990,7 @@
       "cost": "5",
       "attack": "4",
       "defense": "4",
-      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Select up to 2 enemy followers on the field. Deal 2 damage to them and each enemy leader, and, if you have 0 Super Evolution Point, evolve this and give your leader [defense]+2."
+      "effect": "[evolve] [cost01]: Evolve this. Ward. [fanfare] Select up to 2 enemy followers on the field and deal them 2 damage. Deal 2 damage to each enemy leader. If you don't have a Super Evolution Point, evolve this and give your leader [defense]+2."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-105EN.png"
   },
@@ -2009,7 +2009,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field. Deal 2 damage to them and each enemy leader, and, if there are at least three 5-cost Granblue followers on your field, deal 2 more damage to the selected followers and each enemy leader."
+      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field and deal them 2 damage. Deal 2 damage to each enemy leader. If there are at least three 5-cost Granblue followers on your field, deal 2 damage to the selected followers and each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-106EN.png"
   },
@@ -2028,7 +2028,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a Granblue card: Draw 2 cards. When this becomes uncapped, [cost03]: Select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader, and, put a Gold Brick token into your EX area."
+      "effect": "[fanfare] Discard a Granblue card: Draw 2 cards. When this becomes uncapped, [cost03]: Select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader. Put a Gold Brick token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-107EN.png"
   },
@@ -2104,7 +2104,7 @@
       "cost": "3",
       "attack": "2",
       "defense": "1",
-      "effect": "Ward. [fanfare] Search your deck for a 1-cost follower with Quick-Activate, summon it, then shuffle. Put a Water Quartz token into your EX area. Quick-[act] [cost01], discard this: Put a Water Quartz token into your EX area. Draw a card."
+      "effect": "Ward. [fanfare] Search your deck for a 1-cost follower with a [q][act] ability, summon it, then shuffle. Put a Water Quartz token into your EX area. [q][act] [cost01], discard this: Put a Water Quartz token into your EX area. Draw a card."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-111EN.png"
   },
@@ -2237,7 +2237,7 @@
       "cost": "4",
       "attack": "4",
       "defense": "6",
-      "effect": "Rush. Assail. Ward. Quick-[act] [cost01]: Give your leader [defense]+2. Activate only once per turn."
+      "effect": "Rush. Assail. Ward. [q][act] [cost01]: Give your leader [defense]+2. Activate only once per turn."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T07EN.png"
   },
@@ -2275,7 +2275,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a Fire follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1)"
+      "effect": "[act] [cost00]: Select a Fire follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T09EN.png"
   },
@@ -2294,7 +2294,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a Water follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1)"
+      "effect": "[act] [cost00]: Select a Water follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T10EN.png"
   },
@@ -2313,7 +2313,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a Earth follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1)"
+      "effect": "[act] [cost00]: Select an Earth follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T11EN.png"
   },
@@ -2332,7 +2332,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a Wind follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1)"
+      "effect": "[act] [cost00]: Select a Wind follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T12EN.png"
   },
@@ -2351,7 +2351,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a Light follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1)"
+      "effect": "[act] [cost00]: Select a Light follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T13EN.png"
   },
@@ -2370,7 +2370,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a Dark follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1)"
+      "effect": "[act] [cost00]: Select a Dark follower on your field and uncap it. If it has Full Uncap Unlocked and is uncapped, fully uncap it instead. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T14EN.png"
   },
@@ -2389,7 +2389,7 @@
       "cost": "-",
       "attack": "-",
       "defense": "-",
-      "effect": "[act] [cost00]: Select a Granblue follower on your field and uncap it. If it has Full Uncap Unlocked, fully uncap it as well. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1)"
+      "effect": "[act] [cost00]: Select a Granblue follower on your field and uncap it. If it has Full Uncap Unlocked, fully uncap it as well. (Put this from your EX area underneath the selected follower. Uncapped followers get [attack]+1. Fully uncapped followers get [attack]+1/[defense]+1.)"
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-T15EN.png"
   },
@@ -2408,7 +2408,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and, put the rest on the bottom of your deck in any order."
+      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-SP01EN.png"
   },
@@ -2427,7 +2427,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and, put the rest on the bottom of your deck in any order."
+      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-SSP01aEN.png"
   },
@@ -2446,7 +2446,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and, put the rest on the bottom of your deck in any order."
+      "effect": "Ward. While you have at least 7 max play points, if this would take damage, it takes that much -1 instead. On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and put the rest on the bottom of your deck in any order."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-SSP01bEN.png"
   },
@@ -2465,7 +2465,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field. Deal 2 damage to them and each enemy leader, and, if there are at least three 5-cost Granblue followers on your field, deal 2 more damage to the selected followers and each enemy leader."
+      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field and deal them 2 damage. Deal 2 damage to each enemy leader. If there are at least three 5-cost Granblue followers on your field, deal 2 damage to the selected followers and each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-SP02EN.png"
   },
@@ -2484,7 +2484,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field. Deal 2 damage to them and each enemy leader, and, if there are at least three 5-cost Granblue followers on your field, deal 2 more damage to the selected followers and each enemy leader."
+      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field and deal them 2 damage. Deal 2 damage to each enemy leader. If there are at least three 5-cost Granblue followers on your field, deal 2 damage to the selected followers and each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-SSP02aEN.png"
   },
@@ -2503,7 +2503,7 @@
       "cost": "-",
       "attack": "5",
       "defense": "5",
-      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field. Deal 2 damage to them and each enemy leader, and, if there are at least three 5-cost Granblue followers on your field, deal 2 more damage to the selected followers and each enemy leader."
+      "effect": "Ward. On Evolve - Select up to 2 enemy followers on the field and deal them 2 damage. Deal 2 damage to each enemy leader. If there are at least three 5-cost Granblue followers on your field, deal 2 damage to the selected followers and each enemy leader."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-SSP02bEN.png"
   },
@@ -2522,7 +2522,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "3",
-      "effect": "When playing this, engage two 5-cost Granblue followers on your field: This costs 5 less. ---------- Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then discard a card. When this becomes fully uncapped, give this Storm."
+      "effect": "When playing this, [engage] 2 5-cost Granblue followers on your field: This costs 5 less to play. ---------- Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then discard a card. When this becomes fully uncapped, give this Storm."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-U01EN.png"
   },
@@ -2560,7 +2560,7 @@
       "cost": "5",
       "attack": "3",
       "defense": "3",
-      "effect": "Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then put a card from your hand on the bottom of your deck. When this becomes fully uncapped, search your deck for up to 2 differently named followers that costs 2 or less, summon them, then shuffle."
+      "effect": "Full Uncap Unlocked. When this becomes uncapped, draw 2 cards, then put a card from your hand on the bottom of your deck. When this becomes fully uncapped, search your deck for up to 2 differently named followers that cost 2 or less, summon them, then shuffle."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-U03EN.png"
   },
@@ -2579,7 +2579,7 @@
       "cost": "-",
       "attack": "4",
       "defense": "4",
-      "effect": "On Evolve - Select a 5-cost Granblue follower in your cemetery and summon it. On Super-Evolve - Give this Aura and \"Whenever an enemy follower on the field with Storm attacks, give it 🗡️-5.\""
+      "effect": "On Evolve - Select a 5-cost Granblue follower in your cemetery and summon it. On Super-Evolve - Give this Aura and \"Whenever an enemy follower on the field with Storm attacks, give it [attack]-5.\""
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-U04EN.png"
   },
@@ -2617,7 +2617,7 @@
       "cost": "-",
       "attack": "2",
       "defense": "4",
-      "effect": "On Super-Evolve - Give this \"Any spell with Quick, follower with Quick-Activate, or Quick-[act] ability you play costs 1 less.\" At the start of your end phase, recover 3 play points."
+      "effect": "On Super-Evolve - Give this \"While this is on your field, when you play a spell with [quick], a follower with [q][act] abilities, or a [q][act] ability, it costs 1 less.\" At the start of your end phase, recover 3 play points."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-U06EN.png"
   },
@@ -2693,7 +2693,7 @@
       "cost": "-",
       "attack": "3",
       "defense": "3",
-      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal a Granblue card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. On Super-Evolve - Put X Earth Quartz tokens into your EX area. Give your leader 🛡️+X. X equals half the number of faceup evolved Earth followers in your evolve deck (rounded up)."
+      "effect": "On Evolve - Look at the top 4 cards of your deck. You may reveal a Granblue card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. On Super-Evolve - Put X Earth Quartz tokens into your EX area. Give your leader [defense]+X. X equals half the number of faceup evolved Earth followers in your evolve deck (rounded up)."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-U10EN.png"
   },
@@ -2712,7 +2712,7 @@
       "cost": "2",
       "attack": "2",
       "defense": "3",
-      "effect": "[fanfare] Discard a Granblue card: Draw 2 cards. When this becomes uncapped, [cost03]: Select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader, and, put a Gold Brick token into your EX area."
+      "effect": "[fanfare] Discard a Granblue card: Draw 2 cards. When this becomes uncapped, [cost03]: Select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader. Put a Gold Brick token into your EX area."
     },
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-U11EN.png"
   }

@@ -45,6 +45,9 @@ const CARD_PAGE_SIZE = 60;
 // in the deck-builder pool (game-mechanic markers).
 const HIDDEN_NAMES = new Set(["Evolution Point", "Super-Evolution Point"]);
 
+// Sets that exist in the card data but should not appear in the deck builder.
+const HIDDEN_SETS = new Set(["BSF2024", "BSF2025"]);
+
 // Evolve-deck cards exempt from the normal 3-copy cap: their own text lets you
 // run up to a full evolve deck of them (e.g. Carrot: "You can put up to 10 of
 // this card into your evolve deck."). Only the 10-card evolve deck size limits
@@ -412,6 +415,7 @@ export default function CreateDeck() {
   const printingsByName = useMemo(() => {
     const m = new Map();
     for (const p of cardPrintings) {
+      if (HIDDEN_SETS.has(p.set)) continue;
       if (!m.has(p.name)) m.set(p.name, []);
       m.get(p.name).push(p);
     }

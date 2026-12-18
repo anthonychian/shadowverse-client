@@ -3076,6 +3076,37 @@ export const CardSlice = createSlice({
         state.deck = state.deck.filter((_, i) => i !== index);
       }
 
+      // Spells resolve immediately to the cemetery (tokens cease to exist)
+      // instead of occupying the shared played zone.
+      if (typeof card === "string" && primaryType(card) === "Spell") {
+        const isToken = card.slice(-5) === "TOKEN";
+        if (!isToken) state.cemetery = [card, ...state.cemetery];
+        state.gameLog = [
+          ...state.gameLog,
+          { text: `[${date}] (Me): Played ${card}`, card },
+        ];
+        const updates = [
+          { type: "log", data: { text: `Played ${card}`, card } },
+        ];
+        if (!isToken) updates.push({ type: "cemetery", data: state.cemetery });
+        if (from === "hand") updates.push({ type: "hand", data: state.hand });
+        else if (from === "field")
+          updates.push({ type: "field", data: state.field });
+        else if (from === "cemetery")
+          updates.push({ type: "cemetery", data: state.cemetery });
+        else if (from === "banish")
+          updates.push({ type: "banish", data: state.banish });
+        else if (from === "deck")
+          updates.push({ type: "deckSize", data: state.deck.length });
+
+        socket.emit("send msg", {
+          type: "playCardToSharedZone",
+          updates,
+          room: state.room,
+        });
+        return;
+      }
+
       // Single-slot zone: if a card is already there, it goes to its OWNER's
       // cemetery so the new card can take its place. Tokens cease to exist.
       const previous = state.played[0];
