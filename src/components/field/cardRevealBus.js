@@ -123,10 +123,20 @@ export const triggerHandReveal = (name, room) => {
 // side targets its own played-zone element; only the card name travels.
 export const triggerPlayedZoneReveal = (name, room) => {
   if (!name || name === 0) return;
-  // Spells go straight to the cemetery, so aim their reveal there instead of
-  // at the shared played pile.
+  // Spells use the reveal animation (like revealing a card in the reveal zone)
   if (typeof name === "string" && primaryType(name) === "Spell") {
-    triggerMillReveal(name, room);
+    playCardReveal({
+      name,
+      side: "player",
+      kind: "reveal",
+      target: revealZoneCenter(),
+    });
+    if (room)
+      socket.emit("send msg", {
+        type: "cardToPlayedZone",
+        data: { name },
+        room,
+      });
     return;
   }
   playCardReveal({
