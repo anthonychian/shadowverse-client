@@ -147,6 +147,9 @@ export const CardSlice = createSlice({
     openingHandDealt: false,
     mulliganDone: false,
     enemyMulliganDone: false,
+    enemyMulliganKept: null,
+    enemySurrendered: false,
+    gameEndedBySurrender: false,
     mulliganAck: false,
     playPoints: { available: 0, max: 0 },
     enemyPlayPoints: { available: 0, max: 0 },
@@ -471,7 +474,11 @@ export const CardSlice = createSlice({
       const { round, value } = action.payload || {};
       if (typeof round !== "number" || typeof value !== "number") return;
       // Idempotent per round (guards StrictMode double-invocation).
-      if (state.pregameMyRoll && state.pregameMyRoll.round === round) return;
+      if (state.pregameMyRoll && state.pregameMyRoll.round === round) {
+        console.log("[CardSlice] rollPregameDice: SKIPPED (already rolled round", round, ")");
+        return;
+      }
+      console.log("[CardSlice] rollPregameDice: setting myRoll={round:", round, ", value:", value, "}");
       state.pregameMyRoll = { round, value, owner: playerId };
       socket.emit("send msg", {
         type: "pregameDice",
@@ -490,6 +497,7 @@ export const CardSlice = createSlice({
         return;
       }
       if (my.value !== enemy.value) return;
+      console.log("[CardSlice] advancePregameRound: TIE at round", state.pregameRound, "-> advancing");
       state.pregameRound += 1;
       state.pregameMyRoll = null;
       state.pregameEnemyRoll = null;
@@ -499,10 +507,15 @@ export const CardSlice = createSlice({
       if (typeof round !== "number" || typeof value !== "number") return;
       // Roll records are tagged with their roller; never adopt our own roll
       // (or a mis-attributed copy) as the opponent's.
-      if (owner && owner === playerId) return;
+      if (owner && owner === playerId) {
+        console.log("[CardSlice] receivePregameDice: IGNORE - own roll echoed back:", {round, value, owner});
+        return;
+      }
       const incoming = owner ? { round, value, owner } : { round, value };
+      console.log("[CardSlice] receivePregameDice: received from enemy:", {round, value, owner, "pregameRound": state.pregameRound, "pregameMyRoll": state.pregameMyRoll, "pregameEnemyRoll": state.pregameEnemyRoll});
       // Once the first player is decided, just help the peer catch up.
       if (state.firstPlayer) {
+        console.log("[CardSlice] receivePregameDice: firstPlayer already decided:", state.firstPlayer, "- sending ACK");
         socket.emit("send msg", {
           type: "firstPlayer",
           data: state.firstPlayer,
@@ -522,11 +535,22 @@ export const CardSlice = createSlice({
             room: state.room,
           });
         }
+        console.log("[CardSlice] receivePregameDice: SKIP round", round, "< current", state.pregameRound, " (stale)");
         return;
       }
       if (round > state.pregameRound) {
         // The opponent already resolved one or more ties and rolled the next
         // round; catch up to their round and roll ours for it.
+        // Only advance if we have already rolled for the current round.
+        // Otherwise this is a stale message from a previous game after a
+        // rematch — ignore it so we roll fresh for the new game.
+        if (
+          !state.pregameMyRoll ||
+          state.pregameMyRoll.round !== state.pregameRound
+        ) {
+          console.log("[CardSlice] receivePregameDice: SKIP round", round, "> current", state.pregameRound, " (no current roll)");
+          return;
+        }
         state.pregameRound = round;
         state.pregameMyRoll = null;
         state.pregameEnemyRoll = incoming;
@@ -534,7 +558,15 @@ export const CardSlice = createSlice({
       }
       const hadEnemyRollForRound =
         state.pregameEnemyRoll && state.pregameEnemyRoll.round === round;
+      // Only set the enemy roll if we have already rolled for this round.
+      // Otherwise this is a stale message from a previous game after a
+      // rematch — ignore it so we roll fresh for the new game.
+      if (!state.pregameMyRoll || state.pregameMyRoll.round !== state.pregameRound) {
+        console.log("[CardSlice] receivePregameDice: SKIP enemy roll (no current myRoll)");
+        return;
+      }
       state.pregameEnemyRoll = incoming;
+      console.log("[CardSlice] receivePregameDice: set enemyRoll:", incoming, " bothRolled now:", !!(state.pregameMyRoll && state.pregameEnemyRoll));
       if (
         !hadEnemyRollForRound &&
         state.pregameMyRoll &&
@@ -550,9 +582,19 @@ export const CardSlice = createSlice({
     chooseFirstPlayer: (state, action) => {
       const choice = action.payload;
       if (choice !== "self" && choice !== "enemy") return;
-      if (state.firstPlayer) return;
+      if (state.firstPlayer) {
+        console.log("[CardSlice] chooseFirstPlayer: SKIP (already decided):", state.firstPlayer);
+        return;
+      }
+      console.log("[CardSlice] chooseFirstPlayer: setting firstPlayer=", choice);
       state.firstPlayer = choice;
       state.firstPlayerAck = false;
+      // Reset mulligan state for the new game so the second player cannot
+      // mulligan before the first player has finished.
+      state.enemyMulliganDone = false;
+      state.enemyMulliganKept = null;
+      state.mulliganDone = false;
+      state.openingHandDealt = false;
       socket.emit("send msg", {
         type: "firstPlayer",
         data: choice,
@@ -562,7 +604,31 @@ export const CardSlice = createSlice({
     receiveFirstPlayer: (state, action) => {
       const choice = action.payload;
       if (choice !== "self" && choice !== "enemy") return;
-      state.firstPlayer = choice === "self" ? "enemy" : "self";
+      // Ignore our own echoed firstPlayer choice (the sender's "self" is
+      // inverted to our "enemy" on receipt). If the raw payload matches our
+      // already-set choice, this is our own echo — skip it to avoid overriding
+      // our choice with the inverted value.
+      if (state.firstPlayer === choice) {
+        console.log("[CardSlice] receiveFirstPlayer: IGNORE - own echo:", choice);
+        return;
+      }
+      const newFirstPlayer = choice === "self" ? "enemy" : "self";
+      // Ignore duplicates if firstPlayer is already set to this value.
+      if (state.firstPlayer === newFirstPlayer) {
+        console.log("[CardSlice] receiveFirstPlayer: DUPLICATE:", newFirstPlayer);
+        return;
+      }
+      console.log("[CardSlice] receiveFirstPlayer: setting firstPlayer=", newFirstPlayer, "(from enemy choice:", choice, ")");
+      state.firstPlayer = newFirstPlayer;
+      // Only reset mulligan state if mulligan hasn't been completed yet.
+      // Prevents a late/duplicate firstPlayer message from re-enabling
+      // mulligan after it was already finished.
+      if (!state.mulliganDone) {
+        state.enemyMulliganDone = false;
+        state.enemyMulliganKept = null;
+        state.mulliganDone = false;
+        state.openingHandDealt = false;
+      }
       socket.emit("send msg", {
         type: "firstPlayerAck",
         data: true,
@@ -586,9 +652,14 @@ export const CardSlice = createSlice({
       // Roll records carry their roller's id. A record owned by us belongs in
       // our own slot even if it arrived through a mirrored/full-state payload;
       // this keeps "You" and "Opponent" from ever swapping.
+      // Only correct our own roll slot if we already rolled in this game.
+      // Otherwise this is stale data from a previous game — leave it null so
+      // we can roll fresh.
       if (next.owner === playerId) {
-        if (!state.pregameMyRoll || state.pregameMyRoll.round !== next.round) {
-          state.pregameMyRoll = next;
+        if (state.pregameMyRoll) {
+          if (state.pregameMyRoll.round !== next.round) {
+            state.pregameMyRoll = next;
+          }
         }
         return;
       }
@@ -598,6 +669,10 @@ export const CardSlice = createSlice({
       state.pregameEnemyRoll = next;
     },
     syncFirstPlayerFromEnemy: (state, action) => {
+      // Don't sync firstPlayer from enemy during pregame (firstPlayer not yet chosen).
+      // Prevents old firstPlayer from overriding reset state and killing pregame
+      // before dice roll, including after tie advancement.
+      if (state.firstPlayer !== null) return;
       const choice = action.payload;
       if (choice === "self") state.firstPlayer = "enemy";
       else if (choice === "enemy") state.firstPlayer = "self";
@@ -652,6 +727,9 @@ export const CardSlice = createSlice({
     },
     confirmMulligan: (state, action) => {
       if (state.mulliganDone) return;
+      // Only the first player may mulligan first; the second player must wait
+      // until the first player has finished their mulligan.
+      if (state.firstPlayer === "enemy" && !state.enemyMulliganDone) return;
       const redraw = !!action.payload;
       const date = new Date().toLocaleTimeString("it-IT", {
         hour: "2-digit",
@@ -706,9 +784,18 @@ export const CardSlice = createSlice({
         updates,
         room: state.room,
       });
+      socket.emit("send msg", {
+        type: "mulliganAction",
+        data: { kept: !redraw },
+        room: state.room,
+      });
     },
     receiveMulliganDone: (state, action) => {
       if (!action.payload) return;
+      // Ignore mulliganDone from a previous game until the opening hand has
+      // been dealt in the current game. Prevents stale messages arriving after
+      // a rematch reset from prematurely triggering mulligan state.
+      if (!state.openingHandDealt) return;
       state.enemyMulliganDone = true;
       socket.emit("send msg", {
         type: "mulliganAck",
@@ -718,6 +805,15 @@ export const CardSlice = createSlice({
     },
     receiveMulliganAck: (state) => {
       state.mulliganAck = true;
+    },
+    setEnemyMulliganKept: (state, action) => {
+      state.enemyMulliganKept = action.payload;
+    },
+    setEnemySurrendered: (state, action) => {
+      state.enemySurrendered = action.payload;
+    },
+    setGameEndedBySurrender: (state, action) => {
+      state.gameEndedBySurrender = action.payload;
     },
     setCardSelectedInHand: (state, action) => {
       state.cardSelectedInHand = action.payload;
@@ -4023,6 +4119,10 @@ export const CardSlice = createSlice({
     restoreOwnState: (state, action) => {
       const s = action.payload;
       if (!s) return;
+      // Don't restore any pregame state if we just reset (rematch/new game).
+      // This prevents stale firstPlayer/pregameRound from killing the new game's
+      // pregame animation and dice roll.
+      const wasJustReset = state.pregameRound === 0 && state.firstPlayer === null;
       if (
         s.matchStartEpoch !== undefined &&
         state.matchStartEpoch &&
@@ -4051,9 +4151,13 @@ export const CardSlice = createSlice({
       if (s.enemyEndTurnTaken !== undefined) {
         state.enemyEndTurnTaken = s.enemyEndTurnTaken;
       }
-      if (s.pregameRound !== undefined) state.pregameRound = s.pregameRound;
+      if (!wasJustReset && s.pregameRound !== undefined) {
+        state.pregameRound = s.pregameRound;
+      }
       if (
+        !wasJustReset &&
         s.pregameMyRoll !== undefined ||
+        !wasJustReset &&
         s.pregameEnemyRoll !== undefined
       ) {
         const rolls = [s.pregameMyRoll, s.pregameEnemyRoll].filter(Boolean);
@@ -4065,13 +4169,16 @@ export const CardSlice = createSlice({
           state.pregameEnemyRoll =
             tagged.find((r) => r.owner !== playerId) || null;
         } else {
-          if (s.pregameMyRoll !== undefined) state.pregameMyRoll = s.pregameMyRoll;
-          if (s.pregameEnemyRoll !== undefined) {
+          if (!wasJustReset && s.pregameMyRoll !== undefined)
+            state.pregameMyRoll = s.pregameMyRoll;
+          if (!wasJustReset && s.pregameEnemyRoll !== undefined) {
             state.pregameEnemyRoll = s.pregameEnemyRoll;
           }
         }
       }
-      if (s.firstPlayer !== undefined) state.firstPlayer = s.firstPlayer;
+      if (!wasJustReset && s.firstPlayer !== undefined && state.firstPlayer === null) {
+        state.firstPlayer = s.firstPlayer;
+      }
       if (s.firstPlayerAck !== undefined) {
         state.firstPlayerAck = s.firstPlayerAck;
       }
@@ -4239,6 +4346,9 @@ export const CardSlice = createSlice({
       state.openingHandDealt = false;
       state.mulliganDone = false;
       state.enemyMulliganDone = false;
+      state.enemyMulliganKept = null;
+      state.enemySurrendered = false;
+      state.gameEndedBySurrender = false;
       state.mulliganAck = false;
       state.playPoints = { available: 0, max: 0 };
       state.enemyPlayPoints = { available: 0, max: 0 };
@@ -4352,6 +4462,11 @@ export const CardSlice = createSlice({
       state.cardSelectedOnField = -1;
       state.enemyCardSelectedOnField = -1;
       state.enemyDeckSize = 0;
+      state.enemyLeader = "";
+      state.enemyDeckClass = "";
+      state.enemyName = "";
+      state.enemyAvatar = "";
+      state.enemyIdentityReceived = false;
       state.leaderActive = false;
       state.enemyLeaderActive = false;
       state.superEvoActive = true;
@@ -4370,6 +4485,9 @@ export const CardSlice = createSlice({
       state.openingHandDealt = false;
       state.mulliganDone = false;
       state.enemyMulliganDone = false;
+      state.enemyMulliganKept = null;
+      state.enemySurrendered = false;
+      state.gameEndedBySurrender = false;
       state.mulliganAck = false;
       state.playPoints = { available: 0, max: 0 };
       state.enemyPlayPoints = { available: 0, max: 0 };
@@ -4751,6 +4869,9 @@ export const {
   confirmMulligan,
   receiveMulliganDone,
   receiveMulliganAck,
+  setEnemyMulliganKept,
+  setEnemySurrendered,
+  setGameEndedBySurrender,
   refreshField,
   logHealthDiff,
   setPlayPoints,

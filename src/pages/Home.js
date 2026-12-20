@@ -11,6 +11,19 @@ import korwa from "../../src/assets/wallpapers/Korwa.png";
 import tsubaki from "../../src/assets/wallpapers/Tsubaki.png";
 import grimnir from "../../src/assets/wallpapers/Grimnir.png";
 
+// Class icons for deck selection modal
+import forest from "../../src/assets/logo/forest.png";
+import sword from "../../src/assets/logo/sword.png";
+import rune from "../../src/assets/logo/rune.png";
+import dragon from "../../src/assets/logo/dragon.png";
+import abyss from "../../src/assets/logo/abyss.png";
+import haven from "../../src/assets/logo/haven.png";
+import idolmaster from "../../src/assets/logo/idolmaster.png";
+import umamusume from "../../src/assets/logo/umamusume.png";
+import vanguard from "../../src/assets/logo/vanguard.png";
+import priconne from "../../src/assets/logo/priconne.webp";
+import grandblue from "../../src/assets/logo/grandblue.png";
+
 import cardback from "../assets/cardbacks/default.png";
 import discord from "../assets/buttons/discord.png";
 import { useNavigate } from "react-router-dom";
@@ -29,15 +42,16 @@ import { useAuth, discordName } from "../auth/AuthProvider";
 import AccountBadge from "../components/AccountBadge";
 import { cardImage, artImage, artThumb, deckCoverName } from "../decks/getCards";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { computeDeckClass } from "../decks/cardDetails";
+import { computeDeckClass, validateRankedDeck } from "../decks/cardDetails";
 import {
   socket,
   saveRoom,
   getSavedRoom,
   clearSavedRoom,
   clearSavedState,
+  playerId,
 } from "../sockets";
-import { setGameMode } from "../redux/GameStateSlice";
+import { setGameMode, setMatchMode } from "../redux/GameStateSlice";
 import { persistor } from "../redux/store";
 import { shuffle } from "../lib/shuffle";
 import ActiveGamesBoard from "../components/ui/ActiveGamesBoard";
@@ -56,6 +70,9 @@ import {
   DialogContentText,
   DialogActions,
   Chip,
+  Modal,
+  Box,
+  ButtonBase,
 } from "@mui/material";
 
 import "../css/Home.css";
@@ -81,6 +98,24 @@ const LEADER_NAMES = {
   6: "Grimnir",
   7: "Piercye",
 };
+
+const CLASS_ICONS = {
+  forest,
+  sword,
+  rune,
+  dragon,
+  abyss,
+  haven,
+  idolmaster,
+  umamusume,
+  vanguard,
+  priconne,
+  grandblue,
+};
+
+function classIcon(deckClass) {
+  return CLASS_ICONS[(deckClass || "").toLowerCase()] || null;
+}
 
 
 // One slot in the mobile deck carousel. A fixed-width centering slot so each
@@ -114,6 +149,15 @@ export default function Home() {
   // Join Room modal (desktop): opened by the JOIN ROOM button, holds the
   // room-code input.
   const [joinOpen, setJoinOpen] = useState(false);
+  // Match mode selection dialog (Ranked/Unranked) - opened by PLAY button
+  const [matchModeOpen, setMatchModeOpen] = useState(false);
+  const [selectedMatchMode, setSelectedMatchMode] = useState("unranked");
+  // Deck selection modal (opened after selecting match mode or entering room code)
+  const [deckSelectOpen, setDeckSelectOpen] = useState(false);
+  // Pending room ID to join after deck selection (for JOIN ROOM flow)
+  const [pendingJoinRoomId, setPendingJoinRoomId] = useState(null);
+  // Pending match mode for the room being joined (for ranked validation)
+  const [pendingJoinMatchMode, setPendingJoinMatchMode] = useState("unranked");
   // Bottom-center hint snackbar (message string, or null when hidden). Shown
   // when PLAY / JOIN ROOM is pressed with no deck selected, or JOIN ROOM while
   // already hosting a room.
@@ -186,7 +230,10 @@ export default function Home() {
   useEffect(() => {
     dispatch(setGameMode("manual"));
 
-    const onStartGame = () => {
+    const onStartGame = (data) => {
+      if (data?.matchMode) {
+        dispatch(setMatchMode(data.matchMode));
+      }
       if (myRoomRef.current) alertOpponentJoined();
       handleNavigateToGame();
     };
@@ -208,7 +255,8 @@ export default function Home() {
   // registered). Leave the lobby channel on unmount (e.g. navigating to a game).
   useEffect(() => {
     socket.on("rooms_update", (data) => {
-      setRooms(Array.isArray(data) ? data : []);
+      const roomsList = Array.isArray(data) ? data : [];
+      setRooms(roomsList);
       // The lobby changed (someone created/joined/left/disconnected). Re-probe
       // our saved room so a stale Reconnect card clears the moment the last
       // player leaves it (room drops to 0 connected). Without this the probe
@@ -316,25 +364,48 @@ export default function Home() {
   };
 
   // A deck's class: its declared class (required in the builder) or, for legacy
-  // decks, computed from contents.
+  // decks, computed from contents (main + evolve deck).
   const deckClassOf = (d) =>
-    (d && (d.class || computeDeckClass(d.deck))) || "";
+    (d && (d.class || computeDeckClass([...(d.deck || []), ...(d.evoDeck || [])]))) || "";
 
-  // No deck picked yet: PLAY / JOIN ROOM render dimmed and clicking them shows
-  // the select-a-deck hint instead of acting.
-  const noDeck = Object.keys(selectedDeck).length === 0;
-
-  const joinRoomWithMode = (roomId) => {
+  const joinRoomWithMode = (roomId, deckToUse) => {
+    const deck = deckToUse || selectedDeck;
+    // Validate deck for ranked play when joining a ranked room
+    // Check both state and rooms list for robustness
+    const pendingRoom = pendingJoinRoomId ? rooms.find(r => r.roomId === pendingJoinRoomId) : null;
+    const pendingRoomIsRanked = pendingRoom?.matchMode === "ranked";
+    const isRankedJoin = pendingJoinMatchMode === "ranked" || pendingRoomIsRanked;
+    if (isRankedJoin) {
+      const allCards = [...(deck.deck || []), ...(deck.evoDeck || [])];
+      const validation = validateRankedDeck(allCards);
+      if (!validation.valid) {
+        setHintSnack(validation.reason);
+        return;
+      }
+    }
     dispatch(setRoom(roomId));
     saveRoom(roomId);
-    dispatch(setDeckClass(deckClassOf(selectedDeck)));
+    dispatch(setDeckClass(deckClassOf(deck)));
     dispatch(setGameMode("manual"));
-    socket.emit("join_room", roomId);
+    dispatch(setMatchMode(isRankedJoin ? "ranked" : "unranked"));
+    socket.emit("join_room", { room: roomId, deck, playerId });
+    navigate("/game", { state: { fresh: true } });
   };
 
-  const handleCreateRoom = () => {
-    if (Object.keys(selectedDeck).length !== 0) {
+  const handleCreateRoom = (deckToUse, matchMode) => {
+    const deck = deckToUse || selectedDeck;
+    const isRanked = matchMode === "ranked";
+    if (Object.keys(deck).length !== 0) {
       if (socket.id) {
+        // Validate deck for ranked play
+        if (isRanked) {
+          const allCards = [...(deck.deck || []), ...(deck.evoDeck || [])];
+          const validation = validateRankedDeck(allCards);
+          if (!validation.valid) {
+            setHintSnack(validation.reason);
+            return;
+          }
+        }
         primeJoinChime();
         const roomId = parseInt(Math.random() * 10000000).toString();
         // Hosting a fresh game abandons any game we could have reconnected to.
@@ -347,11 +418,12 @@ export default function Home() {
           hostName: displayName || "Challenger",
           // Prefer the deck's declared class (now required in the builder); fall
           // back to computing it from the card contents for legacy decks.
-          deckClass: deckClassOf(selectedDeck),
+          deckClass: deckClassOf(deck),
           isPrivate: false,
+          matchMode,
         };
         setMyRoom(room);
-        socket.emit("create_room", room);
+        socket.emit("create_room", { ...room, playerId, deck });
         // Host stays on Home and waits for an opponent: emitting join_room here
         // would trip the server's start_game (it starts the game as soon as anyone
         // joins a room with <2 players), yanking the host into an empty game the
@@ -359,8 +431,9 @@ export default function Home() {
         // for both.
         dispatch(setRoom(roomId));
         saveRoom(roomId);
-        dispatch(setDeckClass(deckClassOf(selectedDeck)));
+        dispatch(setDeckClass(deckClassOf(deck)));
         dispatch(setGameMode("manual"));
+        dispatch(setMatchMode(matchMode));
       }
     }
   };
@@ -373,21 +446,22 @@ export default function Home() {
     }
   };
 
-  // Submit from the Join Room modal. Same guards as handleJoinRoom (needs a
-  // code and a selected deck); closes the modal once the join is sent.
+  // Submit from the Join Room modal. Opens deck selection modal, then joins.
   const handleJoinSubmit = () => {
-    if (roomNumber === "" || Object.keys(selectedDeck).length === 0) return;
-    handleJoinRoom();
+    if (roomNumber === "") return;
+    const roomId = roomNumber.toString();
+    setPendingJoinRoomId(roomId);
     setJoinOpen(false);
+    setDeckSelectOpen(true);
   };
 
-  // Join an open game straight from the board. Mirrors handleJoinRoom but takes
-  // the target room id directly. Requires a selected deck (same guard as the
-  // manual join/create flows) — without it there's nothing to play.
-  const handleJoinPublicRoom = (roomId) => {
-    if (Object.keys(selectedDeck).length === 0) return;
-    setRoomNumber(roomId);
-    joinRoomWithMode(roomId);
+  // Join an open game straight from the board. Opens deck selection modal, then joins.
+  const handleJoinPublicRoom = (room) => {
+    const roomId = typeof room === "string" ? room : room?.roomId;
+    const matchMode = room?.matchMode || "unranked";
+    setPendingJoinRoomId(roomId);
+    setPendingJoinMatchMode(matchMode);
+    setDeckSelectOpen(true);
   };
 
   // Rejoin a game we previously dropped out of. The room/state are still in
@@ -537,6 +611,9 @@ export default function Home() {
     );
   };
 
+  const handleDeckPreviewStart = () => {};
+  const handleDeckPreviewEnd = () => {};
+
   const randomLeader = () => {
     const num = Math.floor(Math.random() * numLeaders + 1);
     setLeaderNum(num);
@@ -614,7 +691,7 @@ export default function Home() {
   );
 
   // One tile in the loop. Same visuals/behavior as the old carousel tiles:
-  // New Deck -> builder; deck click selects (desktop) or opens the options
+  // New Deck -> builder; deck click centers (desktop) or opens the options
   // menu (mobile); right-click opens the menu. Hovering pauses the loop so
   // tiles are clickable.
   const renderLoopTile = (it) => {
@@ -645,14 +722,18 @@ export default function Home() {
         </div>
       );
     }
-    const selected = !isMobile && showSelected[it.idx];
     return (
       <div
-        onClick={(e) =>
-          isMobile
-            ? handleContextMenu(e, it.deck, it.idx)
-            : handleSelectDeck(it.deck, it.idx)
-        }
+        onClick={(e) => {
+          // Center the item on click, don't select
+          const el = carouselRef.current;
+          const slot = e.currentTarget.closest("[data-k]");
+          if (!el || !slot) return;
+          const elRect = el.getBoundingClientRect();
+          const r = slot.getBoundingClientRect();
+          const delta = r.left + r.width / 2 - (elRect.left + elRect.width / 2);
+          if (Math.abs(delta) >= r.width / 2) el.scrollBy({ left: delta, behavior: "smooth" });
+        }}
         onContextMenu={(e) => handleContextMenu(e, it.deck, it.idx)}
         style={{
           cursor: "pointer",
@@ -673,8 +754,8 @@ export default function Home() {
           }}
           style={{
             borderRadius: 8,
-            outline: selected ? "3px solid #48abe0" : "none",
-            boxShadow: selected ? "0 0 14px 2px rgba(72, 171, 224, 0.7)" : "none",
+            outline: "none",
+            boxShadow: "none",
           }}
         />
         <div
@@ -707,11 +788,9 @@ export default function Home() {
   // An infinite/looping strip of deck tiles plus a New Deck tile: scroll/swipe
   // to bring an item to the centre (it scales up), then tap the centred item, or
   // tap a side item to bring it to the centre.
-  // - desktop: tapping the centred deck *selects* it (so the PLAY/JOIN buttons
-  //   in the left panel act on it); right-click opens the Preview/Edit/Delete
-  //   options menu. The selected deck is highlighted.
-  // - mobile: tapping the centred deck opens the options menu directly (there's
-  //   no separate PLAY button there).
+  // - desktop: tapping a deck centers it; right-click opens the Preview/Edit/Delete
+  //   options menu.
+  // - mobile: tapping a deck opens the options menu directly.
   // `extraStyle` lets a caller tweak placement (e.g. the mobile column pins it
   // to the bottom with marginTop: auto).
   const renderDeckCarousel = ({ extraStyle = {}, desktop = false } = {}) => (
@@ -756,21 +835,17 @@ export default function Home() {
                   <img height={150} src={cardback} alt="cardback" style={{ display: "block" }} />
                   <div style={{ color: "white", fontSize: 14, fontFamily: "Noto Serif JP,serif", marginTop: 4 }}>NEW DECK</div>
                 </div>
-              ) : (
+               ) : (
                 <div
                   onClick={(e) =>
                     onCarouselItemClick(
                       e,
                       desktop
-                        ? () => handleSelectDeck(it.deck, it.idx)
+                        ? () => {} // Just center, no selection
                         : () => handleContextMenu(e, it.deck, it.idx),
                     )
                   }
-                  onContextMenu={
-                    desktop
-                      ? (e) => handleContextMenu(e, it.deck, it.idx)
-                      : (e) => e.preventDefault()
-                  }
+                  onContextMenu={(e) => handleContextMenu(e, it.deck, it.idx)}
                   style={{ ...tileStyle, width: 110 }}
                 >
                   <img
@@ -787,16 +862,8 @@ export default function Home() {
                       width: "100%",
                       borderRadius: 8,
                       display: "block",
-                      // Highlight the selected deck on desktop so it's clear
-                      // which one PLAY/JOIN will use.
-                      outline:
-                        desktop && showSelected[it.idx]
-                          ? "3px solid #48abe0"
-                          : "none",
-                      boxShadow:
-                        desktop && showSelected[it.idx]
-                          ? "0 0 14px 2px rgba(72, 171, 224, 0.7)"
-                          : "none",
+                      outline: "none",
+                      boxShadow: "none",
                     }}
                   />
                   <div
@@ -978,6 +1045,331 @@ export default function Home() {
           </Button>
         </DialogActions>
       </Dialog>
+      {/* Match Mode Selection Dialog — Ranked/Unranked */}
+      <Dialog
+        open={matchModeOpen}
+        onClose={() => setMatchModeOpen(false)}
+        disableScrollLock
+        PaperProps={{
+          sx: {
+            background: "rgba(10, 14, 20, 0.92)",
+            backgroundImage: "none",
+            border: "1px solid rgba(72, 171, 224, 0.5)",
+            borderRadius: "12px",
+            boxShadow: "0 0 30px rgba(10, 175, 230, 0.35)",
+            backdropFilter: "blur(10px)",
+            width: 420,
+          },
+        }}
+      >
+        <DialogTitle
+          sx={{
+            color: "#daf6ff",
+            fontFamily: "Share Tech Mono, monospace",
+            letterSpacing: "0.1em",
+            fontSize: 16,
+            pb: 1,
+            textAlign: "center",
+          }}
+        >
+          SELECT MODE
+        </DialogTitle>
+        <DialogContent sx={{ pb: 2, px: 2 }}>
+          <div style={{ display: "flex", flexDirection: "row", gap: 16, justifyContent: "center" }}>
+            <Button
+              fullWidth
+              maxWidth={180}
+              variant="outlined"
+              onClick={() => {
+                setSelectedMatchMode("unranked");
+                setPendingJoinRoomId(null);
+                setPendingJoinMatchMode("unranked");
+                setMatchModeOpen(false);
+                setDeckSelectOpen(true);
+              }}
+              sx={{
+                fontFamily: "Noto Serif JP, serif",
+                textTransform: "none",
+                fontWeight: "bold",
+                color: "#eafaff",
+                py: 2,
+                borderRadius: "8px",
+                background: "transparent",
+                border: "1px solid rgba(140, 220, 255, 0.55)",
+                "&:hover": {
+                  background: "rgba(72, 171, 224, 0.15)",
+                  boxShadow: "0 0 16px rgba(72, 171, 224, 0.3)",
+                },
+              }}
+            >
+              <Stack direction="column" spacing={1} alignItems="center" sx={{ justifyContent: "center" }}>
+                <span style={{ fontSize: 28 }}>🎮</span>
+                <span style={{ fontSize: 16 }}>casual</span>
+                <div style={{ fontSize: 11, opacity: 0.7, marginTop: 4, textAlign: "center", fontFamily: "Share Tech Mono, monospace", lineHeight: 1.3 }}>
+                  Casual play<br/>no ELO changes
+                </div>
+              </Stack>
+            </Button>
+            <Button
+              fullWidth
+              maxWidth={180}
+              variant="outlined"
+              onClick={() => {
+                if (!authUser) return;
+                setSelectedMatchMode("ranked");
+                setPendingJoinRoomId(null);
+                setPendingJoinMatchMode("ranked");
+                setMatchModeOpen(false);
+                setDeckSelectOpen(true);
+              }}
+              disabled
+              sx={{
+                fontFamily: "Noto Serif JP, serif",
+                textTransform: "none",
+                fontWeight: "bold",
+                color: "#eafaff",
+                py: 2,
+                borderRadius: "8px",
+                background: "transparent",
+                border: "1px solid rgba(255, 180, 80, 0.55)",
+                "&:hover": {
+                  background: "rgba(220, 140, 50, 0.15)",
+                  boxShadow: "0 0 16px rgba(220, 140, 50, 0.3)",
+                },
+                "&.Mui-disabled": {
+                  color: "rgba(234, 250, 255, 0.3)",
+                  opacity: 0.4,
+                  border: "1px solid rgba(255, 180, 80, 0.2)",
+                  cursor: "not-allowed",
+                },
+              }}
+            >
+              <Stack direction="column" spacing={1} alignItems="center" sx={{ justifyContent: "center" }}>
+                <span style={{ fontSize: 28 }}>🏆</span>
+                <span style={{ fontSize: 16 }}>ranked</span>
+                <div style={{ fontSize: 11, opacity: 0.7, marginTop: 4, textAlign: "center", fontFamily: "Share Tech Mono, monospace", lineHeight: 1.3 }}>
+                  Competitive<br/>ELO on the line
+                </div>
+              </Stack>
+            </Button>
+          </div>
+          <div style={{ textAlign: "center", marginTop: 16 }}>
+            <Button
+              size="small"
+              onClick={() => setMatchModeOpen(false)}
+              sx={{
+                fontFamily: "Noto Serif JP, serif",
+                textTransform: "none",
+                color: "#7da7bd",
+              }}
+            >
+              Cancel
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Deck Selection Modal — opens after selecting match mode */}
+      <Modal
+        open={deckSelectOpen}
+        onClose={() => setDeckSelectOpen(false)}
+        aria-labelledby="deck-select-title"
+        sx={{ "& > .MuiBackdrop-root": { backgroundColor: "rgba(0, 0, 0, 0.5)" } }}
+        disableScrollLock
+      >
+        <Box
+          sx={{
+            width: "80vmin",
+            height: "80vmin",
+            maxWidth: "90vw",
+            maxHeight: "90vh",
+            overflow: "auto",
+            background: "rgba(10, 14, 20, 0.96)",
+            border: "1px solid rgba(72, 171, 224, 0.5)",
+            borderRadius: "12px",
+            boxShadow: "0 0 40px rgba(10, 175, 230, 0.4)",
+            backdropFilter: "blur(12px)",
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", borderBottom: "1px solid rgba(72, 171, 224, 0.3)" }}>
+            <span id="deck-select-title" style={{ color: "#daf6ff", fontFamily: "Share Tech Mono, monospace", letterSpacing: "0.1em", fontSize: 16 }}>SELECT DECK</span>
+            <span style={{ color: "#7da7bd", fontFamily: "Share Tech Mono, monospace", fontSize: 12 }}>{reduxDecks.length} SAVED</span>
+            <Button
+              onClick={() => setDeckSelectOpen(false)}
+              sx={{
+                fontFamily: "Noto Serif JP, serif",
+                textTransform: "none",
+                color: "#7da7bd",
+                border: "1px solid rgba(125, 167, 189, 0.4)",
+                "&:hover": { background: "rgba(125, 167, 189, 0.1)" },
+              }}
+            >
+              Close
+            </Button>
+          </div>
+          <div style={{ padding: "16px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
+              {reduxDecks.length === 0 ? (
+                <div style={{ color: "rgba(218, 246, 255, 0.7)", fontFamily: "Share Tech Mono, monospace", fontSize: 13, textAlign: "center", padding: "3em 0" }}>
+                  No saved decks found.<br/>Create one in the Deck Builder.
+                </div>
+              ) : (
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(112px, 1fr))", gap: "0.9em" }}>
+                  {reduxDecks.map((d, i) => {
+                    const coverName = deckCoverName(d);
+                    const chosenArt = d.art?.[coverName];
+                    const deckClass = d.class || computeDeckClass(d.deck) || "";
+                    const classIconSrc = classIcon(deckClass);
+                    const allCards = [...(d.deck || []), ...(d.evoDeck || [])];
+                    const rankedValidation = validateRankedDeck(allCards);
+                    // Check ranked status from both state AND rooms list (for Join flow timing)
+                    const pendingRoom = pendingJoinRoomId ? rooms.find(r => r.roomId === pendingJoinRoomId) : null;
+                    const pendingRoomIsRanked = pendingRoom?.matchMode === "ranked";
+                    const isRankedMode = (selectedMatchMode === "ranked") || (pendingJoinRoomId && (pendingJoinMatchMode === "ranked" || pendingRoomIsRanked));
+                    const isRankedInvalid = isRankedMode && !rankedValidation.valid;
+                    return (
+                      <ButtonBase
+                        key={`${d.name}-${i}`}
+                        onClick={() => {
+                          // Re-validate at click time for safety (handles state timing issues)
+                          const allCards = [...(d.deck || []), ...(d.evoDeck || [])];
+                          const clickValidation = validateRankedDeck(allCards);
+                          const pendingRoom = pendingJoinRoomId ? rooms.find(r => r.roomId === pendingJoinRoomId) : null;
+                          const pendingRoomIsRanked = pendingRoom?.matchMode === "ranked";
+                          const clickIsRankedMode = (selectedMatchMode === "ranked") || (pendingJoinRoomId && (pendingJoinMatchMode === "ranked" || pendingRoomIsRanked));
+                          const clickIsInvalid = clickIsRankedMode && !clickValidation.valid;
+                          
+                          if (clickIsInvalid) {
+                            setHintSnack(clickValidation.reason);
+                            return;
+                          }
+                          handleSelectDeck(d, i);
+                          if (pendingJoinRoomId) {
+                            joinRoomWithMode(pendingJoinRoomId, d);
+                            setPendingJoinRoomId(null);
+                            setPendingJoinMatchMode("unranked");
+                          } else {
+                            handleCreateRoom(d, selectedMatchMode);
+                          }
+                          setDeckSelectOpen(false);
+                        }}
+                        onMouseEnter={() => handleDeckPreviewStart(d)}
+                        onMouseLeave={handleDeckPreviewEnd}
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: "6px",
+                          width: 112,
+                          padding: "8px 6px",
+                          borderRadius: "10px",
+                          color: isRankedInvalid ? "rgba(224, 106, 106, 0.6)" : "#eafaff",
+                          opacity: isRankedInvalid ? 0.5 : 1,
+                        fontFamily: "Noto Serif JP, serif",
+                        textTransform: "none",
+                        border: "1px solid rgba(72, 171, 224, 0.4)",
+                        background: "rgba(10, 14, 20, 0.65)",
+                        transition: "border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease",
+                        "&:hover": {
+                          borderColor: "#8cdcff",
+                          background: "rgba(72, 171, 224, 0.16)",
+                          boxShadow: "0 0 16px rgba(72, 171, 224, 0.45)",
+                        },
+                      }}
+                    >
+                      <img
+                        src={artThumb(coverName, d.art)}
+                        alt={`${d.name || "Unnamed deck"} cover`}
+                        draggable={false}
+                        loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (img.dataset.fallback === "full") return;
+                          if (chosenArt && img.src.includes("/thumbs/")) {
+                            img.dataset.fallback = "full";
+                            img.src = artImage(coverName, chosenArt);
+                          } else {
+                            img.dataset.fallback = "full";
+                            img.src = artImage(coverName, d.art);
+                          }
+                        }}
+                        style={{
+                          width: 88,
+                          height: 123,
+                          objectFit: "cover",
+                          borderRadius: 6,
+                          boxShadow: "0 2px 8px rgba(0, 0, 0, 0.7)",
+                        }}
+                      />
+                      <span
+                        style={{
+                          maxWidth: 100,
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          fontSize: 13,
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        {d.name || "Unnamed deck"}
+                      </span>
+                      <span
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: 2,
+                          fontFamily: "Share Tech Mono, monospace",
+                          fontSize: 11,
+                          letterSpacing: "0.06em",
+                          color: "#8cdcff",
+                          opacity: 0.85,
+                        }}
+                      >
+                        <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                          {classIconSrc && (
+                            <img
+                              src={classIconSrc}
+                              alt=""
+                              style={{
+                                width: 13,
+                                height: 13,
+                                objectFit: "contain",
+                              }}
+                            />
+                          )}
+                          <span>{deckClass.toUpperCase() || "—"}</span>
+                        </span>
+                        {isRankedInvalid && (
+                          <span
+                            style={{
+                              fontSize: 9,
+                              color: "#e06a6a",
+                              background: "rgba(224, 106, 106, 0.15)",
+                              border: "1px solid rgba(224, 106, 106, 0.4)",
+                              borderRadius: "4px",
+                              padding: "1px 6px",
+                              textTransform: "uppercase",
+                              letterSpacing: "0.05em",
+                            }}
+                          >
+                            Invalid for Ranked
+                          </span>
+                        )}
+                      </span>
+                    </ButtonBase>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </Box>
+      </Modal>
+
       <Snackbar
         open={openSnack}
         autoHideDuration={6000}
@@ -1054,11 +1446,13 @@ export default function Home() {
               speed="4s"
               thickness={1}
               onClick={() => {
-                if (noDeck) {
-                  setHintSnack("You must select a deck to continue");
-                  return;
+                if (authUser) {
+                  setSelectedMatchMode("unranked");
+                  setMatchModeOpen(true);
+                } else {
+                  setSelectedMatchMode("unranked");
+                  setDeckSelectOpen(true);
                 }
-                handleCreateRoom();
               }}
             >
               PLAY
@@ -1076,10 +1470,9 @@ export default function Home() {
                   setHintSnack("Close your current room before joining another game");
                   return;
                 }
-                if (noDeck) {
-                  setHintSnack("You must select a deck to continue");
-                  return;
-                }
+                // Don't require a pre-selected deck anymore - deck selection happens after entering room code
+                setPendingJoinRoomId(null);
+                setPendingJoinMatchMode("unranked");
                 setJoinOpen(true);
               }}
             >

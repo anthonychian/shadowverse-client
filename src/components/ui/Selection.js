@@ -39,7 +39,6 @@ import lishennaCardBack from "../../assets/cardbacks/lishenna.png";
 import lishenna2CardBack from "../../assets/cardbacks/lishenna2.png";
 import mistolinaCardBack from "../../assets/cardbacks/mistolina.png";
 import monoCardBack from "../../assets/cardbacks/mono.png";
-import orchisCardBack from "../../assets/cardbacks/orchis.png";
 import piercyeCardBack from "../../assets/cardbacks/piercye.png";
 import rosequeenCardBack from "../../assets/cardbacks/rosequeen.png";
 import shikiCardBack from "../../assets/cardbacks/shiki.png";
@@ -91,12 +90,14 @@ import {
   swapDeck,
   exitGame,
   setRematchStatus,
+  setEnemySurrendered,
+  setGameEndedBySurrender,
 } from "../../redux/CardSlice";
 import { selectDecks } from "../../redux/DeckSlice";
 import { computeDeckClass } from "../../decks/cardDetails";
 import { classIcon } from "../deckbuilder/icons";
 import { randomLeaderForClass } from "../../decks/classLeaders";
-import { setChatExpanded } from "../../redux/GameStateSlice";
+import { setChatExpanded, resetEngine } from "../../redux/GameStateSlice";
 import StyleIcon from "@mui/icons-material/Style";
 import HideUiButton, { ModalHideUiRow } from "./HideUiButton";
 import {
@@ -119,6 +120,13 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
   const reduxEnemyRematchStatus = useSelector(
     (state) => state.card.enemyRematchStatus,
   );
+  const reduxEnemySurrendered = useSelector(
+    (state) => state.card.enemySurrendered,
+  );
+  const reduxRematchStatus = useSelector(
+    (state) => state.card.rematchStatus,
+  );
+  const firstPlayer = useSelector((state) => state.card.firstPlayer);
   const img = require("../../assets/pin_bellringer_angel.png");
 
   const dispatch = useDispatch();
@@ -184,12 +192,14 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
   // const [rematchNotify, setRematchNotify] = useState(false);
   const reduxRoom = useSelector((state) => state.card.room);
   const gameMode = useSelector((state) => state.gameState.gameMode);
+  const matchMode = useSelector((state) => state.gameState.matchMode);
   const chatExpanded = useSelector((state) => state.gameState.chatExpanded);
   const legalActions = useSelector((state) => state.gameState.legalActions) ?? [];
   const leaderActive = useSelector((state) => state.card.leaderActive);
   const { sendAction } = useEngineSync();
 
   const [acceptRematch, setAcceptRematch] = useState(false);
+  const [surrendered, setSurrendered] = useState(false);
 
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("md"));
@@ -250,26 +260,50 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
   };
 
   useEffect(() => {
-    if (reduxEnemyRematchStatus) setRematchOpenDialog(true);
-    else setRematchOpenDialog(false);
-  }, [reduxEnemyRematchStatus]);
+    // Only show the rematch request dialog when the opponent initiated it.
+    // If we already sent a rematch request, we wait for their response instead.
+    if (reduxEnemyRematchStatus && !reduxRematchStatus) {
+      setRematchOpenDialog(true);
+    } else {
+      setRematchOpenDialog(false);
+    }
+  }, [reduxEnemyRematchStatus, reduxRematchStatus]);
 
   useEffect(() => {
-    if (!acceptRematch || !reduxEnemyRematchStatus) {
+    if (!reduxRematchStatus || !reduxEnemyRematchStatus) {
       rematchHandledRef.current = false;
       return;
     }
     if (rematchHandledRef.current) return;
     rematchHandledRef.current = true;
     dispatch(reset());
-    setAcceptRematch(false);
+    dispatch(resetEngine());
+    setSurrendered(false);
     setDrawerOpen(false);
     setOpen(false);
     setOpenCardBack(false);
     setOpenSwapDeck(false);
     setRematchOpenDialog(false);
     setPreviewDeck?.(null);
-  }, [acceptRematch, reduxEnemyRematchStatus]);
+  }, [reduxRematchStatus, reduxEnemyRematchStatus]);
+
+  // Reset the surrender flag when a new game starts.
+  useEffect(() => {
+    if (firstPlayer !== null) {
+      setSurrendered(false);
+    }
+  }, [firstPlayer]);
+
+  // Listen for opponent surrender so their surrender disables our button too.
+  useEffect(() => {
+    const onSurrender = (data) => {
+      if (data?.type === "surrender") {
+        setSurrendered(true);
+      }
+    };
+    socket.on("receive msg", onSurrender);
+    return () => socket.off("receive msg", onSurrender);
+  }, []);
 
   return (
     <>
@@ -357,43 +391,90 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
           <Divider /> */}
 
           <List>
-            <ListItem key={"text"} disablePadding>
-              <ListItemButton onClick={handleOpenRematchDialog}>
-                <ListItemIcon>
-                  <ReplayIcon sx={{ color: "white" }} />
-                </ListItemIcon>
-                <ListItemText primary={"Rematch"} />
-              </ListItemButton>
-            </ListItem>
+              <ListItem key={"text"} disablePadding>
+                <ListItemButton
+                  disabled={matchMode === "ranked" && !surrendered}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleOpenRematchDialog();
+                  }}
+                >
+                  <ListItemIcon>
+                    <ReplayIcon sx={{ color: "white" }} />
+                  </ListItemIcon>
+                  <ListItemText primary={"Rematch"} />
+                </ListItemButton>
+              </ListItem>
           </List>
           <Divider />
 
           {gameMode !== "automated" && (
             <>
               <List>
-                <ListItem key={"swapdeck"} disablePadding>
-                  <ListItemButton onClick={handleSwapDeckOpen}>
-                    <ListItemIcon>
-                      <StyleIcon sx={{ color: "white" }} />
-                    </ListItemIcon>
-                    <ListItemText primary={"Swap Deck"} />
-                  </ListItemButton>
-                </ListItem>
+              <ListItem key={"swapdeck"} disablePadding>
+                <ListItemButton
+                  disabled={matchMode === "ranked" && !surrendered}
+                  onClick={handleSwapDeckOpen}
+                >
+                  <ListItemIcon>
+                    <StyleIcon sx={{ color: "white" }} />
+                  </ListItemIcon>
+                  <ListItemText primary={"Swap Deck"} />
+                </ListItemButton>
+              </ListItem>
               </List>
               <Divider />
+
+              {matchMode === "ranked" && (
+                <>
+                  <List>
+                    <ListItem key={"surrender"} disablePadding>
+                      <ListItemButton
+                        disabled={surrendered || reduxEnemySurrendered}
+                        onClick={() => {
+                          console.log('[Selection] Surrender clicked');
+                          sendAction({ type: "CONCEDE" });
+                          setSurrendered(true);
+                          dispatch(setGameEndedBySurrender(true));
+                          socket.emit("send msg", {
+                            type: "surrender",
+                            data: true,
+                            room: reduxRoom,
+                          });
+                          handleDrawerClose();
+                        }}
+                      >
+                        <ListItemIcon>
+                          <FlagIcon sx={{ color: "#f44336" }} />
+                        </ListItemIcon>
+                        <ListItemText primary={"Surrender"} sx={{ color: "#f44336" }} />
+                      </ListItemButton>
+                    </ListItem>
+                  </List>
+                  <Divider />
+                </>
+              )}
             </>
           )}
 
-          {gameMode === "automated" && (
+          {gameMode === "automated" && matchMode === "ranked" && (
             <>
               <List>
                 <ListItem key={"concede"} disablePadding>
-                  <ListItemButton
-                    onClick={() => {
-                      sendAction({ type: "CONCEDE" });
-                      handleDrawerClose();
-                    }}
-                  >
+                <ListItemButton
+                  disabled={surrendered || reduxEnemySurrendered}
+                  onClick={() => {
+                    sendAction({ type: "CONCEDE" });
+                    setSurrendered(true);
+                    dispatch(setGameEndedBySurrender(true));
+                    socket.emit("send msg", {
+                      type: "surrender",
+                      data: true,
+                      room: reduxRoom,
+                    });
+                    handleDrawerClose();
+                  }}
+                >
                     <ListItemIcon>
                       <FlagIcon sx={{ color: "white" }} />
                     </ListItemIcon>
@@ -405,6 +486,8 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
             </>
           )}
 
+          <Divider />
+
           <List>
             <ListItem key={"text"} disablePadding>
               <ListItemButton onClick={exitToHome}>
@@ -415,8 +498,6 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
               </ListItemButton>
             </ListItem>
           </List>
-
-          <Divider />
 
           {/* <List>
             <ListItem key={"text"} disablePadding>
@@ -1488,7 +1569,7 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
                 selectCardBack(e);
               }}
             >
-              <img width="100px" src={orchisCardBack} alt="Orchis" />
+              <img width="100px" src={monoCardBack} alt="Mono" />
             </IconButton>
 
             <IconButton

@@ -114,6 +114,9 @@ import {
   receiveFirstPlayerAck,
   receiveMulliganDone,
   receiveMulliganAck,
+  setEnemyMulliganKept,
+  setEnemySurrendered,
+  setGameEndedBySurrender,
 } from "../../redux/CardSlice";
 import { artImage } from "../../decks/getCards";
 import {
@@ -152,7 +155,7 @@ import useHeartbeat from "../hooks/useHeartbeat";
 import { useEngineSync } from "../hooks/useEngineSync";
 import { useUiChromeVisible, useUiModalOpen } from "../hooks/useUiChromeVisible";
 import HideUiButton, { ModalHideUiRow } from "../ui/HideUiButton";
-import { setSelectedAttackerId } from "../../redux/GameStateSlice";
+import { setSelectedAttackerId, setEngineWinner, setShowResultScreen } from "../../redux/GameStateSlice";
 import { getNameByCardNoClient } from "../../engine/cardLookup";
 
 import Token from "./Token";
@@ -290,6 +293,7 @@ export default function Field({
     (state) => state.card.enemyEngagedField,
   );
   const reduxCurrentDeck = useSelector((state) => state.card.deck);
+  const reduxCurrentEvoDeck = useSelector((state) => state.card.evoDeck);
   const reduxCurrentRoom = useSelector((state) => state.card.room);
 
   // Announce my Discord identity (name/avatar) to the room so the opponent's
@@ -359,6 +363,8 @@ export default function Field({
   const pendingChoices = useSelector((state) => state.gameState.pendingChoices);
   const engineView = useSelector((state) => state.gameState.engineView);
   const playerSlot = useSelector((state) => state.gameState.playerSlot);
+  const reduxFirstPlayer = useSelector((state) => state.card.firstPlayer);
+  const reduxMulliganDone = useSelector((state) => state.card.mulliganDone);
   const { sendAction } = useEngineSync();
   const chromeVisible = useUiChromeVisible();
   const enemyCardModalOpen = useUiModalOpen(reduxShowEnemyCard);
@@ -460,7 +466,7 @@ export default function Field({
         socket.emit("request_engine_state");
         return;
       }
-      socket.emit("rejoin_room", reduxRoom);
+      socket.emit("rejoin_room", { room: reduxRoom, playerId, deck: reduxCurrentDeck, evoDeck: reduxCurrentEvoDeck });
       socket.emit("request_stored_state", { room: reduxRoom, playerId });
     };
 
@@ -474,6 +480,24 @@ export default function Field({
       socket.off("connect", handleReconnect);
     };
   }, [reduxRoom, automated]);
+
+  // Listen for engine_state updates to track winner (for Victory/Defeat screen)
+  useEffect(() => {
+    const onEngineState = (views) => {
+      console.log('[Field] engine_state received:', views?.winner, views?.phase);
+      // Skip engine state during pregame/dice/mulligan — these are stale
+      // state from the previous game after a rematch. Only process once the
+      // new game's mulligan is complete.
+      if (!reduxFirstPlayer || !reduxMulliganDone) return;
+      if (views?.winner !== undefined && views.winner !== null) {
+        console.log('[Field] engine_state winner:', views.winner);
+        // The winner is 0 or 1 (player slot)
+        dispatch(setEngineWinner(views.winner));
+      }
+    };
+    socket.on("engine_state", onEngineState);
+    return () => socket.off("engine_state", onEngineState);
+  }, [dispatch, reduxFirstPlayer, reduxMulliganDone]);
 
   // Per-sender sequence tracking for gap detection: { [senderId]: lastSeq }
   const lastSeqBySenderRef = useRef({});
@@ -645,8 +669,15 @@ export default function Field({
         case "mulliganDone":
           dispatch(receiveMulliganDone(update.data));
           break;
+        case "mulliganAction":
+          dispatch(setEnemyMulliganKept(update.data?.kept));
+          break;
         case "mulliganAck":
           dispatch(receiveMulliganAck());
+          break;
+        case "surrender":
+          dispatch(setEnemySurrendered(update.data));
+          dispatch(setGameEndedBySurrender(true));
           break;
         case "leaderActive":
           dispatch(setEnemyLeaderActive(update.data));
@@ -663,6 +694,7 @@ export default function Field({
           break;
         case "rematch":
           dispatch(setEnemyRematchStatus(update.data));
+          if (update.data === true) dispatch(setShowResultScreen(false));
           break;
         case "cardSelected":
           dispatch(setEnemyCardSelectedInHand(update.data));

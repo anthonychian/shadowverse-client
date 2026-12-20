@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
@@ -7,9 +7,14 @@ import {
   advancePregameRound,
   chooseFirstPlayer,
   rollPregameDice,
+  setEnemyDeckClass,
+  setEnemyIdentity,
+  setEnemyLeader,
 } from "../../redux/CardSlice";
+import { resetEngine } from "../../redux/GameStateSlice";
 import { DiceFace } from "./DiceRoll";
 import Leader from "../ui/Leader";
+import PregameAnimation from "../reactbits/PregameAnimation";
 import sword from "../../assets/logo/sword.png";
 import forest from "../../assets/logo/forest.png";
 import abyss from "../../assets/logo/abyss.png";
@@ -235,7 +240,7 @@ function DiceBox({ label, value, rollKey, highlight }) {
 // Automated pre-game roll: both clients roll immediately (ties auto re-roll),
 // and the winner picks who takes the first turn. The choice gates the "Next
 // Turn" button in PlayPoints so only the chosen first player can start.
-export default function PregameRoll() {
+export default function PregameRoll({ setPregameActive }) {
   const dispatch = useDispatch();
   const gameMode = useSelector((s) => s.gameState.gameMode);
   const automated = gameMode === "automated";
@@ -253,7 +258,40 @@ export default function PregameRoll() {
   const myName = useSelector((s) => s.card.myName);
   const myAvatar = useSelector((s) => s.card.myAvatar);
 
-  const active = !automated && !!room && !firstPlayer;
+const active = !automated && !!room && !firstPlayer;
+const [animationDone, setAnimationDone] = useState(false);
+const showAnimation = active && !animationDone;
+const pregameInitializedRef = useRef(false);
+const prevFirstPlayerRef = useRef(firstPlayer);
+
+// Tell Game.js whether the pregame overlay is showing so it can hide the
+// board/buttons/UIs behind it. Only gate the board when pregame is actually
+// active; otherwise leave the board visible.
+useEffect(() => {
+  setPregameActive(showAnimation);
+}, [showAnimation, setPregameActive]);
+
+// Reset animation state when a new game starts (rematch)
+// When pregame becomes active with no firstPlayer decided yet, reset the
+// animation so the VS screen and dice roll always show for the new game.
+useEffect(() => {
+    const firstPlayerJustChangedToNull = prevFirstPlayerRef.current !== null && firstPlayer === null;
+    prevFirstPlayerRef.current = firstPlayer;
+
+    if (firstPlayerJustChangedToNull) {
+      // Rematch: firstPlayer went from non-null to null
+      pregameInitializedRef.current = false;
+    }
+
+    if (active && firstPlayer === null && !pregameInitializedRef.current) {
+      pregameInitializedRef.current = true;
+      console.log("[PregameRoll] RESET EFFECT: active && firstPlayer === null -> resetting animation");
+      setAnimationDone(false);
+      // Clear any stale result screen state from the previous game so it
+      // doesn't reappear during the new game's dice/mulligan phase.
+      dispatch(resetEngine());
+    }
+  }, [active, firstPlayer, dispatch]);
 
   const myCurrent =
     myRoll &&
@@ -277,33 +315,56 @@ export default function PregameRoll() {
         : "enemy"
       : null;
 
-  useEffect(() => {
-    if (!active) return;
-    if (myRoll && myRoll.round === pregameRound) return;
-    const value = 1 + Math.floor(Math.random() * 6);
-    dispatch(rollPregameDice({ round: pregameRound, value }));
-  }, [active, pregameRound, myRoll, dispatch]);
+// DEBUG: Log all key state values on every render
+console.log("[PregameRoll] render:", {
+  active,
+  animationDone,
+  showAnimation,
+  firstPlayer,
+  firstPlayerAck,
+  pregameRound,
+  myRoll,
+  enemyRoll,
+  myCurrent,
+  enemyCurrent,
+  bothRolled,
+  isTie,
+  winner,
+});
 
+  const handleAnimationComplete = () => {
+    console.log("[PregameRoll] handleAnimationComplete called");
+    setAnimationDone(true);
+    // Clear any stale result screen state from the previous game so it
+    // doesn't reappear during the new game's dice/mulligan phase.
+    dispatch(resetEngine());
+    // Trigger dice roll immediately after animation
+    if (active && !myRoll) {
+      const value = 1 + Math.floor(Math.random() * 6);
+      console.log("[PregameRoll] handleAnimationComplete: rolling dice, value=", value);
+      dispatch(rollPregameDice({ round: pregameRound, value }));
+    } else {
+      console.log("[PregameRoll] handleAnimationComplete: NOT rolling (active=", active, ", myRoll=", myRoll, ")");
+    }
+  };
+
+  // ALL useEffects at the top - before any conditional returns
+  // Auto-advance on tie
   useEffect(() => {
     if (!active || !isTie) return;
     dispatch(advancePregameRound());
   }, [active, isTie, dispatch]);
 
   // Keep re-sending our identity (class + leader) while the roll is undecided
-  // so a late-joining opponent always has it before choosing first/second.
   useEffect(() => {
     if (!active || !room) return undefined;
     const send = () => {
-      if (myLeader) {
-        socket.emit("send msg", { type: "leader", data: myLeader, room });
-      }
-      if (myDeckClass) {
-        socket.emit("send msg", {
-          type: "deckClass",
-          data: myDeckClass,
-          room,
-        });
-      }
+      socket.emit("send msg", { type: "leader", data: myLeader, room });
+      socket.emit("send msg", {
+        type: "deckClass",
+        data: myDeckClass,
+        room,
+      });
       if (myName || myAvatar) {
         socket.emit("send msg", {
           type: "identity",
@@ -317,8 +378,37 @@ export default function PregameRoll() {
     return () => clearInterval(id);
   }, [active, room, myLeader, myDeckClass, myName, myAvatar]);
 
-  // Keep re-sending our roll until the first player is decided so a lost
-  // initial message (or a late joiner) still converges.
+  // Field.js is unmounted while pregameActive is true, so its socket listener
+  // can't process incoming identity messages. Listen here so the opponent's
+  // leader, deck class, and name are received during the pregame animation.
+  useEffect(() => {
+    if (!active || !room) return undefined;
+    const onMessage = (data) => {
+      const update = data;
+      switch (update?.type) {
+        case "leader":
+          dispatch(setEnemyLeader(update.data));
+          break;
+        case "deckClass":
+          dispatch(setEnemyDeckClass(update.data));
+          break;
+        case "identity":
+          if (update.data && typeof update.data === "object") {
+            dispatch(
+              setEnemyIdentity({
+                name: update.data.name || "",
+                avatar: update.data.avatar || "",
+              }),
+            );
+          }
+          break;
+      }
+    };
+    socket.on("receive msg", onMessage);
+    return () => socket.off("receive msg", onMessage);
+  }, [active, room, dispatch]);
+
+  // Keep re-sending our roll until the first player is decided
   useEffect(() => {
     if (!active || !myRoll || myRoll.round !== pregameRound) return undefined;
     const send = () =>
@@ -348,7 +438,45 @@ export default function PregameRoll() {
     return () => clearInterval(id);
   }, [automated, room, firstPlayer, firstPlayerAck]);
 
+  // Single fallback: if animation doesn't complete in 4 seconds, force proceed.
+  // Depends only on `active` so the timer reliably starts when pregame begins
+  // (e.g., after a rematch reset), regardless of `animationDone` state.
+  useEffect(() => {
+    console.log("[PregameRoll] FALLBACK EFFECT: active=", active, " animationDone=", animationDone);
+    if (active) {
+      console.log("[PregameRoll] FALLBACK EFFECT: starting 4s timer");
+      const timer = setTimeout(() => {
+        console.log("[PregameRoll] FALLBACK TIMER: fired after 4s");
+        setAnimationDone(true);
+        if (!myRoll) {
+          const value = 1 + Math.floor(Math.random() * 6);
+          console.log("[PregameRoll] FALLBACK TIMER: rolling dice, value=", value);
+          dispatch(rollPregameDice({ round: pregameRound, value }));
+        } else {
+          console.log("[PregameRoll] FALLBACK TIMER: NOT rolling (myRoll=", myRoll, ")");
+        }
+      }, 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [active, pregameRound]);
+
   if (!active) return null;
+
+  // Show the epic pregame animation BEFORE dice roll
+  if (showAnimation) {
+    return (
+      <PregameAnimation
+        myName={myName}
+        myDeckClass={myDeckClass}
+        myLeader={myLeader}
+        enemyName={enemyName}
+        enemyDeckClass={enemyDeckClass}
+        enemyLeader={enemyLeader}
+        winner={null}
+        onComplete={handleAnimationComplete}
+      />
+    );
+  }
 
   const status = isTie
     ? "Tie! Rolling again..."

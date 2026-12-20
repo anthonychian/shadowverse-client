@@ -4,6 +4,12 @@ const http = require("http");
 const { Server } = require("socket.io");
 const cors = require("cors");
 const { GameRoom } = require("./gameRoom");
+const {
+  createInitialGameState,
+  loadDecks,
+  detectDeckIdentity,
+  resetIdCounter,
+} = require("sve-engine");
 
 app.use(cors());
 
@@ -148,6 +154,7 @@ function buildRoomList() {
       roomId,
       hostName: meta.hostName,
       deckClass: meta.deckClass,
+      matchMode: meta.matchMode,
       players: 1,
       createdAt: meta.createdAt,
     });
@@ -371,7 +378,7 @@ io.on("connection", (socket) => {
 
   socket.on("create_room", (data) => {
     // Back-compat: older callers pass the room id as a bare string. The lobby
-    // board passes { roomId, hostName, deckClass, isPrivate }.
+    // board passes { roomId, hostName, deckClass, isPrivate, matchMode, playerId }.
     const roomId = typeof data === "string" ? data : data?.roomId;
     if (!roomId) return;
     const meta = typeof data === "string" ? {} : data || {};
@@ -381,17 +388,35 @@ io.on("connection", (socket) => {
     removeHostedRooms(socket, roomId);
     socket.join(roomId);
     socketRoomMap.set(socket.id, roomId);
+    socket.data.room = roomId;
+    // Store playerId from create_room payload
+    if (meta.playerId) {
+      socket.data.playerId = meta.playerId;
+    }
 
     lobbyRooms.set(roomId, {
       roomId,
       hostId: socket.id,
       hostName: meta.hostName || "Anonymous",
       deckClass: meta.deckClass || "",
+      deck: meta.deck ? {
+        mainDeck: meta.deck.deck || [],
+        evolveDeck: meta.deck.evoDeck || [],
+        universe: meta.deck.universe
+      } : null,
       isPrivate: !!meta.isPrivate,
+      matchMode: meta.matchMode || "unranked",
       createdAt: Date.now(),
     });
 
-    getOrCreateEngineRoom(roomId, false);
+    const gameRoom = getOrCreateEngineRoom(roomId, false);
+    // Add host as player (slot 0) with normalized deck structure
+    const normalizedDeck = meta.deck ? {
+      mainDeck: meta.deck.deck || [],
+      evolveDeck: meta.deck.evoDeck || [],
+      universe: meta.deck.universe
+    } : null;
+    gameRoom.addPlayer(socket.id, socket.data.playerId, normalizedDeck);
 
     const room = io.sockets.adapter.rooms.get(roomId);
     console.log("Number of clients:", room ? room.size : 0);
@@ -408,7 +433,12 @@ io.on("connection", (socket) => {
       }
 
       const gameRoom = getOrCreateEngineRoom(room, true);
-      const slot = gameRoom.addPlayer(socket.id, playerId);
+      const normalizedDeck = deck ? {
+        mainDeck: deck.deck || [],
+        evolveDeck: deck.evoDeck || [],
+        universe: deck.universe
+      } : null;
+      const slot = gameRoom.addPlayer(socket.id, playerId, normalizedDeck);
       if (slot == null) {
         socket.emit("join_error", { error: "Room is full" });
         return;
@@ -430,7 +460,11 @@ io.on("connection", (socket) => {
 
       if (deck) {
         gameRoom.pendingDecks = gameRoom.pendingDecks || {};
-        gameRoom.pendingDecks[slot] = deck;
+        gameRoom.pendingDecks[slot] = {
+          mainDeck: deck.deck || [],
+          evolveDeck: deck.evoDeck || [],
+          universe: deck.universe
+        };
         if (gameRoom.pendingDecks[0] && gameRoom.pendingDecks[1]) {
           const views = gameRoom.startAutomatedGame([
             gameRoom.pendingDecks[0],
@@ -445,21 +479,112 @@ io.on("connection", (socket) => {
     }
 
     const data = room || (typeof payload === "string" ? payload : null);
-    console.log(data);
     if (!data) return;
     const roomSet = io.sockets.adapter.rooms.get(data);
     const connected = getConnectedCount(data);
-    console.log(
-      `[join_room] room=${data} raw_size=${roomSet?.size ?? 0} connected=${connected}`,
-    );
     if (roomSet && connected < 2) {
       socket.join(data);
       socketRoomMap.set(socket.id, data);
-      console.log("Number of clients:", getConnectedCount(data));
+      socket.data.room = data;
       socket.to(data).emit("online", socket.id);
-      io.in(data).emit("start_game");
-      lobbyRooms.delete(data);
-      broadcastRooms();
+      
+      // Get matchMode from lobbyRooms before deleting
+      const lobbyMeta = lobbyRooms.get(data);
+      const matchMode = lobbyMeta?.matchMode || "unranked";
+      
+      console.log('[Server] join_room:', { data, matchMode, lobbyMeta: lobbyMeta ? { deck: lobbyMeta.deck ? 'yes' : 'no', matchMode: lobbyMeta.matchMode } : null });
+      
+      // Pass matchMode to the engine room
+      const gameRoom = getOrCreateEngineRoom(data, false);
+      gameRoom.matchMode = matchMode;
+
+      // For ranked games, initialize game state when second player joins
+      if (matchMode === "ranked" && lobbyMeta) {
+        // Get both players' decks
+        const hostDeck = lobbyMeta.deck;
+        const opponentDeck = deck;
+
+        // Add second player to game room
+        const slot = gameRoom.addPlayer(socket.id, playerId, opponentDeck);
+        if (slot == null) {
+          socket.emit("join_error", { error: "Room is full" });
+          return;
+        }
+
+        // Transform deck structure to match engine expectations (mainDeck/evolveDeck)
+        const normalizeDeck = (deck) => ({
+          mainDeck: deck.mainDeck || deck.deck || [],
+          evolveDeck: deck.evolveDeck || deck.evoDeck || [],
+          universe: deck.universe
+        });
+
+        console.log('[Server] Ranked condition check:', { 
+          hostDeck: !!hostDeck, 
+          opponentDeck: !!opponentDeck,
+          hostDeck_mainDeck: hostDeck?.mainDeck?.length,
+          hostDeck_deck: hostDeck?.deck?.length,
+          opponentDeck_mainDeck: opponentDeck?.mainDeck?.length,
+          opponentDeck_deck: opponentDeck?.deck?.length,
+          opponentDeck_evoDeck: opponentDeck?.evoDeck?.length
+        });
+        if (hostDeck && opponentDeck && (hostDeck.mainDeck || hostDeck.deck) && (opponentDeck.mainDeck || opponentDeck.deck)) {
+          console.log('[Server] Ranked init condition PASSED, initializing game state');
+          // Initialize game state for ranked game
+          resetIdCounter();
+          const preparedDecks = [hostDeck, opponentDeck].map((deck) => normalizeDeck(deck));
+          gameRoom.deckIdentities = [hostDeck, opponentDeck].map((deck) =>
+            detectDeckIdentity([...(deck.mainDeck || deck.deck || []), ...(deck.evolveDeck || deck.evoDeck || [])]),
+          );
+          let state = createInitialGameState(0);
+          state = loadDecks(state, preparedDecks);
+          gameRoom.state = state;
+          gameRoom.seq += 1;
+          
+          // Emit start_game with matchMode for the host
+          io.in(data).emit("start_game", { matchMode });
+          
+          // Emit joined event to both players with their slots FIRST so they know their slot
+          // This must happen BEFORE engine_state broadcast so clients know their slot when processing the initial game state
+          const playerSockets = Array.from(gameRoom.players.keys());
+          if (playerSockets.length === 2) {
+            io.to(playerSockets[0]).emit("joined", { room: data, slot: 0, automated: false, serverMode: "authoritative" });
+            io.to(playerSockets[1]).emit("joined", { room: data, slot: 1, automated: false, serverMode: "authoritative" });
+          }
+          
+          // Now emit initial engine_state to both players
+          const views = gameRoom.broadcastViews();
+          io.in(data).emit("engine_state", views);
+          console.log('[Server] Ranked game initialized, engine_state sent to room:', data);
+        } else {
+          lobbyRooms.delete(data);
+          broadcastRooms();
+        }
+      } else if (matchMode !== "ranked") {
+        // Unranked/manual game: both players are now in the room. Initialize
+        // the game and emit start_game so both players navigate to /game.
+        const normalizedDeck = deck ? {
+          mainDeck: deck.deck || [],
+          evolveDeck: deck.evoDeck || [],
+          universe: deck.universe
+        } : null;
+        const slot = gameRoom.addPlayer(socket.id, playerId, normalizedDeck);
+        if (slot != null) {
+          // Emit start_game so both players navigate to /game
+          io.in(data).emit("start_game", { matchMode });
+
+          // Emit joined event to both players with their slots
+          const playerSockets = Array.from(gameRoom.players.keys());
+          if (playerSockets.length === 2) {
+            io.to(playerSockets[0]).emit("joined", { room: data, slot: 0, automated: false, serverMode: "authoritative" });
+            io.to(playerSockets[1]).emit("joined", { room: data, slot: 1, automated: false, serverMode: "authoritative" });
+          }
+
+          // Emit initial engine_state
+          const views = gameRoom.broadcastViews();
+          io.in(data).emit("engine_state", views);
+          console.log('[Server] Unranked game initialized, engine_state sent to room:', data);
+        }
+      }
     } else if (roomSet && connected >= 2) {
       console.log("Room is full 2/2");
     } else {
@@ -468,12 +593,17 @@ io.on("connection", (socket) => {
   });
 
   socket.on("rejoin_room", (data) => {
-    const roomId = normalizeRoomId(data);
+    // Handle both string (roomId) and object ({ room, playerId, deck, evoDeck }) payloads
+    const roomId = typeof data === "string" ? normalizeRoomId(data) : normalizeRoomId(data?.room);
+    const playerId = typeof data === "object" ? data?.playerId : null;
+    const deck = typeof data === "object" ? data?.deck : null;
+    const evoDeck = typeof data === "object" ? data?.evoDeck : null;
+    const deckToUse = deck ? { deck, evoDeck } : null;
     if (!roomId) return;
 
     const engineRoom = engineRooms.get(roomId);
     if (engineRoom?.automated) {
-      const slot = engineRoom.addPlayer(socket.id, socket.data.playerId);
+      const slot = engineRoom.addPlayer(socket.id, playerId || socket.data.playerId);
       if (slot == null) return;
 
       socket.join(roomId);
@@ -481,6 +611,7 @@ io.on("connection", (socket) => {
       socket.data.room = roomId;
       socket.data.slot = slot;
       socket.data.automated = true;
+      socket.data.playerId = playerId || socket.data.playerId;
 
       socket.emit("joined", {
         room: roomId,
@@ -495,10 +626,81 @@ io.on("connection", (socket) => {
       return;
     }
 
+    // For non-automated (ranked) games, also add player back to game room
+    const playerIdToUse = playerId || socket.data.playerId;
+    if (engineRoom) {
+      // Find existing player info by playerId (not socketId, since socket.id changed on reconnect)
+      let existingPlayerInfo = null;
+      for (const [_, info] of engineRoom.players.entries()) {
+        if (info.playerId === playerIdToUse) {
+          existingPlayerInfo = info;
+          break;
+        }
+      }
+      // Use deck from payload if available, otherwise from existing player info
+      const deckToUse = data?.deck ? { deck: data.deck, evoDeck: data.evoDeck } : (existingPlayerInfo?.deck);
+      engineRoom.addPlayer(socket.id, playerIdToUse, deckToUse);
+      
+      // If game state doesn't exist yet (e.g., player rejoined before game started), initialize it
+      if (engineRoom.matchMode === "ranked" && !engineRoom.state) {
+        // Check if we have 2 players now
+        if (engineRoom.players.size >= 2) {
+          // Try to get both decks for initialization
+          let hostDeck = null;
+          let opponentDeck = null;
+          
+          // Get decks from players
+          for (const [_, info] of engineRoom.players.entries()) {
+            if (info.deck) {
+              if (!hostDeck) {
+                hostDeck = info.deck;
+              } else if (!opponentDeck) {
+                opponentDeck = info.deck;
+              }
+            }
+          }
+          
+          // If we don't have both decks, try lobbyMeta as fallback
+          if (!hostDeck) {
+            const lobbyMeta = lobbyRooms.get(roomId);
+            if (lobbyMeta) hostDeck = lobbyMeta.deck;
+          }
+          
+          const normalizeDeck = (deck) => ({
+            mainDeck: deck.mainDeck || deck.deck || [],
+            evolveDeck: deck.evolveDeck || deck.evoDeck || [],
+            universe: deck.universe
+          });
+          
+          if (hostDeck && (opponentDeck || (hostDeck.mainDeck || hostDeck.deck))) {
+            // We have at least the host deck, try to initialize
+            const decks = [hostDeck, opponentDeck || hostDeck].map((deck) => ({
+              mainDeck: deck.mainDeck || deck.deck || [],
+              evolveDeck: deck.evolveDeck || deck.evoDeck || [],
+              universe: deck.universe
+            }));
+            engineRoom.deckIdentities = [hostDeck, opponentDeck || hostDeck].map((deck) =>
+              detectDeckIdentity([...(deck.mainDeck || deck.deck || []), ...(deck.evolveDeck || deck.evoDeck || [])]),
+            );
+            let state = createInitialGameState(0);
+            state = loadDecks(state, [hostDeck, opponentDeck || hostDeck].map((deck) => ({
+              mainDeck: deck.mainDeck || deck.deck || [],
+              evolveDeck: deck.evolveDeck || deck.evoDeck || [],
+              universe: deck.universe
+            })));
+            engineRoom.state = state;
+            engineRoom.seq += 1;
+            console.log('[Server] Initialized game state on rejoin for ranked game');
+          }
+        }
+      }
+    }
+
     const room = io.sockets.adapter.rooms.get(roomId);
     if (!room || !room.has(socket.id)) {
       socket.join(roomId);
       socketRoomMap.set(socket.id, roomId);
+      socket.data.room = roomId;
       socket.to(roomId).emit("online", socket.id);
       console.log(
         `[rejoin_room] ${socket.id} rejoined ${roomId} (${getConnectedCount(roomId)} clients)`,
@@ -508,13 +710,18 @@ io.on("connection", (socket) => {
   });
 
   socket.on("engine_action", ({ actionId, action }) => {
-    const room = socket.data.room;
+    let room = socket.data.room;
+    // Fallback: try to get room from socket's rooms if data.room not set
+    if (!room) {
+      const socketRooms = Array.from(socket.rooms);
+      room = socketRooms.find(r => r !== socket.id);
+    }
     if (!room) {
       socket.emit("engine_error", { actionId, error: "Not in a room" });
       return;
     }
     const gameRoom = engineRooms.get(room);
-    if (!gameRoom?.automated) {
+    if (!gameRoom || (!gameRoom.automated && gameRoom.matchMode !== "ranked")) {
       socket.emit("engine_error", {
         actionId,
         error: "Room not in Rules Enforced mode",
@@ -523,6 +730,25 @@ io.on("connection", (socket) => {
     }
     const result = gameRoom.applyPlayerAction(socket.id, { ...action, actionId });
     if (!result.ok) {
+      // Special handling for CONCEDE when there's a pending choice
+      if (action?.type === "CONCEDE" && result.error?.includes("pending choice")) {
+        console.log('[Server] CONCEDE with pending choice - forcing game end');
+        const gameRoom = engineRooms.get(room);
+        if (gameRoom && gameRoom.state) {
+          // Force the game to end with the conceding player losing
+          const playerSlot = gameRoom.getSlot(socket.id);
+          const winner = playerSlot === 0 ? 1 : 0;
+          const nextState = structuredClone(gameRoom.state);
+          nextState.winner = winner;
+          nextState.phase = "gameOver";
+          gameRoom.state = nextState;
+          gameRoom.seq += 1;
+          
+          const views = gameRoom.broadcastViews();
+          io.to(room).emit("engine_state", views);
+          return;
+        }
+      }
       socket.emit("engine_error", { actionId, error: result.error });
       return;
     }

@@ -82,8 +82,6 @@ export default function EnemyUI({ compact = false, stageScale }) {
     switch (name) {
       case "SiLong":
         return "linear-gradient(to right, rgb(252, 74, 26), rgb(247, 183, 51))";
-      case "Drache":
-        return "linear-gradient(to right, rgb(252, 74, 26), rgb(247, 183, 51))";
       case "Forte":
         return "linear-gradient(to right, rgb(252, 74, 26), rgb(247, 183, 51))";
       case "Galmieux":
@@ -98,11 +96,7 @@ export default function EnemyUI({ compact = false, stageScale }) {
         return "linear-gradient(to top, #c79081 0%, #dfa579 100%)";
       case "CC":
         return "linear-gradient(-60deg, #16a085 0%, #f4d03f 100%)";
-      case "Orchis":
-        return "linear-gradient(-60deg, #16a085 0%, #f4d03f 100%)";
       case "Sekka":
-        return "linear-gradient(-60deg, #16a085 0%, #f4d03f 100%)";
-      case "Hozumi":
         return "linear-gradient(-60deg, #16a085 0%, #f4d03f 100%)";
       case "Piercye":
         return "linear-gradient(-60deg, #16a085 0%, #f4d03f 100%)";
@@ -168,8 +162,6 @@ export default function EnemyUI({ compact = false, stageScale }) {
     switch (name) {
       case "SiLong":
         return dragon;
-      case "Drache":
-        return dragon;
       case "Forte":
         return dragon;
       case "Galmieux":
@@ -184,13 +176,9 @@ export default function EnemyUI({ compact = false, stageScale }) {
         return haven;
       case "Sekka":
         return forest;
-      case "Hozumi":
-        return forest;
       case "CC":
         return forest;
       case "Piercye":
-        return forest;
-      case "Orchis":
         return forest;
       case "Bunny":
         return sword;

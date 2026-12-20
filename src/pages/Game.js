@@ -23,10 +23,12 @@ import AutomatedControls from "../components/automated/AutomatedControls";
 import UiChromeRestore from "../components/ui/UiChromeRestore";
 import { useEngineSync } from "../components/hooks/useEngineSync";
 import { setLeader, setMatchStart } from "../redux/CardSlice";
+import { setElo, setEloChange, setShowResultScreen } from "../redux/GameStateSlice";
 import { randomLeaderForClass } from "../decks/classLeaders";
 import MatchTimer from "../components/ui/MatchTimer";
 import PregameRoll from "../components/field/PregameRoll";
 import Mulligan from "../components/field/Mulligan";
+import ResultScreen from "../components/ui/ResultScreen";
 import initialWallpaper from "../../src/assets/wallpapers/3.png";
 
 const RIGHT_CHAT_MIN_HEIGHT = 160;
@@ -78,12 +80,33 @@ export default function Game(callback) {
   const leftColRef = useRef(null);
   const [showHandEdgeOffset, setShowHandEdgeOffset] = useState(0);
   const [ready, setReady] = useState(false);
+  const [pregameActive, setPregameActive] = useState(false);
   // Start the match clock when players enter the room for a fresh game.
   // Resets happen in the CardSlice `reset` reducer on rematch.
   useEffect(() => {
     if (!location.state?.fresh) return;
     dispatch(setMatchStart(Date.now()));
   }, []);
+
+  // ELO calculation for ranked games when game ends
+  const matchMode = useSelector((s) => s.gameState.matchMode);
+  const engineWinner = useSelector((s) => s.gameState.engineWinner);
+  const playerSlot = useSelector((s) => s.gameState.playerSlot);
+  const showResultScreen = useSelector((s) => s.gameState.showResultScreen);
+  useEffect(() => {
+    console.log('[Game] ELO check:', { matchMode, engineWinner, playerSlot, showResultScreen });
+    if (matchMode === "ranked" && engineWinner !== null) {
+      console.log('[Game] Game ended, triggering ELO');
+      const isWinner = engineWinner === playerSlot;
+      const baseChange = 25;
+      const change = isWinner ? baseChange : -baseChange;
+      // Update ELO
+      const newElo = Math.max(0, 1000 + change); // Placeholder - in real impl, read from state
+      dispatch(setElo(newElo));
+      dispatch(setEloChange(change));
+      dispatch(setShowResultScreen(true));
+    }
+  }, [matchMode, engineWinner, playerSlot]);
   const [hovering, setHovering] = useState(false);
   const [previewDeck, setPreviewDeck] = useState(null);
   const [readyToPlaceOnFieldFromHand, setReadyToPlaceOnFieldFromHand] =
@@ -233,8 +256,11 @@ export default function Game(callback) {
     >
       <UiChromeRestore />
       <MatchTimer />
-      <PregameRoll />
-      <Mulligan />
+      <PregameRoll setPregameActive={setPregameActive} />
+      {!pregameActive && (
+        <>
+        <Mulligan />
+      <ResultScreen />
       {!uiChromeHidden && (
         <Selection
           setSelectedOption={setSelectedOption}
@@ -376,6 +402,7 @@ export default function Game(callback) {
           </div>
         </div>
       )}
+      </>)}
     </div>
   );
 }

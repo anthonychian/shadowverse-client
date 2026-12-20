@@ -83,7 +83,6 @@ const SANS = '"gg sans", "Noto Sans", "Segoe UI", Roboto, sans-serif';
 // badge in EnemyUI/PlayerUI). Falls back to the dragon crest like they do.
 const CLASS_LOGO = {
   SiLong: dragon,
-  Drache: dragon,
   Forte: dragon,
   Galmieux: dragon,
   Jeanne: haven,
@@ -91,10 +90,8 @@ const CLASS_LOGO = {
   Alexiel: haven,
   "Holy Saber": haven,
   Sekka: forest,
-  Hozumi: forest,
   CC: forest,
   Piercye: forest,
-  Orchis: forest,
   Bunny: sword,
   Albert: sword,
   Icy: abyss,

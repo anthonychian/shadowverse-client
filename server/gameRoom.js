@@ -15,12 +15,15 @@ class GameRoom {
     this.state = null;
     this.seq = 0;
     this.legacySnapshots = {};
+    this.matchMode = "unranked";
   }
 
-  addPlayer(socketId, playerId) {
+  addPlayer(socketId, playerId, deck = null) {
+    console.log('[GameRoom] addPlayer:', { socketId, playerId, deck: deck ? { deck: deck.deck?.length, evoDeck: deck.evoDeck?.length } : null, currentPlayers: Array.from(this.players.entries()) });
     if (playerId) {
       for (const [existingSocket, info] of this.players.entries()) {
         if (info.playerId === playerId) {
+          if (deck) info.deck = deck;
           this.players.delete(existingSocket);
           this.players.set(socketId, info);
           return info.slot;
@@ -29,7 +32,8 @@ class GameRoom {
     }
     const slot = this.players.size;
     if (slot >= 2) return null;
-    this.players.set(socketId, { playerId, slot });
+    this.players.set(socketId, { playerId, slot, deck });
+    console.log('[GameRoom] addPlayer result:', { socketId, slot, players: Array.from(this.players.entries()) });
     return slot;
   }
 
@@ -60,6 +64,7 @@ class GameRoom {
   }
 
   applyPlayerAction(socketId, action) {
+    console.log('[GameRoom] applyPlayerAction:', { socketId, players: Array.from(this.players.keys()), stateExists: !!this.state });
     const slot = this.getSlot(socketId);
     if (slot == null || !this.state) {
       return { ok: false, error: "Not in game" };
@@ -92,6 +97,7 @@ class GameRoom {
       seq: this.seq,
       phase: this.state.phase,
       winner: this.state.winner,
+      matchMode: this.matchMode,
     };
   }
 

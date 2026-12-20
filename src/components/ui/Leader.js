@@ -5,7 +5,6 @@ import { LEADER_SPINE_IDS, SVGDB_LEADER_PORTRAIT } from "./leaderIds";
 import imageSiLong from "../../assets/leaders/SiLong.png";
 import imageForte from "../../assets/leaders/Forte.png";
 import imageGalmieux from "../../assets/leaders/Galmieux.png";
-import imageDrache from "../../assets/leaders/Drache.png";
 import imageLishenna from "../../assets/leaders/Lishenna.png";
 import imageCeridwen from "../../assets/leaders/Ceridwen.png";
 import imageKuon from "../../assets/leaders/Kuon.png";
@@ -13,8 +12,6 @@ import imageDaria from "../../assets/leaders/Daria.png";
 import imageBunny from "../../assets/leaders/Bunny.png";
 import imageAlbert from "../../assets/leaders/Albert.png";
 import imageSekka from "../../assets/leaders/Sekka.png";
-import imageHozumi from "../../assets/leaders/Hozumi.png";
-import imageOrchis from "../../assets/leaders/Orchis.png";
 import imageCC from "../../assets/leaders/CC.png";
 import imageIcy from "../../assets/leaders/Icy.png";
 import imageAnisage from "../../assets/leaders/Anisage.png";
@@ -49,9 +46,6 @@ export default function Leader({
     case "SiLong":
       image = imageSiLong;
       break;
-    case "Drache":
-      image = imageDrache;
-      break;
     case "Jeanne":
       image = imageJeanne;
       break;
@@ -78,12 +72,6 @@ export default function Leader({
       break;
     case "Sekka":
       image = imageSekka;
-      break;
-    case "Hozumi":
-      image = imageHozumi;
-      break;
-    case "Orchis":
-      image = imageOrchis;
       break;
     case "CC":
       image = imageCC;

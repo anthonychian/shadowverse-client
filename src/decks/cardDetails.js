@@ -64,7 +64,115 @@ const collabClass = (name) => {
   if (/iM@S/i.test(t)) return "idolmaster";
   if (/Umamusume|Tracen Academy/i.test(t)) return "umamusume";
   if (/Granblue/i.test(t)) return "grandblue";
+  if (/Princess Connect|Priconne/i.test(t)) return "priconne";
   return null;
+};
+
+// Classes that are allowed to be mixed in ranked (collab classes + neutral)
+const RANKED_ALLOWED_MULTI_CLASSES = new Set(["vanguard", "idolmaster", "umamusume", "grandblue", "priconne", "neutral"]);
+
+// Check if a deck is valid for ranked play.
+// Ranked decks must be mono-class (single class + neutrals), unless they contain
+// collab classes (umamusume, priconne, vanguard, grandblue, idolmaster) which
+// are allowed to be mixed.
+// Uses base class (card's class field) so collab alt-arts of the same craft don't count as multi-class.
+// Also allows single-collab decks (ALL non-neutral cards share same collab trait, e.g. all Vanguard).
+export const validateRankedDeck = (cards) => {
+  const baseClassCounts = {};
+  const collabClassCounts = {};
+  let hasNonNeutral = false;
+  let totalNonNeutral = 0;
+  
+  for (const name of cards || []) {
+    const baseC = cardBaseClass(name);
+    const collabC = collabClass(name);
+    
+    if (!baseC || baseC === "neutral") continue;
+    hasNonNeutral = true;
+    totalNonNeutral++;
+    baseClassCounts[baseC] = (baseClassCounts[baseC] || 0) + 1;
+    
+    if (collabC) {
+      collabClassCounts[collabC] = (collabClassCounts[collabC] || 0) + 1;
+    }
+  }
+  if (!hasNonNeutral) return { valid: true, reason: "" }; // all neutral (edge case)
+  
+  const baseClasses = Object.keys(baseClassCounts);
+  const collabClasses = Object.keys(collabClassCounts);
+  
+  // Valid if mono base class
+  if (baseClasses.length === 1) return { valid: true, reason: "" };
+  
+  // Valid if ALL non-neutral cards share the same collab class (single-collab deck)
+  // Check: exactly one collab class AND its count equals total non-neutral cards
+  if (collabClasses.length === 1 && collabClassCounts[collabClasses[0]] === totalNonNeutral) {
+    return { valid: true, reason: "" };
+  }
+  
+  // Valid if all non-neutral classes are allowed multi-classes (collab classes)
+  const allAllowed = baseClasses.every(c => RANKED_ALLOWED_MULTI_CLASSES.has(c));
+  if (allAllowed) return { valid: true, reason: "" };
+  
+  // Multi-class with non-collab classes - invalid for ranked
+  const classList = baseClasses.map(c => c.charAt(0).toUpperCase() + c.slice(1)).join(", ");
+  return { valid: false, reason: `Multi-class deck (${classList}) not allowed in ranked. Only collab classes (Vanguard, Idolmaster, Umamusume, Granblue, Priconne) may mix.` };
+};
+
+// Debug: get validation details for a deck
+export const debugValidateRankedDeck = (cards) => {
+  const baseClassCounts = {};
+  const collabClassCounts = {};
+  let hasNonNeutral = false;
+  let totalNonNeutral = 0;
+  
+  for (const name of cards || []) {
+    const baseC = cardBaseClass(name);
+    const collabC = collabClass(name);
+    
+    if (!baseC || baseC === "neutral") continue;
+    hasNonNeutral = true;
+    totalNonNeutral++;
+    baseClassCounts[baseC] = (baseClassCounts[baseC] || 0) + 1;
+    
+    if (collabC) {
+      collabClassCounts[collabC] = (collabClassCounts[collabC] || 0) + 1;
+    }
+  }
+  if (!hasNonNeutral) return { valid: true, reason: "all neutral", baseClasses: [], collabClasses: [], baseClassCounts: {}, collabClassCounts: {}, totalNonNeutral: 0 };
+  
+  const baseClasses = Object.keys(baseClassCounts);
+  const collabClasses = Object.keys(collabClassCounts);
+  
+  if (baseClasses.length === 1) return { valid: true, reason: "mono base class", baseClasses, collabClasses, baseClassCounts, collabClassCounts, totalNonNeutral };
+  
+  if (collabClasses.length === 1 && collabClassCounts[collabClasses[0]] === totalNonNeutral) {
+    return { valid: true, reason: "single collab (all cards)", baseClasses, collabClasses, baseClassCounts, collabClassCounts, totalNonNeutral };
+  }
+  
+  const allAllowed = baseClasses.every(c => RANKED_ALLOWED_MULTI_CLASSES.has(c));
+  if (allAllowed) return { valid: true, reason: "all allowed multi", baseClasses, collabClasses, baseClassCounts, collabClassCounts, totalNonNeutral };
+  
+  const classList = baseClasses.map(c => c.charAt(0).toUpperCase() + c.slice(1)).join(", ");
+  return { valid: false, reason: `Multi-class deck (${classList}) not allowed in ranked. Only collab classes (Vanguard, Idolmaster, Umamusume, Granblue, Priconne) may mix.`, baseClasses, collabClasses, baseClassCounts, collabClassCounts, totalNonNeutral };
+};
+
+// Debug: get class breakdown for a deck (using cardClass with collab detection)
+export const debugDeckClasses = (cards) => {
+  const classCounts = {};
+  for (const name of cards || []) {
+    const c = cardClass(name);
+    if (!c) continue;
+    classCounts[c] = (classCounts[c] || 0) + 1;
+  }
+  return classCounts;
+};
+
+// Get base class (from card's class field) without collab detection.
+// Used for ranked validation so collab alt-arts of the same craft don't count as multi-class.
+export const cardBaseClass = (name) => {
+  const d = lookup(name);
+  return (d && d.class) || "";
 };
 
 // A card's class for deck-identity purposes: its collab class if it is a collab

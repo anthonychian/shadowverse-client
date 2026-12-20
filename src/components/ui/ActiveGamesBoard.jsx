@@ -39,7 +39,7 @@ const panelText = {
   fontFamily: "Noto Serif JP, serif",
 };
 
-function GameRow({ icon, name, code, players, right }) {
+function GameRow({ icon, name, code, players, right, matchMode }) {
   return (
     <div
       style={{
@@ -100,7 +100,43 @@ function GameRow({ icon, name, code, players, right }) {
           #{code} · {players}/2 players
         </div>
       </div>
-      <div style={{ flexShrink: 0 }}>{right}</div>
+      <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: "0.4em" }}>
+        {matchMode === "ranked" && (
+          <span
+            style={{
+              fontSize: 10,
+              fontFamily: "Share Tech Mono, monospace",
+              color: "#ffb440",
+              background: "rgba(255, 180, 64, 0.15)",
+              border: "1px solid rgba(255, 180, 64, 0.4)",
+              borderRadius: "4px",
+              padding: "1px 6px",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+            }}
+          >
+            🏆 Ranked
+          </span>
+        )}
+        {matchMode === "unranked" && (
+          <span
+            style={{
+              fontSize: 10,
+              fontFamily: "Share Tech Mono, monospace",
+              color: "#8cdcff",
+              background: "rgba(140, 220, 255, 0.15)",
+              border: "1px solid rgba(140, 220, 255, 0.4)",
+              borderRadius: "4px",
+              padding: "1px 6px",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+            }}
+          >
+            🎮 Unranked
+          </span>
+        )}
+        {right}
+      </div>
     </div>
   );
 }
@@ -233,122 +269,124 @@ export default function ActiveGamesBoard({
     });
 
     const listItems = [];
-    if (reconnectRoom) {
-      listItems.push(sectionLabel("RECONNECT", "reconnect-label"));
-      listItems.push({
-        key: "reconnect",
-        node: (
-          <GameRow
-              icon={null}
-              name="Your game in progress"
-              code={reconnectRoom}
-              players={1}
-              right={
-                <Button
-                  size="small"
-                  onClick={() => onReconnect?.(reconnectRoom)}
-                  sx={{
-                    minWidth: 0,
-                    fontFamily: "Noto Serif JP, serif",
-                    fontSize: 13,
-                    fontWeight: "bold",
-                    textTransform: "none",
-                    color: "#0a0e14",
-                    backgroundColor: "#f0c674",
-                    borderRadius: "6px",
-                    px: 1.5,
-                    "&:hover": {
-                      backgroundColor: "#f6d790",
-                      boxShadow: "0 0 12px rgba(240, 198, 116, 0.8)",
-                    },
-                  }}
-                >
-                  Reconnect
-                </Button>
-              }
-            />
-        ),
-      });
-    }
-    if (myRoom) {
-      listItems.push(sectionLabel("YOUR ROOM", "mine-label"));
-      listItems.push({
-        key: "mine",
-        node: (
-          <GameRow
-              icon={classIcon(myRoom.deckClass)}
-              name={`${myRoom.hostName || "You"} (you)`}
-              code={myRoom.roomId}
-              players={1}
-              right={
-                <div style={{ display: "flex", alignItems: "center", gap: "0.4em" }}>
+      if (reconnectRoom) {
+        listItems.push(sectionLabel("RECONNECT", "reconnect-label"));
+        listItems.push({
+          key: "reconnect",
+          node: (
+            <GameRow
+                icon={null}
+                name="Your game in progress"
+                code={reconnectRoom}
+                players={1}
+                matchMode="unranked"
+                right={
                   <Button
                     size="small"
-                    onClick={copyRoomCode}
+                    onClick={() => onReconnect?.(reconnectRoom)}
                     sx={{
                       minWidth: 0,
-                      fontFamily: "Share Tech Mono, monospace",
-                      fontSize: 11,
-                      textTransform: "none",
-                      color: copied ? "#7ee2a8" : "#48abe0",
-                      border: "1px solid",
-                      borderColor: copied
-                        ? "rgba(126, 226, 168, 0.6)"
-                        : "rgba(72, 171, 224, 0.6)",
-                      borderRadius: "6px",
-                      px: 1,
-                      "&:hover": {
-                        backgroundColor: "rgba(72, 171, 224, 0.15)",
-                      },
-                    }}
-                  >
-                    {copied ? "Copied!" : "Copy"}
-                  </Button>
-                  <Button
-                    size="small"
-                    onClick={() => onTogglePrivacy?.(!myRoom.isPrivate)}
-                    sx={{
-                      minWidth: 0,
-                      fontFamily: "Share Tech Mono, monospace",
-                      fontSize: 11,
-                      textTransform: "none",
-                      color: myRoom.isPrivate ? "#f0c674" : "#48abe0",
-                      border: "1px solid",
-                      borderColor: myRoom.isPrivate
-                        ? "rgba(240, 198, 116, 0.6)"
-                        : "rgba(72, 171, 224, 0.6)",
-                      borderRadius: "6px",
-                      px: 1,
-                    }}
-                  >
-                    {myRoom.isPrivate ? "Private" : "Public"}
-                  </Button>
-                  <Button
-                    size="small"
-                    onClick={() => onCloseRoom?.()}
-                    aria-label="Close room"
-                    sx={{
-                      minWidth: 0,
-                      fontFamily: "Share Tech Mono, monospace",
+                      fontFamily: "Noto Serif JP, serif",
                       fontSize: 13,
-                      lineHeight: 1,
+                      fontWeight: "bold",
                       textTransform: "none",
-                      color: "#e06a6a",
-                      border: "1px solid rgba(224, 106, 106, 0.6)",
+                      color: "#0a0e14",
+                      backgroundColor: "#f0c674",
                       borderRadius: "6px",
-                      px: 0.8,
+                      px: 1.5,
                       "&:hover": {
-                        backgroundColor: "rgba(224, 106, 106, 0.15)",
+                        backgroundColor: "#f6d790",
+                        boxShadow: "0 0 12px rgba(240, 198, 116, 0.8)",
                       },
                     }}
                   >
-                    ✕
+                    Reconnect
                   </Button>
-                </div>
-              }
-            />
-        ),
-      });
+                }
+              />
+          ),
+        });
+      }
+      if (myRoom) {
+        listItems.push(sectionLabel("YOUR ROOM", "mine-label"));
+        listItems.push({
+          key: "mine",
+          node: (
+            <GameRow
+                icon={classIcon(myRoom.deckClass)}
+                name={`${myRoom.hostName || "You"} (you)`}
+                code={myRoom.roomId}
+                players={1}
+                matchMode={myRoom.matchMode || "unranked"}
+                right={
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.4em" }}>
+                    <Button
+                      size="small"
+                      onClick={copyRoomCode}
+                      sx={{
+                        minWidth: 0,
+                        fontFamily: "Share Tech Mono, monospace",
+                        fontSize: 11,
+                        textTransform: "none",
+                        color: copied ? "#7ee2a8" : "#48abe0",
+                        border: "1px solid",
+                        borderColor: copied
+                          ? "rgba(126, 226, 168, 0.6)"
+                          : "rgba(72, 171, 224, 0.6)",
+                        borderRadius: "6px",
+                        px: 1,
+                        "&:hover": {
+                          backgroundColor: "rgba(72, 171, 224, 0.15)",
+                        },
+                      }}
+                    >
+                      {copied ? "Copied!" : "Copy"}
+                    </Button>
+                    <Button
+                      size="small"
+                      onClick={() => onTogglePrivacy?.(!myRoom.isPrivate)}
+                      sx={{
+                        minWidth: 0,
+                        fontFamily: "Share Tech Mono, monospace",
+                        fontSize: 11,
+                        textTransform: "none",
+                        color: myRoom.isPrivate ? "#f0c674" : "#48abe0",
+                        border: "1px solid",
+                        borderColor: myRoom.isPrivate
+                          ? "rgba(240, 198, 116, 0.6)"
+                          : "rgba(72, 171, 224, 0.6)",
+                        borderRadius: "6px",
+                        px: 1,
+                      }}
+                    >
+                      {myRoom.isPrivate ? "Private" : "Public"}
+                    </Button>
+                    <Button
+                      size="small"
+                      onClick={() => onCloseRoom?.()}
+                      aria-label="Close room"
+                      sx={{
+                        minWidth: 0,
+                        fontFamily: "Share Tech Mono, monospace",
+                        fontSize: 13,
+                        lineHeight: 1,
+                        textTransform: "none",
+                        color: "#e06a6a",
+                        border: "1px solid rgba(224, 106, 106, 0.6)",
+                        borderRadius: "6px",
+                        px: 0.8,
+                        "&:hover": {
+                          backgroundColor: "rgba(224, 106, 106, 0.15)",
+                        },
+                      }}
+                    >
+                      ✕
+                    </Button>
+                  </div>
+                }
+              />
+          ),
+        });
       listItems.push(sectionLabel("PUBLIC", "public-label"));
     }
 
@@ -386,10 +424,11 @@ export default function ActiveGamesBoard({
               name={room.hostName || "Anonymous"}
               code={room.roomId}
               players={room.players}
+              matchMode={room.matchMode || "unranked"}
               right={
                 <Button
                   size="small"
-                  onClick={() => onJoin?.(room.roomId)}
+                  onClick={() => onJoin?.(room)}
                   sx={{
                     minWidth: 0,
                     fontFamily: "Noto Serif JP, serif",

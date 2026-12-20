@@ -189,6 +189,7 @@ export function engineViewToRedux(view, playerSlot) {
     superEvoActive: canSuperEvolveNow(view.state, self),
     enemySuperEvoActive: canSuperEvolveNow(view.state, enemy),
     instanceMap: buildInstanceMap(ps),
+    winner: view.state.winner ?? null,
   };
 }
 

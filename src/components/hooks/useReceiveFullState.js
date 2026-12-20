@@ -86,7 +86,9 @@ const applyEnemyState = (dispatch, s) => {
   if (s.pregameEnemyRoll?.owner !== undefined) {
     dispatch(setPregameEnemyRoll(s.pregameEnemyRoll));
   }
-  if (s.firstPlayer === "self" || s.firstPlayer === "enemy") {
+  // Don't restore firstPlayer from a previous game during a new game
+  // (pregameRound === 0 means the match just reset via rematch).
+  if ((s.firstPlayer === "self" || s.firstPlayer === "enemy") && s.pregameRound > 0) {
     dispatch(syncFirstPlayerFromEnemy(s.firstPlayer));
   }
   if (s.mulliganDone === true) dispatch(receiveMulliganDone(true));

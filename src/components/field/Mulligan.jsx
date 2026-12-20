@@ -8,6 +8,7 @@ import {
   reorderMulliganHand,
 } from "../../redux/CardSlice";
 import { artImage, artThumb } from "../../decks/getCards";
+import CardInspector from "../deckbuilder/CardInspector";
 
 const RESEND_MS = 2000;
 
@@ -34,6 +35,7 @@ export default function Mulligan() {
   const openingHandDealt = useSelector((s) => s.card.openingHandDealt);
   const mulliganDone = useSelector((s) => s.card.mulliganDone);
   const enemyMulliganDone = useSelector((s) => s.card.enemyMulliganDone);
+  const enemyMulliganKept = useSelector((s) => s.card.enemyMulliganKept);
   const mulliganAck = useSelector((s) => s.card.mulliganAck);
   const hand = useSelector((s) => s.card.hand);
   const deck = useSelector((s) => s.card.deck);
@@ -41,6 +43,8 @@ export default function Mulligan() {
   const myArt = useSelector((s) => s.card.myArt);
   // Hand indices in the order the player clicked them; 1 = first card.
   const [clickedOrder, setClickedOrder] = useState([]);
+  // Index of the card currently being hovered over, for preview display.
+  const [hoveredCardIdx, setHoveredCardIdx] = useState(null);
 
   useEffect(() => {
     setClickedOrder([]);
@@ -104,7 +108,10 @@ export default function Mulligan() {
   if (!inMulligan) return null;
 
   const matchesFirst = firstPlayer === "self";
-  const canChoose = !mulliganDone && (matchesFirst || enemyMulliganDone);
+  // Player 2 may only choose after Player 1 has fully completed their mulligan.
+  // enemyMulliganKept !== null is a stronger signal than enemyMulliganDone alone,
+  // guarding against brief flashes from stale or out-of-order state updates.
+  const canChoose = !mulliganDone && (matchesFirst || (enemyMulliganDone && enemyMulliganKept !== null));
   const canReorder = !mulliganDone;
 
   return createPortal(
@@ -160,6 +167,8 @@ export default function Mulligan() {
                   onClick={() => {
                     if (canReorder) toggleCardOrder(i);
                   }}
+                  onMouseEnter={() => setHoveredCardIdx(i)}
+                  onMouseLeave={() => setHoveredCardIdx(null)}
                   style={{
                     position: "relative",
                     width: "clamp(150px, 18vw, 230px)",
@@ -235,6 +244,62 @@ export default function Mulligan() {
               })}
             </div>
 
+            {hoveredCardIdx !== null && (
+              <div
+                style={{
+                  position: "fixed",
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  // right: 0,
+                  zIndex: 99999,
+                  pointerEvents: "none",
+                  background:
+                    "linear-gradient(180deg, rgba(30,36,47,0.99) 0%, rgba(18,22,30,0.99) 100%)",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    flex: 1,
+                    minHeight: 0,
+                    padding: "17px 19px",
+                    boxSizing: "border-box",
+                    display: "flex",
+                    flexDirection: "column",
+                  }}
+                >
+                  <div
+                    style={{
+                      flex: 1,
+                      minHeight: 0,
+                      width: "600px",
+                      marginLeft: 0,
+                      display: "flex",
+                      flexDirection: "column",
+                      overflow: "hidden",
+                      maxHeight: "calc(100vh - 38px)",
+                      flexShrink: 0,
+                      flexGrow: 0,
+                      textAlign: "left",
+                    }}
+                  >
+                    <CardInspector
+                      name={hand[hoveredCardIdx]}
+                      cardNo={myArt[hand[hoveredCardIdx]]}
+                      readOnly
+                      imageMaxHeight="46vh"
+                      fitEffect
+                      gameStyle
+                      nameScale={1.1}
+                      effectScale={1.1}
+                      effectPadding="17px 19px"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
             {canChoose ? (
               <>
                 <div style={{ fontSize: 14, color: "#cfd8e3" }}>
@@ -264,6 +329,19 @@ export default function Mulligan() {
                     Mulligan
                   </button>
                 </div>
+                {firstPlayer === "enemy" && enemyMulliganKept !== null && (
+                  <div
+                    style={{
+                      marginTop: 10,
+                      fontSize: 13,
+                      color: enemyMulliganKept ? "#4ade80" : "#f87171",
+                      fontWeight: 600,
+                    }}
+                  >
+                    Player 1 {enemyMulliganKept ? "kept" : "mulliganed"} their
+                    opening hand.
+                  </div>
+                )}
                 {firstPlayer === "enemy" && (
                   <div
                     style={{

@@ -2,11 +2,12 @@ import { useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { socket } from "../../sockets";
 import { applyEnginePayload } from "../../engine/sync";
-import { setGameMode } from "../../redux/GameStateSlice";
+import { setGameMode, setPlayerSlot } from "../../redux/GameStateSlice";
 
 export function useEngineSync() {
   const dispatch = useDispatch();
   const gameMode = useSelector((s) => s.gameState.gameMode);
+  const matchMode = useSelector((s) => s.gameState.matchMode);
   const playerSlot = useSelector((s) => s.gameState.playerSlot);
 
   const applyView = useCallback(
@@ -20,13 +21,24 @@ export function useEngineSync() {
     dispatch(setGameMode("manual"));
   }, [dispatch]);
 
-  useEffect(() => {
-    if (gameMode !== "automated") return;
+  // Connect to authoritative server for both automated and ranked games
+  const isAuthoritative = gameMode === "automated" || matchMode === "ranked";
 
-    const onBroadcast = (views) => applyView(views);
+  useEffect(() => {
+    if (!isAuthoritative) return;
+
+    const onBroadcast = (views) => {
+      console.log('[useEngineSync] engine_state broadcast:', views?.winner, views?.phase, views);
+      applyView(views);
+    };
     const onPlayerView = (view) => applyView(view);
     const onJoined = ({ slot, automated, serverMode }) => {
-      if (!automated) return;
+      if (!automated) {
+        // For ranked games, set the player slot from the joined event
+        console.log('[useEngineSync] Joined ranked game with slot:', slot);
+        dispatch(setPlayerSlot(slot));
+        return;
+      }
       if (serverMode !== "authoritative") {
         console.warn(
           "Connected server does not support Rules Enforced mode. Run: npm run server",
@@ -50,10 +62,11 @@ export function useEngineSync() {
       socket.off("joined", onJoined);
       socket.off("engine_error", onError);
     };
-  }, [gameMode, applyView]);
+  }, [isAuthoritative, applyView]);
 
   const sendAction = useCallback((action) => {
     const actionId = crypto.randomUUID();
+    console.log('[Client] Sending engine_action:', { actionId, actionType: action?.type, socketConnected: socket.connected, socketId: socket.id });
     socket.emit("engine_action", { actionId, action });
     return actionId;
   }, []);
