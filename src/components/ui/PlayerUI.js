@@ -189,10 +189,6 @@ export default function PlayerUI({ name, compact = false, stageScale }) {
         return abyss;
       case "Vania":
         return abyss;
-      case "Anisage":
-        return abyss;
-      case "Vania":
-        return abyss;
       case "Mono":
         return abyss;
       case "Amy":

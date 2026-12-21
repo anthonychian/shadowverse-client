@@ -402,6 +402,8 @@ console.log("[PregameRoll] render:", {
             );
           }
           break;
+        default:
+          break;
       }
     };
     socket.on("receive msg", onMessage);

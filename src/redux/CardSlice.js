@@ -4156,9 +4156,8 @@ export const CardSlice = createSlice({
       }
       if (
         !wasJustReset &&
-        s.pregameMyRoll !== undefined ||
-        !wasJustReset &&
-        s.pregameEnemyRoll !== undefined
+        (s.pregameMyRoll !== undefined ||
+          s.pregameEnemyRoll !== undefined)
       ) {
         const rolls = [s.pregameMyRoll, s.pregameEnemyRoll].filter(Boolean);
         const tagged = rolls.filter((r) => typeof r.owner === "string");
