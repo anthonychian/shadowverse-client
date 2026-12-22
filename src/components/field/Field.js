@@ -365,6 +365,7 @@ export default function Field({
   const playerSlot = useSelector((state) => state.gameState.playerSlot);
   const reduxFirstPlayer = useSelector((state) => state.card.firstPlayer);
   const reduxMulliganDone = useSelector((state) => state.card.mulliganDone);
+
   const { sendAction } = useEngineSync();
   const chromeVisible = useUiChromeVisible();
   const enemyCardModalOpen = useUiModalOpen(reduxShowEnemyCard);

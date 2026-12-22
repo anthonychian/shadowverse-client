@@ -1,9 +1,15 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { setEnemyDice } from "../../redux/CardSlice";
-import { onDiceRoll } from "./diceBus";
+import { getSavedRoom } from "../../sockets";
+import {
+  onDiceRoll,
+  clearPendingRoll,
+  getPendingRoll,
+  savePendingRoll,
+} from "./diceBus";
 
 // A modern dice toss shown to both players: the die tumbles in from the side,
 // settles in the centre showing the rolled value, then fades. The result is
@@ -95,18 +101,40 @@ export default function DiceRoll() {
   const [items, setItems] = useState([]);
   const dispatch = useDispatch();
   const enemyDice = useSelector((s) => s.card.enemyDice);
+  const reduxRoom = useSelector((s) => s.card.room);
   const idRef = useRef(0);
   const timersRef = useRef([]);
 
+  // Resolve room from Redux, falling back to sessionStorage so we can read
+  // persisted state even before Redux is re-hydrated after a refresh.
+  const room = reduxRoom || getSavedRoom();
+
   // Add a toss; schedule its own removal via a ref-held timer so re-renders
-  // never clear it (timers are only flushed on unmount).
-  const pushRoll = useCallback((value) => {
-    const id = ++idRef.current;
-    setItems((cur) => [...cur, { id, value }]);
-    timersRef.current.push(
-      setTimeout(() => setItems((cur) => cur.filter((i) => i.id !== id)), LIFETIME + 120),
-    );
-  }, []);
+  // never clear it (timers are only flushed on unmount). Persist the result so
+  // a page refresh mid-toss re-shows the same roll instead of re-rolling or
+  // showing nothing; the entry is cleared once the toss finishes.
+  const pushRoll = useCallback(
+    (value, { persist = true, id } = {}) => {
+      const rollId = id ?? ++idRef.current;
+      setItems((cur) => [...cur, { id: rollId, value }]);
+      if (persist) savePendingRoll(room, value, rollId);
+      timersRef.current.push(
+        setTimeout(() => {
+          setItems((cur) => cur.filter((i) => i.id !== rollId));
+          clearPendingRoll(room, rollId);
+        }, LIFETIME + 120),
+      );
+    },
+    [room],
+  );
+
+  // Restore a roll that was in flight before a refresh, showing it once.
+  useLayoutEffect(() => {
+    const pending = getPendingRoll(room);
+    if (!pending) return;
+    clearPendingRoll(room);
+    pushRoll(pending.value, { persist: false });
+  }, [room, pushRoll]);
 
   // Local rolls (this player pressed the dice button).
   useEffect(() => {
@@ -122,8 +150,16 @@ export default function DiceRoll() {
     dispatch(setEnemyDice({ show: false, roll: enemyDice.roll }));
   }, [enemyDice, dispatch, pushRoll]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => () => timersRef.current.forEach(clearTimeout), []);
+  // Flush timers on unmount. Do NOT clear sessionStorage here: it must survive
+  // a page refresh so the in-flight roll can be restored. The toss-completion
+  // timer (above) clears its own entry once the roll finishes, so a stale
+  // result never lingers into a new game.
+  useEffect(
+    () => () => {
+      timersRef.current.forEach(clearTimeout);
+    },
+    [],
+  );
 
   if (items.length === 0) return null;
   return createPortal(

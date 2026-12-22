@@ -6,13 +6,21 @@ import { socket, playerId } from "../../sockets";
 import {
   advancePregameRound,
   chooseFirstPlayer,
+  restorePregameRolls,
   rollPregameDice,
   setEnemyDeckClass,
   setEnemyIdentity,
   setEnemyLeader,
 } from "../../redux/CardSlice";
 import { resetEngine } from "../../redux/GameStateSlice";
+import { getSavedRoom, getSavedState } from "../../sockets";
 import { DiceFace } from "./DiceRoll";
+import {
+  savePregameState,
+  getPregameState,
+  clearPregameState,
+  clearPendingRoll,
+} from "./diceBus";
 import Leader from "../ui/Leader";
 import PregameAnimation from "../reactbits/PregameAnimation";
 import sword from "../../assets/logo/sword.png";
@@ -244,7 +252,8 @@ export default function PregameRoll({ setPregameActive }) {
   const dispatch = useDispatch();
   const gameMode = useSelector((s) => s.gameState.gameMode);
   const automated = gameMode === "automated";
-  const room = useSelector((s) => s.card.room);
+  const reduxRoom = useSelector((s) => s.card.room);
+  const room = reduxRoom || getSavedRoom();
   const pregameRound = useSelector((s) => s.card.pregameRound);
   const myRoll = useSelector((s) => s.card.pregameMyRoll);
   const enemyRoll = useSelector((s) => s.card.pregameEnemyRoll);
@@ -258,8 +267,38 @@ export default function PregameRoll({ setPregameActive }) {
   const myName = useSelector((s) => s.card.myName);
   const myAvatar = useSelector((s) => s.card.myAvatar);
 
-const active = !automated && !!room && !firstPlayer;
-const [animationDone, setAnimationDone] = useState(false);
+  // Ref that always holds the latest myRoll so the 4s fallback timer doesn't
+  // roll a fresh random dice on refresh using a stale closure (myRoll=null
+  // from the render before the restore effect runs).
+  const myRollRef = useRef(myRoll);
+  useEffect(() => {
+    myRollRef.current = myRoll;
+  });
+
+  // Read firstPlayer from persisted session state during render so a refresh
+  // during mulligan skips straight to the mulligan screen instead of flashing
+  // the dice roll screen while the restore effect updates Redux. Checks only
+  // the current room's keys so stale keys from previous games don't block a
+  // fresh game.
+  const persistedFirstPlayer = (() => {
+    if (!room) return null;
+    const stored = getPregameState(room);
+    const fp = stored && stored.firstPlayer;
+    if (fp === "self" || fp === "enemy") return fp;
+    const saved = getSavedState(room);
+    const savedFp = saved && saved.firstPlayer;
+    if (savedFp === "self" || savedFp === "enemy") return savedFp;
+    return null;
+  })();
+
+  const active = !automated && !!room && !firstPlayer && !persistedFirstPlayer;
+  const [animationDone, setAnimationDone] = useState(() => {
+    const stored = getPregameState(room);
+    return !!(stored && stored.animationDone === true);
+  });
+  // Bump to recompute `active` after the persisted pregame state is cleared
+  // on a rematch (clearing sessionStorage alone doesn't trigger a render).
+  const [, setPregameResetTick] = useState(0);
 const showAnimation = active && !animationDone;
 const pregameInitializedRef = useRef(false);
 const prevFirstPlayerRef = useRef(firstPlayer);
@@ -275,21 +314,39 @@ useEffect(() => {
 // When pregame becomes active with no firstPlayer decided yet, reset the
 // animation so the VS screen and dice roll always show for the new game.
 useEffect(() => {
-    const firstPlayerJustChangedToNull = prevFirstPlayerRef.current !== null && firstPlayer === null;
+    // Only treat as a rematch if firstPlayer was genuinely decided in this
+    // session ("self"/"enemy"), not on a fresh page load where the ref starts
+    // undefined. Otherwise a refresh would wipe the in-flight pregame rolls.
+    const firstPlayerJustChangedToNull =
+      (prevFirstPlayerRef.current === "self" ||
+        prevFirstPlayerRef.current === "enemy") &&
+      firstPlayer === null;
     prevFirstPlayerRef.current = firstPlayer;
 
     if (firstPlayerJustChangedToNull) {
       // Rematch: firstPlayer went from non-null to null
       pregameInitializedRef.current = false;
+      // Clear old session state from the previous game so the rematch starts
+      // fresh with a new animation and dice roll.
+      clearPregameState(room);
+      setPregameResetTick((n) => n + 1);
     }
 
     if (active && firstPlayer === null && !pregameInitializedRef.current) {
       pregameInitializedRef.current = true;
-      console.log("[PregameRoll] RESET EFFECT: active && firstPlayer === null -> resetting animation");
-      setAnimationDone(false);
-      // Clear any stale result screen state from the previous game so it
-      // doesn't reappear during the new game's dice/mulligan phase.
-      dispatch(resetEngine());
+      const persisted = getPregameState(room);
+      if (!persisted) {
+        // Genuine new game with no persisted rolls: reset and animate.
+        console.log("[PregameRoll] RESET EFFECT: new game -> resetting animation");
+        setAnimationDone(false);
+        // Clear any stale result screen state from the previous game so it
+        // doesn't reappear during the new game's dice/mulligan phase.
+        dispatch(resetEngine());
+      }
+      // If persisted state exists (refresh during dice/mulligan), leave
+      // animationDone as-is (lazy-init to true from sessionStorage) so the
+      // refresh does not re-animate or re-roll; the restore effect below
+      // reapplies the saved rolls.
     }
   }, [active, firstPlayer, dispatch]);
 
@@ -450,17 +507,72 @@ console.log("[PregameRoll] render:", {
       const timer = setTimeout(() => {
         console.log("[PregameRoll] FALLBACK TIMER: fired after 4s");
         setAnimationDone(true);
-        if (!myRoll) {
+        if (!myRollRef.current) {
           const value = 1 + Math.floor(Math.random() * 6);
           console.log("[PregameRoll] FALLBACK TIMER: rolling dice, value=", value);
           dispatch(rollPregameDice({ round: pregameRound, value }));
         } else {
-          console.log("[PregameRoll] FALLBACK TIMER: NOT rolling (myRoll=", myRoll, ")");
+          console.log("[PregameRoll] FALLBACK TIMER: NOT rolling (myRoll=", myRollRef.current, ")");
         }
       }, 4000);
       return () => clearTimeout(timer);
     }
   }, [active, pregameRound]);
+
+  // Persist pregame roll state so a page refresh does not change the dice
+  // values or generate a new roll. AnimationDone is persisted so a refresh
+  // during the dice roll or mulligan does not replay the pregame animation.
+  // Cleared once the game properly starts (handleAnimationComplete clears it
+  // before a new game's animation plays).
+  // Avoid saving initial empty state so we never clobber stored values before
+  // the restore effect can read them.
+  useEffect(() => {
+    if (!room) return;
+    if (!myRoll && !enemyRoll && !firstPlayer && !firstPlayerAck) return;
+    savePregameState(room, {
+      pregameRound,
+      pregameMyRoll: myRoll,
+      pregameEnemyRoll: enemyRoll,
+      firstPlayer,
+      firstPlayerAck,
+      animationDone,
+    });
+  }, [room, pregameRound, myRoll, enemyRoll, firstPlayer, firstPlayerAck, animationDone]);
+
+  // Clear the pending dice roll once firstPlayer is decided, so a refresh
+  // during mulligan skips the dice roll screen entirely. DiceRoll's restore
+  // effect reads sv_dice_roll: — once we're past the dice phase there's
+  // nothing left to restore.
+  useEffect(() => {
+    if (room && firstPlayer) {
+      clearPendingRoll(room);
+    }
+  }, [room, firstPlayer]);
+
+  // Restore pregame rolls after a refresh so the dice values do not change
+  // and no new roll is generated. Also restores a decided firstPlayer so a
+  // refresh during mulligan goes straight back to the Mulligan screen.
+  useEffect(() => {
+    if (!room || firstPlayer || myRoll) return;
+    const stored = getPregameState(room);
+    if (!stored || typeof stored.pregameRound !== "number") return;
+    const { pregameMyRoll, pregameEnemyRoll } = stored;
+    const decided =
+      stored.firstPlayer === "self" || stored.firstPlayer === "enemy";
+    // Ignore stale snapshots from earlier rounds of a previous game unless the
+    // snapshot already carries the decided first player.
+    if (!decided && stored.pregameRound !== 0) return;
+    if (!decided && !pregameMyRoll && !pregameEnemyRoll) return;
+    dispatch(
+      restorePregameRolls({
+        pregameRound: stored.pregameRound,
+        pregameMyRoll,
+        pregameEnemyRoll,
+        firstPlayer: stored.firstPlayer,
+        firstPlayerAck: stored.firstPlayerAck,
+      }),
+    );
+  }, [room, firstPlayer, myRoll, dispatch]);
 
   if (!active) return null;
 

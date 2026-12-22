@@ -60,6 +60,7 @@ function ResultScreen() {
   const matchStartEpoch = useSelector((s) => s.card.matchStartEpoch);
   const engineWinnerEpoch = useSelector((s) => s.gameState.engineWinnerEpoch);
   const gameEndedBySurrender = useSelector((s) => s.card.gameEndedBySurrender);
+  const mulliganDone = useSelector((s) => s.card.mulliganDone);
 
   const resultShownRef = useRef(false);
 
@@ -93,19 +94,22 @@ function ResultScreen() {
   // Close the result screen immediately when the local player requests a
   // rematch, so the modal dismisses before any socket echo or opponent
   // acceptance can re-trigger it.
+  // Guard with mulliganDone to avoid firing on stale flags during initial game start.
   useEffect(() => {
+    if (!mulliganDone) return;
     if (rematchStatus) {
       dispatch(setShowResultScreen(false));
     }
-  }, [rematchStatus, dispatch]);
+  }, [rematchStatus, mulliganDone, dispatch]);
 
   // Close the result screen once both players have accepted rematch, so the
   // new pregame animation can render without the result overlay blocking it.
   useEffect(() => {
+    if (!mulliganDone) return;
     if (rematchStatus && enemyRematchStatus) {
       dispatch(setShowResultScreen(false));
     }
-  }, [rematchStatus, enemyRematchStatus, dispatch]);
+  }, [rematchStatus, enemyRematchStatus, mulliganDone, dispatch]);
 
   // Casual/unranked games never show a victory/defeat screen.
   if (matchMode !== "ranked" || !showResultScreen) return null;

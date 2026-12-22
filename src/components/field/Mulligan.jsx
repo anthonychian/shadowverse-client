@@ -58,12 +58,17 @@ export default function Mulligan() {
 
   const handleKeep = () => {
     if (clickedOrder.length > 0) {
-      const rest = hand
-        .map((_, i) => i)
-        .filter((i) => !clickedOrder.includes(i));
-      dispatch(reorderMulliganHand([...clickedOrder, ...rest]));
+      const orderedIndices = [
+        ...clickedOrder,
+        ...hand.map((_, i) => i).filter((i) => !clickedOrder.includes(i)),
+      ];
+      dispatch(reorderMulliganHand(orderedIndices));
     }
     dispatch(confirmMulligan(false));
+  };
+
+  const handleMulligan = () => {
+    dispatch(confirmMulligan({ redraw: true, mulliganIndices: clickedOrder }));
   };
 
   useEffect(() => {
@@ -109,9 +114,10 @@ export default function Mulligan() {
 
   const matchesFirst = firstPlayer === "self";
   // Player 2 may only choose after Player 1 has fully completed their mulligan.
-  // enemyMulliganKept !== null is a stronger signal than enemyMulliganDone alone,
-  // guarding against brief flashes from stale or out-of-order state updates.
-  const canChoose = !mulliganDone && (matchesFirst || (enemyMulliganDone && enemyMulliganKept !== null));
+  // enemyMulliganDone is reset per game (and receiveMulliganDone ignores
+  // updates until the opening hand is dealt), so it's safe to rely on it even
+  // if the optional kept/mulliganed label data wasn't restored after a refresh.
+  const canChoose = !mulliganDone && (matchesFirst || enemyMulliganDone);
   const canReorder = !mulliganDone;
 
   return createPortal(
@@ -323,7 +329,7 @@ export default function Mulligan() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => dispatch(confirmMulligan(true))}
+                    onClick={handleMulligan}
                     style={{ ...buttonStyle, background: "#8a3a3a" }}
                   >
                     Mulligan

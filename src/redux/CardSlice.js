@@ -579,6 +579,36 @@ export const CardSlice = createSlice({
         });
       }
     },
+    // Restore pregame rolls after a page refresh without any socket.emit side
+    // effects. Used by PregameRoll to re-hydrate saved roll state so neither
+    // player's dice value changes on refresh.
+    restorePregameRolls: (state, action) => {
+      const {
+        pregameRound,
+        pregameMyRoll,
+        pregameEnemyRoll,
+        firstPlayer,
+        firstPlayerAck,
+      } = action.payload || {};
+      if (typeof pregameRound !== "number") return;
+      if (pregameMyRoll &&
+          typeof pregameMyRoll.round === "number" &&
+          typeof pregameMyRoll.value === "number") {
+        state.pregameMyRoll = pregameMyRoll;
+      }
+      if (pregameEnemyRoll &&
+          typeof pregameEnemyRoll.round === "number" &&
+          typeof pregameEnemyRoll.value === "number") {
+        state.pregameEnemyRoll = pregameEnemyRoll;
+      }
+      state.pregameRound = pregameRound;
+      if (firstPlayer === "self" || firstPlayer === "enemy") {
+        state.firstPlayer = firstPlayer;
+      }
+      if (typeof firstPlayerAck === "boolean") {
+        state.firstPlayerAck = firstPlayerAck;
+      }
+    },
     chooseFirstPlayer: (state, action) => {
       const choice = action.payload;
       if (choice !== "self" && choice !== "enemy") return;
@@ -683,6 +713,9 @@ export const CardSlice = createSlice({
       state.openingHandDealt = true;
       // A restored game may already carry a hand; don't draw a second one.
       if (state.hand.length > 0) return;
+      // Shuffle the deck before dealing the opening hand so the player sees
+      // a randomized 4-card hand when deciding to Keep or Mulligan.
+      state.deck = shuffle([...state.deck]);
       const drawn = [];
       for (let i = 0; i < 4; i++) {
         if (state.deck.length === 0) break;
@@ -730,31 +763,67 @@ export const CardSlice = createSlice({
       // Only the first player may mulligan first; the second player must wait
       // until the first player has finished their mulligan.
       if (state.firstPlayer === "enemy" && !state.enemyMulliganDone) return;
-      const redraw = !!action.payload;
+
+      const payload = action.payload;
+      const isObject = payload && typeof payload === "object";
+      const redraw = isObject ? !!payload.redraw : !!payload;
+      const mulliganIndices = isObject ? payload.mulliganIndices : null;
+
       const date = new Date().toLocaleTimeString("it-IT", {
         hour: "2-digit",
         minute: "2-digit",
       });
       let returned = [];
+
       if (redraw) {
-        returned = state.hand.slice();
-        state.hand = [];
-        state.deck = shuffle([...state.deck, ...returned]);
-        for (let i = 0; i < 4; i++) {
-          if (state.deck.length === 0) break;
-          const card = state.deck[0];
-          state.deck = state.deck.slice(1);
-          state.hand = [...state.hand, card];
-        }
-        // Keep the old "Mulligan Four" log detailing each returned card.
-        for (const card of returned) {
-          state.gameLog = [
-            ...state.gameLog,
-            {
-              text: `[${date}] (Me): (Mulligan) ${card} to Deck`,
-              card,
-            },
-          ];
+        if (mulliganIndices && mulliganIndices.length > 0) {
+          // Partial mulligan: only selected cards go to bottom of deck in click order
+          const selectedCards = mulliganIndices.map((i) => state.hand[i]);
+          returned = selectedCards;
+          // Remove selected cards from hand (iterate backwards to preserve indices)
+          const sortedIndices = [...mulliganIndices].sort((a, b) => b - a);
+          for (const idx of sortedIndices) {
+            state.hand.splice(idx, 1);
+          }
+          // Put returned cards at bottom of deck in click order
+          state.deck = [...state.deck, ...selectedCards];
+          // Draw replacements for each mulliganed card
+          for (let i = 0; i < selectedCards.length; i++) {
+            if (state.deck.length === 0) break;
+            const card = state.deck[0];
+            state.deck = state.deck.slice(1);
+            state.hand = [...state.hand, card];
+          }
+          // Log each mulliganed card
+          for (const card of selectedCards) {
+            state.gameLog = [
+              ...state.gameLog,
+              {
+                text: `[${date}] (Me): (Mulligan) ${card} to Deck`,
+                card,
+              },
+            ];
+          }
+        } else {
+          // Full mulligan (backward compatible): all cards to bottom, draw 4
+          returned = state.hand.slice();
+          state.hand = [];
+          state.deck = [...state.deck, ...returned];
+          for (let i = 0; i < 4; i++) {
+            if (state.deck.length === 0) break;
+            const card = state.deck[0];
+            state.deck = state.deck.slice(1);
+            state.hand = [...state.hand, card];
+          }
+          for (const card of returned) {
+            state.gameLog = [
+              ...state.gameLog,
+              {
+                text: `[${date}] (Me): (Mulligan) ${card} to Deck`,
+                card,
+              },
+            ];
+          }
         }
       }
       state.mulliganDone = true;
@@ -4121,8 +4190,12 @@ export const CardSlice = createSlice({
       if (!s) return;
       // Don't restore any pregame state if we just reset (rematch/new game).
       // This prevents stale firstPlayer/pregameRound from killing the new game's
-      // pregame animation and dice roll.
-      const wasJustReset = state.pregameRound === 0 && state.firstPlayer === null;
+      // pregame animation and dice roll. A freshly loaded page has a zero
+      // matchStartEpoch, so its saved pregame/mulligan state must restore.
+      const wasJustReset =
+        state.matchStartEpoch > 0 &&
+        state.pregameRound === 0 &&
+        state.firstPlayer === null;
       if (
         s.matchStartEpoch !== undefined &&
         state.matchStartEpoch &&
@@ -4187,6 +4260,9 @@ export const CardSlice = createSlice({
       if (s.mulliganDone !== undefined) state.mulliganDone = s.mulliganDone;
       if (s.enemyMulliganDone !== undefined) {
         state.enemyMulliganDone = s.enemyMulliganDone;
+      }
+      if (s.enemyMulliganKept !== undefined) {
+        state.enemyMulliganKept = s.enemyMulliganKept;
       }
       if (s.mulliganAck !== undefined) state.mulliganAck = s.mulliganAck;
       if (s.leader !== undefined) state.leader = s.leader;
@@ -4348,6 +4424,8 @@ export const CardSlice = createSlice({
       state.enemyMulliganKept = null;
       state.enemySurrendered = false;
       state.gameEndedBySurrender = false;
+      state.rematchStatus = false;
+      state.enemyRematchStatus = false;
       state.mulliganAck = false;
       state.playPoints = { available: 0, max: 0 };
       state.enemyPlayPoints = { available: 0, max: 0 };
@@ -4487,6 +4565,8 @@ export const CardSlice = createSlice({
       state.enemyMulliganKept = null;
       state.enemySurrendered = false;
       state.gameEndedBySurrender = false;
+      state.rematchStatus = false;
+      state.enemyRematchStatus = false;
       state.mulliganAck = false;
       state.playPoints = { available: 0, max: 0 };
       state.enemyPlayPoints = { available: 0, max: 0 };
@@ -4502,8 +4582,6 @@ export const CardSlice = createSlice({
       state.enemyCounterField = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
       state.currentCard = "";
       state.currentEvo = "";
-      state.rematchStatus = false;
-      state.enemyRematchStatus = false;
       state.banish = [];
       state.enemyBanish = [];
       state.cemetery = [];
@@ -4858,6 +4936,7 @@ export const {
   rollPregameDice,
   advancePregameRound,
   receivePregameDice,
+  restorePregameRolls,
   chooseFirstPlayer,
   receiveFirstPlayer,
   receiveFirstPlayerAck,
@@ -4916,3 +4995,8 @@ export const {
   setEnemyDice,
   setEnemyLeaderActive,
 } = CardSlice.actions;
+
+
+
+
+

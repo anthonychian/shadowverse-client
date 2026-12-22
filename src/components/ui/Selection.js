@@ -127,6 +127,7 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
     (state) => state.card.rematchStatus,
   );
   const firstPlayer = useSelector((state) => state.card.firstPlayer);
+  const mulliganDone = useSelector((state) => state.card.mulliganDone);
   const img = require("../../assets/pin_bellringer_angel.png");
 
   const dispatch = useDispatch();
@@ -214,7 +215,7 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
     dispatch(setCardBack(cardback));
   };
 
-  const rematchHandledRef = useRef(false);
+  const rematchRequestIdRef = useRef(0);
 
   const exitToHome = () => {
     dispatch(exitGame());
@@ -260,24 +261,37 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
   };
 
   useEffect(() => {
-    // Only show the rematch request dialog when the opponent initiated it.
-    // If we already sent a rematch request, we wait for their response instead.
+    // Only show the rematch request dialog when the opponent initiated it
+    // AND a game was actually completed (mulliganDone = true). This prevents
+    // the dialog from appearing during initial game start if stale socket
+    // messages set the flags.
+    if (!mulliganDone) {
+      setRematchOpenDialog(false);
+      return;
+    }
     if (reduxEnemyRematchStatus && !reduxRematchStatus) {
       setRematchOpenDialog(true);
     } else {
       setRematchOpenDialog(false);
     }
-  }, [reduxEnemyRematchStatus, reduxRematchStatus]);
+  }, [reduxEnemyRematchStatus, reduxRematchStatus, mulliganDone]);
 
+  // Only process the rematch handshake when the user explicitly clicks "Accept"
+  // in the dialog. Uses a requestId ref to ensure each handshake runs exactly once,
+  // avoiding loops from reset() clearing state or socket echoes.
   useEffect(() => {
-    if (!reduxRematchStatus || !reduxEnemyRematchStatus) {
-      rematchHandledRef.current = false;
+    if (!acceptRematch || !reduxEnemyRematchStatus) {
       return;
     }
-    if (rematchHandledRef.current) return;
-    rematchHandledRef.current = true;
+    const requestId = ++rematchRequestIdRef.current;
+    if (requestId !== 1) {
+      // Only allow the first handshake after component mount/remount.
+      // Subsequent acceptRematch toggles are ignored.
+      return;
+    }
     dispatch(reset());
     dispatch(resetEngine());
+    setAcceptRematch(false);
     setSurrendered(false);
     setDrawerOpen(false);
     setOpen(false);
@@ -285,7 +299,7 @@ export default function Selection({ setSelectedOption, setHovering, setPreviewDe
     setOpenSwapDeck(false);
     setRematchOpenDialog(false);
     setPreviewDeck?.(null);
-  }, [reduxRematchStatus, reduxEnemyRematchStatus]);
+  }, [acceptRematch, reduxEnemyRematchStatus]);
 
   // Reset the surrender flag when a new game starts.
   useEffect(() => {
