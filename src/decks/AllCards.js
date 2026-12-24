@@ -27,6 +27,7 @@ export const allCards = [
   "Mordred, Slumbering Lion",
   "Feather, Bombastic Brawler",
   "Randall, Feet Fighter",
+  "Feower, Double Blade Flash",
   "Tien, Treacherous Trigger",
   "Wamdus, Water Personified",
   "Cagliostro, Adorable Genius",
@@ -6381,6 +6382,7 @@ export const rune = [
   "Golem Assault",
   "Mirrored Summoning",
 
+  "Feower, Double Blade Flash",
   "Tien, Treacherous Trigger",
   "Wamdus, Water Personified",
   "Cagliostro, Adorable Genius",
@@ -9513,6 +9515,7 @@ export const set05 = [
   "Mordred, Slumbering Lion",
   "Feather, Bombastic Brawler",
   "Randall, Feet Fighter",
+  "Feower, Double Blade Flash",
   "Tien, Treacherous Trigger",
   "Wamdus, Water Personified",
   "Cagliostro, Adorable Genius",

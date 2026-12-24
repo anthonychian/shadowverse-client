@@ -722,7 +722,7 @@
     "imgSrc": "/wordpress/wp-content/images/cardlist/CP05/CP05-038EN.png"
   },
   {
-    "cardNo": "CP05-039EN",
+      "cardNo": "CP05-039EN",
     "name": "Wamdus, Water Personified",
     "type": "base",
     "class": "rune",
@@ -730,7 +730,7 @@
       "format": "Any",
       "class": "Runecraft",
       "cardType": "Follower",
-      "trait": "Granblue / Six-Dragon / Earth",
+      "trait": "Granblue / Six-Dragon / Water",
       "rarity": "Legendary",
       "cardSet": "Crossover Set \"Granblue Fantasy\"",
       "cost": "3",
@@ -749,7 +749,7 @@
       "format": "Any",
       "class": "Runecraft",
       "cardType": "Follower / Evolved",
-      "trait": "Granblue / Six-Dragon / Earth",
+      "trait": "Granblue / Six-Dragon / Water",
       "rarity": "Legendary",
       "cardSet": "Crossover Set \"Granblue Fantasy\"",
       "cost": "-",
@@ -2585,7 +2585,7 @@
   },
   {
     "cardNo": "CP05-U05EN",
-    "name": "Feower, Double Blade Flash",
+    "name": "Tien, Treacherous Trigger",
     "type": "base",
     "class": "rune",
     "details": {
@@ -2611,7 +2611,7 @@
       "format": "Any",
       "class": "Runecraft",
       "cardType": "Follower / Evolved",
-      "trait": "Granblue / Six-Dragon / Earth",
+      "trait": "Granblue / Six-Dragon / Water",
       "rarity": "Ultimate",
       "cardSet": "Crossover Set \"Granblue Fantasy\"",
       "cost": "-",

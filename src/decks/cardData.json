@@ -39527,6 +39527,18 @@
     "effect": "Whenever this is revealed from your hand, select an enemy follower on the field and deal it 1 damage. ---------- Full Uncap Unlocked. When this becomes uncapped, select an enemy follower on the field and deal it 4 damage. When this becomes fully uncapped, select a follower on your field that costs 3 or less and give it Storm.",
     "cardSet": "Crossover Set \"Granblue Fantasy\""
   },
+  "Feower, Double Blade Flash": {
+    "class": "rune",
+    "type": "base",
+    "cardType": "Follower",
+    "trait": "Granblue / Eternals / Water",
+    "rarity": "Legendary",
+    "cost": "3",
+    "attack": "4",
+    "defense": "2",
+    "effect": "Full Uncap Unlocked. When this becomes uncapped, select an enemy follower on the field and deal it 4 damage. When this becomes fully uncapped, deal 4 damage to each enemy leader. [q][act] [cost03], discard this: Select an enemy follower on the field. Deal it 4 damage and draw a card.",
+    "cardSet": "Crossover Set \"Granblue Fantasy\""
+  },
   "Tikoh, Asclepian Surgeon": {
     "class": "haven",
     "type": "base",
@@ -42087,7 +42099,7 @@
     "class": "rune",
     "type": "base",
     "cardType": "Follower",
-    "trait": "Granblue / Six-Dragon / Earth",
+    "trait": "Granblue / Six-Dragon / Water",
     "rarity": "Legendary",
     "cost": "3",
     "attack": "1",
@@ -42099,7 +42111,7 @@
     "class": "rune",
     "type": "evolved",
     "cardType": "Follower / Evolved",
-    "trait": "Granblue / Six-Dragon / Earth",
+    "trait": "Granblue / Six-Dragon / Water",
     "rarity": "Legendary",
     "cost": "-",
     "attack": "2",

@@ -454,13 +454,6 @@
           "op": "playFromOpponentCemetery",
           "filter": {}
         }
-      },
-      {
-        "timing": "activated",
-        "effect": {
-          "op": "noop",
-          "label": "stub missing activated timing"
-        }
       }
     ]
   },
